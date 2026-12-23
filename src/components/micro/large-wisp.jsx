@@ -1,9 +1,16 @@
 'use client'
 
 import * as React from 'react'
+import { sprite } from '@/lib/glyphs'
 
-const COLUMNS = 48
-const ROWS = 56
+const COLUMNS = 18
+const ROWS = 21
+
+// Where the sprite stands on the grid, and its eyes within the sprite.
+const LEFT = 3
+const TOP = 6
+const EYES = [7, 10]
+const EYE_ROW = 5
 
 const clamp = (n, low = 0, high = 1) => Math.min(high, Math.max(low, n))
 const smooth = (from, to, n) => {
@@ -12,44 +19,24 @@ const smooth = (from, to, n) => {
   return t * t * (3 - 2 * t)
 }
 
-/**
- * How much ink the ghost has at a point, from 0 to 1. `x` runs from -1 to 1
- * across the body and `y` from 0 at the crown to 1 at the hem.
- */
-function ink(x, y, time, gazeX, gazeY) {
-  const DOME = 0.42
-  const sway = Math.sin(time * 0.9 + y * 3) * 0.035 * y
-  const across = x - sway
+const isEye = (x, y, gazeX, gazeY, blink) =>
+  EYES.includes(x - gazeX) && Math.abs(y - gazeY - EYE_ROW) <= (blink ? 0 : 1)
 
-  const width = y < DOME ? Math.sqrt(Math.max(0, 1 - ((DOME - y) / DOME) ** 2)) * 0.9 : 0.9 + (y - DOME) * 0.12
-  const hem = 0.93 + Math.sin(across * 8.2 + time * 1.4) * 0.055
+/** Whether a cell of the sprite is part of the ghost, with its tail up or down. */
+function isBody(x, y, tail) {
+  const row = y < sprite.body.length ? sprite.body[y] : tail[y - sprite.body.length]
 
-  const inside = smooth(0, 0.1, width - Math.abs(across)) * smooth(0, 0.045, hem - y) * (y > 0 ? 1 : 0)
-
-  if (inside === 0) {
-    return 0
-  }
-
-  // Lit from the upper left, and thinner towards the hem, where it is mostly
-  // not there.
-  const light = Math.exp(-(((across + 0.4) / 0.42) ** 2 + ((y - 0.24) / 0.24) ** 2)) * 0.72
-  const fade = smooth(0.42, 1, y) * (0.74 + 0.22 * Math.sin(across * 8.2 + time * 1.4))
-
-  const eye = side => {
-    const dx = (across - side * 0.3 - gazeX * 0.12) / 0.15
-    const dy = (y - 0.37 - gazeY * 0.05) / 0.1
-
-    return 1 - smooth(0.75, 1.15, Math.hypot(dx, dy))
-  }
-
-  return inside * clamp(1 - light - fade, 0.07) * (1 - Math.max(eye(-1), eye(1)))
+  // The eyes in the drawing look straight ahead. They are cut out separately
+  // here, because these ones move.
+  return row?.[x] === '#' || isEye(x, y, 0, 0, false)
 }
 
 /**
- * The ghost, and the light it is watching. The light wanders by itself until a
- * pointer comes near, and follows that.
+ * The sprite, large, and the light it is watching. The light wanders by itself
+ * until a pointer comes near, and follows that. Everything moves a whole cell at
+ * a time, and each dot swells or shrinks to its new size.
  */
-export function HalftoneGhost({ className }) {
+export function LargeWisp({ className }) {
   const ref = React.useRef(null)
 
   React.useEffect(() => {
@@ -63,7 +50,8 @@ export function HalftoneGhost({ className }) {
       glow: style.getPropertyValue('--glow').trim(),
     }
 
-    const light = { x: 0.86, y: 0.2 }
+    const light = { x: 0.82, y: 0.11 }
+    const sizes = new Float32Array(COLUMNS * ROWS)
     let pointer = null
     let frame = 0
     let visible = true
@@ -86,52 +74,44 @@ export function HalftoneGhost({ className }) {
       const cell = width / COLUMNS
       const target = pointer ?? {
         x: 0.5 + Math.cos(time * 0.35 - 0.7) * 0.42,
-        y: 0.24 + Math.sin(time * 0.7 - 0.4) * 0.14,
+        y: 0.14 + Math.sin(time * 0.7 - 0.4) * 0.08,
       }
-      const pull = still.matches ? 1 : pointer ? 0.12 : 0.03
+      const pull = still.matches ? 1 : pointer ? 0.16 : 0.03
+      const ease = still.matches ? 1 : 0.28
 
       light.x += (target.x - light.x) * pull
       light.y += (target.y - light.y) * pull
 
-      const gazeX = clamp((light.x - 0.5) * 2.4, -1, 1)
-      const gazeY = clamp((light.y - 0.42) * 2.4, -1, 1)
-      const bob = Math.sin(time * 0.8) * 0.012
+      const gazeX = Math.round(clamp((light.x - 0.64) * 3, -1, 1))
+      const gazeY = Math.round(clamp((light.y - 0.5) * 3, -1, 1))
+      const blink = !still.matches && time % 4.6 > 4.45
+      const top = TOP - (time % 3.2 > 1.6 ? 1 : 0)
+      const tail = time % 1.6 < 0.8 ? sprite.up : sprite.down
 
       context.clearRect(0, 0, width, height)
 
-      const halo = context.createRadialGradient(
-        light.x * width, light.y * height, 0,
-        light.x * width, light.y * height, cell * 3.1
-      )
-
-      halo.addColorStop(0, colors.glow)
-      halo.addColorStop(0.45, `${colors.glow}cc`)
-      halo.addColorStop(1, `${colors.glow}00`)
-
       const solid = new Path2D()
       const grid = new Path2D()
+      const glow = new Path2D()
 
       for (let row = 0; row < ROWS; row++) {
         for (let column = 0; column < COLUMNS; column++) {
           const x = (column + 0.5) * cell
           const y = (row + 0.5) * cell
-          const u = (column + 0.5) / COLUMNS
-          const v = (row + 0.5) / ROWS
+          const eye = isEye(column - LEFT, row - top, gazeX, gazeY, blink)
+          const body = !eye && isBody(column - LEFT, row - top, tail)
+          const far = Math.hypot(column + 0.5 - light.x * COLUMNS, row + 0.5 - light.y * ROWS)
+          const lit = eye ? 0 : 1 - smooth(0.9, 2.7, far)
 
-          const amount = ink((u - 0.5) / 0.38, (v - 0.09 - bob) / 0.88, time, gazeX, gazeY)
-          const near = Math.exp(-(((x - light.x * width) ** 2 + (y - light.y * height) ** 2) / (cell * 4.5) ** 2))
+          const index = row * COLUMNS + column
+          const rest = 0.07 * (0.25 + 0.75 * smooth(0, 0.2, column / COLUMNS))
+          sizes[index] += ((body ? 0.45 : rest) - sizes[index]) * ease
 
-          if (amount > 0.03) {
-            const radius = cell * (0.09 + 0.4 * amount ** 0.62) * (1 - near * 0.55)
+          const radius = cell * Math.max(sizes[index], 0.45 * lit)
+          const path = lit > 0.25 ? glow : sizes[index] > 0.12 ? solid : grid
 
-            solid.moveTo(x + radius, y)
-            solid.arc(x, y, radius, 0, Math.PI * 2)
-          } else {
-            const radius = cell * (0.075 + near * 0.12) * smooth(0, 0.22, u)
-
-            grid.moveTo(x + radius, y)
-            grid.arc(x, y, radius, 0, Math.PI * 2)
-          }
+          path.moveTo(x + radius, y)
+          path.arc(x, y, radius, 0, Math.PI * 2)
         }
       }
 
@@ -139,8 +119,8 @@ export function HalftoneGhost({ className }) {
       context.fill(grid)
       context.fillStyle = colors.ink
       context.fill(solid)
-      context.fillStyle = halo
-      context.fillRect(0, 0, width, height)
+      context.fillStyle = colors.glow
+      context.fill(glow)
     }
 
     function tick(now) {

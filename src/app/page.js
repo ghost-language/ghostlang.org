@@ -6,7 +6,7 @@ import { CommandBlock } from '@/components/command-block'
 import { PostList } from '@/components/post-list'
 import { Glyph } from '@/components/micro/dots'
 import { Broadcast, Rings, Screen } from '@/components/micro/figures'
-import { HalftoneGhost } from '@/components/micro/halftone-ghost'
+import { LargeWisp } from '@/components/micro/large-wisp'
 import { Benchmarks, Conformance, Phases, Pipeline } from '@/components/micro/rust'
 import { getCodeExamples } from '@/lib/code-examples'
 import { fetchLatestRelease } from '@/lib/releases'
@@ -69,7 +69,7 @@ export default async function Home() {
           </dl>
         </div>
 
-        <HalftoneGhost className="-mx-6 mt-2 w-[calc(100%+3rem)] self-end sm:-mx-8 sm:w-[calc(100%+4rem)] md:-mt-8 md:ml-0 md:w-[calc(100%+2rem)] lg:-mr-14 lg:-mt-14 lg:w-[calc(100%+3.5rem)]" />
+        <LargeWisp className="-mx-6 mt-2 w-[calc(100%+3rem)] self-end sm:-mx-8 sm:w-[calc(100%+4rem)] md:-mt-8 md:ml-0 md:w-[calc(100%+2rem)] lg:-mr-14 lg:-mt-14 lg:w-[calc(100%+3.5rem)]" />
       </section>
 
       <section className="mt-4">
