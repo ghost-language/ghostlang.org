@@ -1,6 +1,6 @@
 export function Collection({ children }) {
   return (
-    <div className="columns-3 gap-4 prose-p:my-0 prose-a:block prose-a:px-3 prose-a:py-1 prose-a:text-gray-800 prose-a:no-underline hover:prose-a:bg-gray-100 prose-a:rounded py-4">
+    <div className="wide not-prose my-6 gap-6 rounded-well bg-card p-5 font-mono text-[13px] sm:columns-2 lg:columns-3 [&_a:hover]:bg-paper [&_a]:block [&_a]:truncate [&_a]:rounded-lg [&_a]:px-2 [&_a]:py-1.5">
       {children}
     </div>
   )

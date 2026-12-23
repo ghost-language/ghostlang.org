@@ -1,32 +1,20 @@
 import { compareDesc } from 'date-fns'
-import { Title } from '@/components/ui/title'
 import { allPosts } from 'contentlayer/generated'
-import { PostCard } from '@/components/post-card'
-import { Heading } from '@/components/ui/heading'
-import { Subtitle } from '@/components/ui/subtitle'
-import { Container } from '@/components/ui/container'
+import { PostList } from '@/components/post-list'
+
+export const metadata = {
+  title: 'Blog',
+  description: 'Releases, and notes on building Ghost.',
+}
 
 export default function Blog() {
-  const posts = allPosts
-    .sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)))
+  const posts = [...allPosts].sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)))
 
   return (
-    <>
-      <Heading>
-        <Title>Blog</Title>
-
-        <Subtitle>
-          All the latest development news, straight from the team.
-        </Subtitle>
-      </Heading>
-
-      <Container>
-        <div className="grid grid-cols-1 gap-y-6 gap-x-12 lg:grid-cols-3">
-          {posts.map((post, idx) => (
-            <PostCard key={idx} post={post} />
-          ))}
-        </div>
-      </Container>
-    </>
+    <main className="page pt-10 sm:pt-16">
+      <h1 className="title text-5xl leading-none sm:text-7xl">Blog</h1>
+      <p className="mb-14 mt-5 max-w-[60ch] text-lg text-mute">Releases, and notes on building Ghost.</p>
+      <PostList posts={posts} />
+    </main>
   )
 }

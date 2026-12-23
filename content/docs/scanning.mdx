@@ -36,10 +36,7 @@ RIGHTPAREN(")")
 
 These series of tokens are much easier to work with than the individual characters we started with. That, in a nutshell, sums up the entire process of interpreting a programming language. At each step of the process we're creating bigger and bigger representations of our code.
 
-```mermaid
-    flowchart LR
-        A["28 characters"] --> B["6 tokens"] --> C["1 AST node"]
-```
+<Flow steps={["28 characters", "6 tokens", "1 AST node"]} />
 
 ## Tokens
 
@@ -178,10 +175,9 @@ The `Column` property holds the column where the token is found on its given lin
 
 The `File` property holds the filename the token is found in. This is particularly helpful for error reporting.
 
-```mermaid
-    flowchart LR
-	    A["Raw Source"] --> B["Token"] --- C["Type"] & D["Lexeme"] & E["Literal"] & F["Line"] & G["Column"] & H["File"]
-```
+<Flow steps={["Raw source", "Token"]} />
+
+Each token holds its type, lexeme, literal, line, column, and file.
 
 ## Scanning
 ...
