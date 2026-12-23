@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { CommandBlock } from '@/components/command-block'
 import { Glyph } from '@/components/micro/dots'
+import { Ruled } from '@/components/ruled'
 import { ReleaseDownloads } from '@/components/release-downloads'
 import { fetchLatestRelease, releasesUrl } from '@/lib/releases'
 
@@ -42,9 +43,11 @@ const PROJECTS = [
   },
 ]
 
+const CELL = 'min-w-0 px-4 py-8 sm:p-8'
+
 function Project({ project, release }) {
   return (
-    <section className="card flex flex-col">
+    <section className={`${CELL} border-line max-lg:[&:not(:first-child)]:border-t lg:[&:not(:first-child)]:border-l`}>
       <div className="mb-10 flex items-start justify-between">
         <Glyph name={project.glyph} className="h-14 w-14" />
         <a href={releasesUrl(project.repository)} className="link font-mono text-[13px] leading-6 text-mute hover:text-ink">
@@ -80,20 +83,20 @@ export default async function Download() {
   const releases = await Promise.all(PROJECTS.map(project => fetchLatestRelease(project.repository)))
 
   return (
-    <main className="page space-y-3 pt-6 lg:pt-12">
-      <div className="pb-6">
+    <main>
+      <Ruled first className="px-4 pb-10 pt-8 sm:px-8 lg:pb-14 lg:pt-16">
         <h1 className="title text-4xl leading-none sm:text-[44px]">Download</h1>
         <p className="mt-4 max-w-[60ch] text-[17px] text-mute">Ghost and Lumen, for macOS, Linux, and Windows.</p>
-      </div>
+      </Ruled>
 
-      <div className="grid gap-3 lg:grid-cols-2">
+      <Ruled className="grid lg:grid-cols-2">
         {PROJECTS.map((project, idx) => (
           <Project key={project.repository} project={project} release={releases[idx]} />
         ))}
-      </div>
+      </Ruled>
 
-      <section className="card grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
-        <div>
+      <Ruled className="grid lg:grid-cols-2">
+        <div className={CELL}>
           <h2 className="title text-2xl leading-tight">With Homebrew, on a Mac</h2>
           <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-mute">
             <p>
@@ -111,7 +114,7 @@ export default async function Download() {
           </div>
         </div>
 
-        <div className="min-w-0 space-y-4">
+        <div className={`${CELL} space-y-6 border-line max-lg:border-t lg:border-l`}>
           {[
             ['Add the tap', ['brew tap ghost-language/tap', 'brew trust --tap ghost-language/tap']],
             ['Install', PROJECTS.map(({ cask }) => `brew install --cask ghost-language/tap/${cask}`)],
@@ -123,18 +126,20 @@ export default async function Download() {
             </div>
           ))}
         </div>
-      </section>
+      </Ruled>
 
-      <section className="card grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
-        <div>
+      <Ruled last className="grid lg:grid-cols-2">
+        <div className={CELL}>
           <h2 className="title text-2xl leading-tight">From source</h2>
           <p className="mt-4 text-[15px] leading-relaxed text-mute">
             Ghost needs Go and nothing else. Lumen links SDL2 through cgo, so it needs the SDL development libraries
             first; see <Link href="/docs/lumen" className="link text-ink">Lumen’s getting started guide</Link>.
           </p>
         </div>
-        <CommandBlock commands={['git clone https://github.com/ghost-language/ghost', 'cd ghost', 'make']} />
-      </section>
+        <div className={`${CELL} border-line max-lg:border-t lg:border-l`}>
+          <CommandBlock commands={['git clone https://github.com/ghost-language/ghost', 'cd ghost', 'make']} />
+        </div>
+      </Ruled>
     </main>
   )
 }

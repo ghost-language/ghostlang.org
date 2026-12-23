@@ -27,7 +27,7 @@ export default function Post({ params: { slug } }) {
   const Content = useMDXComponent(post.body.code)
 
   return (
-    <main className="page pt-6 lg:pt-12">
+    <main className="page pb-24 pt-6 lg:pt-12">
       <header className="mx-auto mb-12 max-w-[46rem]">
         <div className="mb-8 flex flex-wrap items-start justify-between gap-6">
           <Bars paragraphs={post.paragraphs} count={28} />

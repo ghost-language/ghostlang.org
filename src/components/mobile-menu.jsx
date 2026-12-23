@@ -14,13 +14,13 @@ export function MobileMenu({ links, sections }) {
       <Dialog.Trigger className="button button-well md:hidden">Menu</Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Content className="island fixed inset-2 z-50 overflow-y-auto pb-8 md:hidden" aria-describedby={undefined}>
-          <div className="sticky top-0 flex h-14 items-center justify-between bg-card pl-4 pr-2">
+        <Dialog.Content className="fixed inset-0 z-50 overflow-y-auto bg-paper pb-8 md:hidden" aria-describedby={undefined}>
+          <div className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-line bg-paper px-4">
             <Dialog.Title className="text-[17px] font-medium tracking-[-0.03em]">Menu</Dialog.Title>
-            <Dialog.Close className="button bg-paper">Close</Dialog.Close>
+            <Dialog.Close className="button button-well">Close</Dialog.Close>
           </div>
 
-          <ul className="mb-8 mt-4 px-4">
+          <ul className="px-4 py-6">
             {links.map(({ name, href }) => (
               <li key={href}>
                 <Link href={href} onClick={close} className="title block py-1.5 text-[28px]">{name}</Link>
@@ -28,8 +28,8 @@ export function MobileMenu({ links, sections }) {
             ))}
           </ul>
 
-          <nav aria-label="Documentation" className="px-2">
-            <h2 className="mb-1.5 px-2.5 text-[13px] text-mute">Documentation</h2>
+          <nav aria-label="Documentation">
+            <h2 className="border-b border-line px-4 pb-3 text-[13px] text-mute sm:px-6">Documentation</h2>
             <DocsNavigation sections={sections} onNavigate={close} />
           </nav>
         </Dialog.Content>

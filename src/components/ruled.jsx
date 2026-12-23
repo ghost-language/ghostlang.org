@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 /** The mark where two lines meet. */
-function Joint({ className }) {
+export function Joint({ className }) {
   return <span aria-hidden="true" className={cn('absolute z-10 hidden h-[7px] w-[7px] rounded-full bg-ink ring-4 ring-paper sm:block', className)} />
 }
 

@@ -18,7 +18,7 @@ export default function Page({ params: { slug } }) {
   }
 
   return (
-    <main className="page pt-10">
+    <main className="page pb-24 pt-10">
       <div className="card font-mono text-[15px] leading-8">
         <p className="break-words">go get ghostlang.org/x/{slug}</p>
         <a href={repositories[slug]} className="link break-words text-mute">{repositories[slug]}</a>

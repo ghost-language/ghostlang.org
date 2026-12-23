@@ -29,8 +29,6 @@
 @layer components {
   .page { @apply mx-auto w-full max-w-[1120px] px-4 sm:px-8; }
 
-  /* A layer set into the page: the navigation on the left, its mirror on the right. */
-  .island { @apply rounded-island bg-card; }
   .card { @apply min-w-0 rounded-card border border-line bg-paper p-5 sm:p-7; }
   .label { @apply font-mono text-xs uppercase leading-5 text-mute; }
   .title { @apply font-medium tracking-[-0.035em]; text-wrap: balance; }
@@ -84,6 +82,7 @@
 .prose :is(h2, h3, h4) { font-weight: 500; letter-spacing: -0.025em; }
 .prose h2 { margin-top: 2.6em; font-size: 1.625rem; line-height: 1.2; }
 .prose h3 { margin-top: 2.2em; font-size: 1.2rem; }
+.prose > :first-child { margin-top: 0; }
 .prose :is(h2, h3, h4) code { font-weight: 500; }
 .prose a { font-weight: 400; text-underline-offset: 4px; text-decoration-color: var(--faint); }
 .prose a:hover { text-decoration-color: var(--ink); }

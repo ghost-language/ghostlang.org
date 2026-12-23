@@ -8,7 +8,7 @@ import { Glyph } from '@/components/micro/dots'
 import { NavigationLink } from '@/components/navigation-link'
 
 const ROW =
-  'flex h-9 w-full items-center gap-3 rounded-[10px] px-2.5 text-left text-[14.5px] transition-colors hover:bg-well'
+  'flex h-12 w-full items-center gap-3 px-4 text-left text-[14.5px] transition-colors hover:bg-card focus-visible:outline-offset-[-3px] sm:px-6'
 
 function Icon({ name }) {
   return <Glyph name={name} grid={false} className="h-[18px] w-[18px] shrink-0" />
@@ -24,12 +24,12 @@ export function DocsNavigation({ sections, onNavigate }) {
     const shown = open[section] ?? section === current
 
     return (
-      <div key={section}>
+      <div key={section} className="border-b border-line">
         <button
           type="button"
           aria-expanded={shown}
           onClick={() => setOpen(state => ({ ...state, [section]: !shown }))}
-          className={cn(ROW, 'group')}
+          className={ROW}
         >
           <Icon name={SECTIONS[section]} />
           <span className="min-w-0 flex-1 truncate">{section}</span>
@@ -39,14 +39,14 @@ export function DocsNavigation({ sections, onNavigate }) {
         </button>
 
         {shown && (
-          <ul className="my-1 ml-[18px] border-l border-line pl-2">
+          <ul className="px-1 pb-3 sm:px-3">
             {Object.entries(links).map(([name, href]) => (
               <li key={href}>
                 <NavigationLink
                   href={href}
                   reveal
                   onClick={onNavigate}
-                  className="flex h-8 items-center justify-between gap-2 rounded-lg px-3 text-[14px] text-mute after:h-1.5 after:w-1.5 after:rounded-full hover:bg-well hover:text-ink aria-[current]:bg-paper aria-[current]:text-ink aria-[current]:shadow-[0_1px_2px_rgb(16_18_21/0.08)] aria-[current]:after:bg-glow"
+                  className="flex h-8 items-center justify-between gap-2 rounded-lg pl-[42px] pr-3 text-[14px] text-mute after:h-1.5 after:w-1.5 after:rounded-full hover:bg-card hover:text-ink aria-[current]:bg-card aria-[current]:text-ink aria-[current]:after:bg-glow"
                 >
                   {name}
                 </NavigationLink>

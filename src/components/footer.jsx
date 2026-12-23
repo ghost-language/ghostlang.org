@@ -31,7 +31,7 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="border-t border-line">
       <div className="page grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-24">
         <div className="max-w-md">
           <Wisp className="-ml-0.5 mb-6 h-12 w-12" />

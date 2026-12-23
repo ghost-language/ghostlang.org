@@ -17,7 +17,7 @@ module.exports = {
         sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
       },
-      borderRadius: { island: '20px', card: '18px', well: '12px' },
+      borderRadius: { card: '18px', well: '12px' },
     },
   },
   plugins: [require('@tailwindcss/typography')],

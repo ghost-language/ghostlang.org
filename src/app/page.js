@@ -40,7 +40,7 @@ export default async function Home() {
   const total = conformance.reduce((sum, group) => sum + group.total, 0)
 
   return (
-    <main className="-mb-24">
+    <main>
       <Ruled first className="flex flex-col items-center pb-16 sm:pb-20">
         <LargeWisp className="aspect-[22/15] w-full sm:aspect-[40/15]" />
 
