@@ -27,8 +27,8 @@ export function CommandBlock({ commands, className }) {
   }
 
   return (
-    <div className={cn('flex min-w-0 items-start gap-2 rounded-well bg-paper p-2 pl-5', className)}>
-      <pre className="scrollbar-thin min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13.5px] leading-6">
+    <div className={cn('flex min-w-0 items-start gap-2 rounded-well bg-card p-1.5 pl-4', className)}>
+      <pre className="scrollbar-thin min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13px] leading-6">
         <code>
           {commands.map(command => (
             <span key={command} className="block whitespace-pre">
@@ -42,7 +42,7 @@ export function CommandBlock({ commands, className }) {
       <button
         type="button"
         onClick={copy}
-        className="h-10 shrink-0 rounded-xl px-3 text-sm text-mute transition-colors hover:bg-card hover:text-ink"
+        className="h-9 shrink-0 rounded-lg px-3 text-sm text-mute transition-colors hover:bg-well hover:text-ink"
       >
         <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
       </button>

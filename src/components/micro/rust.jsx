@@ -83,7 +83,7 @@ const CODE = [
 
 function Stage({ name, children }) {
   return (
-    <li className="flex min-w-0 flex-col rounded-well bg-paper p-5">
+    <li className="flex min-w-0 flex-col rounded-well bg-card p-5">
       <span className="label">{name}</span>
       <div className="flex flex-1 items-center pt-4 sm:min-h-[132px] sm:pt-0">{children}</div>
     </li>

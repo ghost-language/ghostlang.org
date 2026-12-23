@@ -168,6 +168,50 @@ export const glyphs = {
     .#.....#.
     ....#....
   `),
+  docs: draw(`
+    .........
+    ####.####
+    #...#...#
+    #...#...#
+    #...#...#
+    #...#...#
+    ####.####
+    ....#....
+    .........
+  `),
+  blog: draw(`
+    .........
+    #########
+    .........
+    #######..
+    .........
+    #########
+    .........
+    ####.....
+    .........
+  `),
+  github: draw(`
+    .##......
+    .##......
+    ..#...##.
+    ..#...##.
+    ..#..#...
+    ..###....
+    ..#......
+    .##......
+    .##......
+  `),
+  panel: draw(`
+    .........
+    #########
+    #..#....#
+    #..#....#
+    #..#....#
+    #..#....#
+    #..#....#
+    #########
+    .........
+  `),
   download: draw(`
     ....#....
     ....#....
@@ -215,8 +259,9 @@ export const sprite = {
   `),
 }
 
-const SECTIONS = {
+export const SECTIONS = {
   Introduction: 'ghost',
+  'Standard Library': 'console',
   Language: 'language',
   'Standard Objects': 'objects',
   Embedding: 'embedding',
@@ -226,7 +271,7 @@ const SECTIONS = {
 
 /** The glyph for a page of the documentation: its own, or its section's. */
 export function glyphFor(section, slug) {
-  if (SECTIONS[section]) {
+  if (SECTIONS[section] && section !== 'Standard Library') {
     return SECTIONS[section]
   }
 

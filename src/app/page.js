@@ -22,7 +22,7 @@ function Feature({ title, href, link, children, figure, className }) {
   return (
     <article className={`card flex flex-col ${className}`}>
       <div className="flex flex-1 items-center justify-center pb-8">{figure}</div>
-      <h3 className="title text-2xl">{title}</h3>
+      <h3 className="title text-xl">{title}</h3>
       <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-mute">
         {children} <Link href={href} className="link whitespace-nowrap text-ink">{link}</Link>
       </p>
@@ -37,46 +37,43 @@ export default async function Home() {
   const total = conformance.reduce((sum, group) => sum + group.total, 0)
 
   return (
-    <main className="page">
-      <section className="card relative grid overflow-hidden !pb-0 md:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] md:gap-4 lg:!px-14 lg:!pt-14">
-        <div className="flex flex-col md:pb-8 lg:pb-14">
-          <h1 className="title text-[44px] leading-[0.98] sm:text-6xl md:text-5xl lg:text-[72px]">
+    <main>
+      <div className="xl:flex">
+        <section className="flex min-w-0 flex-1 flex-col items-center justify-center px-4 pb-16 sm:px-8 xl:min-h-[calc(100vh-16px)] xl:pb-8">
+          <LargeWisp className="w-full max-w-[720px]" />
+
+          <h1 className="title mt-6 text-center text-[36px] leading-[1.05] sm:text-[46px]">
             A small language that’s a joy to use
           </h1>
-
-          <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-mute">
+          <p className="mt-4 max-w-[46ch] text-center text-[17px] leading-relaxed text-mute">
             Ghost is an object-oriented scripting language. Run it on its own, or embed it in a larger program.
           </p>
 
-          <div className="mb-12 mt-8 flex flex-wrap gap-2">
-            <Link href="/download" className="button button-ink">Download</Link>
-            <Link href="/docs" className="button button-well">Read the docs</Link>
+          <div className="mt-8 w-full max-w-[560px] rounded-[20px] border border-line bg-paper p-2 shadow-[0_8px_24px_-12px_rgb(16_18_21/0.14)]">
+            <CommandBlock
+              className="!bg-paper"
+              commands={['brew tap ghost-language/tap', 'brew install --cask ghost-language/tap/ghost']}
+            />
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <Link href="/docs" className="button button-well">Read the docs</Link>
+              <Link href="/download" className="button button-ink ml-auto">Download</Link>
+            </div>
           </div>
 
-          <dl className="specs mt-auto border-t border-line pt-5">
-            {release?.version && (
-              <>
-                <dt>VERSION</dt>
-                <dd>{release.version}</dd>
-              </>
-            )}
-            <dt>TYPES</dt>
-            <dd>Dynamic, never converted for you</dd>
-            <dt>RUNS ON</dt>
-            <dd>macOS, Linux, Windows</dd>
-            <dt>LICENSE</dt>
-            <dd>MIT</dd>
+          <dl className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-1 font-mono text-xs leading-5 [&_dt]:sr-only">
+            {release?.version && <div><dt>Version</dt><dd>{release.version}</dd></div>}
+            <div className="text-mute"><dt>Runs on</dt><dd>macOS, Linux, Windows</dd></div>
+            <div className="text-mute"><dt>License</dt><dd>MIT license</dd></div>
           </dl>
-        </div>
+        </section>
 
-        <LargeWisp className="-mx-6 mt-2 w-[calc(100%+3rem)] self-end sm:-mx-8 sm:w-[calc(100%+4rem)] md:-mt-8 md:ml-0 md:w-[calc(100%+2rem)] lg:-mr-14 lg:-mt-14 lg:w-[calc(100%+3.5rem)]" />
-      </section>
+        <aside aria-label="Examples" className="island mx-2 p-2 xl:sticky xl:top-2 xl:my-2 xl:ml-0 xl:h-[calc(100vh-16px)] xl:min-h-[620px] xl:w-[460px] xl:shrink-0">
+          <CodePreview projects={getCodeExamples()} />
+        </aside>
+      </div>
 
-      <section className="mt-4">
-        <CodePreview projects={getCodeExamples()} />
-      </section>
-
-      <section className="mt-4 grid gap-4 lg:grid-cols-6">
+      <div className="page pt-16 lg:pt-24">
+      <section className="grid gap-3 lg:grid-cols-6">
         <Feature
           className="lg:col-span-3"
           title="Arithmetic on whole lists"
@@ -101,7 +98,7 @@ export default async function Home() {
           href="/docs/error-handling"
           link="What a report says"
           figure={
-            <pre className="scrollbar-thin w-full max-w-[460px] overflow-x-auto rounded-well bg-paper p-5 font-mono text-[13px] leading-6">
+            <pre className="scrollbar-thin w-full max-w-[460px] overflow-x-auto rounded-well bg-card p-5 font-mono text-[13px] leading-6">
               {'name error: `lable` is not defined\n'}
               <span className="text-mute">{' --> main.gs:4:21\n  |\n4 | '}</span>
               {'console.log(total + lable)\n'}
@@ -159,24 +156,24 @@ export default async function Home() {
         </Feature>
       </section>
 
-      <section className="mt-24 sm:mt-36">
+      <section id="rust" className="mt-24 sm:mt-28">
         <div className="mb-10 grid items-end gap-6 lg:grid-cols-2">
-          <h2 className="title text-4xl leading-none sm:text-6xl">Ghost is moving to Rust</h2>
+          <h2 className="title text-[34px] leading-none sm:text-[42px]">Ghost is moving to Rust</h2>
           <p className="max-w-[56ch] text-[17px] leading-relaxed text-mute lg:justify-self-end">
             The language stays the same. A compiler and a bytecode machine replace the interpreter that walks the syntax
             tree, and 1.0 will be the Rust version. <a href={PLAN} className="link whitespace-nowrap text-ink">Read the plan</a>
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           <div className="card">
             <h3 className="sr-only">Phases</h3>
             <Phases />
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
+          <div className="grid gap-3 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
             <div className="card">
-              <h3 className="title text-2xl">{passing} of {total.toLocaleString('en')} test programs pass</h3>
+              <h3 className="title text-xl">{passing} of {total.toLocaleString('en')} test programs pass</h3>
               <p className="mb-8 mt-2 text-[15px] leading-relaxed text-mute">
                 The same programs run on both versions. Each dot is one, and the small ones wait for a part that is not
                 built yet.
@@ -185,7 +182,7 @@ export default async function Home() {
             </div>
 
             <div className="card flex flex-col">
-              <h3 className="title text-2xl">Faster already</h3>
+              <h3 className="title text-xl">Faster already</h3>
               <p className="mb-8 mt-2 text-[15px] leading-relaxed text-mute">
                 The three benchmarks of eight that Rust can run so far, against the Go version.
               </p>
@@ -197,29 +194,20 @@ export default async function Home() {
           </div>
 
           <div className="card">
-            <h3 className="title mb-6 text-2xl">One line, on its way to the machine</h3>
+            <h3 className="title mb-6 text-xl">One line, on its way to the machine</h3>
             <Pipeline />
           </div>
         </div>
       </section>
 
-      <section className="mt-24 sm:mt-36">
+      <section className="mt-24 sm:mt-28">
         <div className="mb-6 flex items-baseline justify-between gap-6">
-          <h2 className="title text-4xl leading-none">From the blog</h2>
+          <h2 className="title text-[34px] leading-none">From the blog</h2>
           <Link href="/blog" className="link text-[15px]">All posts</Link>
         </div>
         <PostList posts={posts} />
       </section>
-
-      <section className="card mt-24 grid items-center sm:mt-36 gap-8 lg:grid-cols-2 lg:!p-14">
-        <div>
-          <h2 className="title text-4xl leading-none">Install it on a Mac</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-mute">
-            Linux and Windows builds are on the <Link href="/download" className="link text-ink">download page</Link>.
-          </p>
-        </div>
-        <CommandBlock commands={['brew tap ghost-language/tap', 'brew install --cask ghost-language/tap/ghost']} />
-      </section>
+      </div>
     </main>
   )
 }

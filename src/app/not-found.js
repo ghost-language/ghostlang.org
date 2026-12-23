@@ -5,12 +5,12 @@ export const metadata = { title: 'Not found' }
 
 export default function NotFound() {
   return (
-    <main className="page pt-6">
-      <div className="card flex min-h-[420px] flex-col justify-between gap-12 lg:!p-14">
+    <main className="page pt-6 lg:pt-12">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-10 text-center">
         <Sprite className="h-36 w-[156px]" />
         <div>
-          <h1 className="title text-4xl sm:text-6xl">There’s nothing at this address</h1>
-          <p className="mt-5 text-lg text-mute">
+          <h1 className="title text-3xl sm:text-[42px]">There’s nothing at this address</h1>
+          <p className="mt-4 text-[17px] text-mute">
             Try the <Link href="/docs" className="link text-ink">docs</Link>, or go back to the{' '}
             <Link href="/" className="link text-ink">start</Link>.
           </p>

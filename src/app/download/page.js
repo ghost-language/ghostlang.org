@@ -46,13 +46,13 @@ function Project({ project, release }) {
   return (
     <section className="card flex flex-col">
       <div className="mb-10 flex items-start justify-between">
-        <Glyph name={project.glyph} className="h-[72px] w-[72px]" />
+        <Glyph name={project.glyph} className="h-14 w-14" />
         <a href={releasesUrl(project.repository)} className="link font-mono text-[13px] leading-6 text-mute hover:text-ink">
           {release?.tag ?? 'All releases'}
         </a>
       </div>
 
-      <h2 className="title text-4xl leading-none">{project.name}</h2>
+      <h2 className="title text-[28px] leading-none">{project.name}</h2>
       <p className="mb-8 mt-3 text-[15px] leading-relaxed text-mute">
         {project.description} <Link href={project.docs} className="link whitespace-nowrap text-ink">Read the docs</Link>
       </p>
@@ -66,7 +66,7 @@ function Project({ project, release }) {
           notes={project.notes}
         />
       ) : (
-        <p className="rounded-well bg-paper p-5 text-[15px] leading-relaxed text-mute">
+        <p className="rounded-well bg-card p-5 text-[15px] leading-relaxed text-mute">
           The list of builds could not be loaded just now.{' '}
           <a href={releasesUrl(project.repository)} className="link text-ink">Download {project.name} from GitHub</a>{' '}
           instead.
@@ -80,13 +80,13 @@ export default async function Download() {
   const releases = await Promise.all(PROJECTS.map(project => fetchLatestRelease(project.repository)))
 
   return (
-    <main className="page space-y-4 pt-10 sm:pt-16">
-      <div className="pb-10">
-        <h1 className="title text-5xl leading-none sm:text-7xl">Download</h1>
-        <p className="mt-5 max-w-[60ch] text-lg text-mute">Ghost and Lumen, for macOS, Linux, and Windows.</p>
+    <main className="page space-y-3 pt-6 lg:pt-12">
+      <div className="pb-6">
+        <h1 className="title text-4xl leading-none sm:text-[44px]">Download</h1>
+        <p className="mt-4 max-w-[60ch] text-[17px] text-mute">Ghost and Lumen, for macOS, Linux, and Windows.</p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-3 lg:grid-cols-2">
         {PROJECTS.map((project, idx) => (
           <Project key={project.repository} project={project} release={releases[idx]} />
         ))}
@@ -94,7 +94,7 @@ export default async function Download() {
 
       <section className="card grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
         <div>
-          <h2 className="title text-3xl leading-tight">With Homebrew, on a Mac</h2>
+          <h2 className="title text-2xl leading-tight">With Homebrew, on a Mac</h2>
           <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-mute">
             <p>
               Both projects live in the same tap, so tapping it once covers Ghost, Lumen, and anything else the project
@@ -127,7 +127,7 @@ export default async function Download() {
 
       <section className="card grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
         <div>
-          <h2 className="title text-3xl leading-tight">From source</h2>
+          <h2 className="title text-2xl leading-tight">From source</h2>
           <p className="mt-4 text-[15px] leading-relaxed text-mute">
             Ghost needs Go and nothing else. Lumen links SDL2 through cgo, so it needs the SDL development libraries
             first; see <Link href="/docs/lumen" className="link text-ink">Lumen’s getting started guide</Link>.

@@ -3,12 +3,12 @@
 import * as React from 'react'
 import { sprite } from '@/lib/glyphs'
 
-const COLUMNS = 18
-const ROWS = 21
+const COLUMNS = 28
+const ROWS = 16
 
 // Where the sprite stands on the grid, and its eyes within the sprite.
-const LEFT = 3
-const TOP = 6
+const LEFT = 7
+const TOP = 3
 const EYES = [7, 10]
 const EYE_ROW = 5
 
@@ -82,7 +82,7 @@ export function LargeWisp({ className }) {
       light.x += (target.x - light.x) * pull
       light.y += (target.y - light.y) * pull
 
-      const gazeX = Math.round(clamp((light.x - 0.64) * 3, -1, 1))
+      const gazeX = Math.round(clamp((light.x - 0.55) * 4, -1, 1))
       const gazeY = Math.round(clamp((light.y - 0.5) * 3, -1, 1))
       const blink = !still.matches && time % 4.6 > 4.45
       const top = TOP - (time % 3.2 > 1.6 ? 1 : 0)
@@ -104,7 +104,7 @@ export function LargeWisp({ className }) {
           const lit = eye ? 0 : 1 - smooth(0.9, 2.7, far)
 
           const index = row * COLUMNS + column
-          const rest = 0.07 * (0.25 + 0.75 * smooth(0, 0.2, column / COLUMNS))
+          const rest = 0.07 * (0.1 + 0.9 * smooth(0, 0.25, Math.min(column, COLUMNS - 1 - column) / COLUMNS))
           sizes[index] += ((body ? 0.45 : rest) - sizes[index]) * ease
 
           const radius = cell * Math.max(sizes[index], 0.45 * lit)

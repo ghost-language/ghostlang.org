@@ -54,14 +54,14 @@ export function ReleaseDownloads({ name, platforms, checksums = [], extras = [],
 
   return (
     <div>
-      <div className="mb-3 flex w-fit max-w-full rounded-full bg-well p-1" role="group" aria-label={`Platform for ${name}`}>
+      <div className="mb-3 flex w-fit max-w-full rounded-full bg-card p-1" role="group" aria-label={`Platform for ${name}`}>
         {platforms.map(platform => (
           <button
             key={platform.id}
             type="button"
             aria-pressed={platform.id === active.id}
             onClick={() => setSelected(platform.id)}
-            className="h-9 rounded-full px-4 text-[15px] font-medium text-mute transition-colors hover:text-ink aria-pressed:bg-paper aria-pressed:text-ink"
+            className="h-8 rounded-full px-3.5 text-[14px] font-medium text-mute transition-colors hover:text-ink aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(16_18_21/0.08)]"
           >
             {platform.name}
           </button>
@@ -73,7 +73,7 @@ export function ReleaseDownloads({ name, platforms, checksums = [], extras = [],
           <li key={download.name}>
             <a
               href={download.url}
-              className="group flex items-center justify-between gap-4 rounded-well bg-paper px-5 py-3.5 transition-colors hover:bg-ink hover:text-paper"
+              className="group flex items-center justify-between gap-4 rounded-well bg-card px-4 py-3 transition-colors hover:bg-ink hover:text-paper"
             >
               <span className="min-w-0">
                 <span className="block text-[15px] font-medium">{download.architectureName ?? active.name}</span>

@@ -27,19 +27,19 @@ export default function Post({ params: { slug } }) {
   const Content = useMDXComponent(post.body.code)
 
   return (
-    <main className="page pt-6">
-      <header className="card mb-14 flex min-h-[300px] flex-col justify-between gap-12 lg:!p-12">
-        <div className="flex flex-wrap items-start justify-between gap-6">
+    <main className="page pt-6 lg:pt-12">
+      <header className="mx-auto mb-12 max-w-[46rem]">
+        <div className="mb-8 flex flex-wrap items-start justify-between gap-6">
           <Bars paragraphs={post.paragraphs} count={28} />
           <time dateTime={post.date} className="font-mono text-[13px] leading-6 text-mute">
             {format(parseISO(post.date), 'd MMMM yyyy')}
           </time>
         </div>
-        <h1 className="title max-w-[20ch] text-4xl leading-[1.02] sm:text-6xl">{post.title}</h1>
+        <h1 className="title text-4xl leading-[1.05] sm:text-[44px]">{post.title}</h1>
       </header>
 
       <article className="mx-auto max-w-[46rem]">
-        <div className="prose prose-lg">
+        <div className="prose">
           <Content components={components} />
         </div>
       </article>
