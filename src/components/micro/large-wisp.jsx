@@ -3,12 +3,12 @@
 import * as React from 'react'
 import { sprite } from '@/lib/glyphs'
 
-const COLUMNS = 28
-const ROWS = 16
+// The grid is as many cells across as suits the space, and as high as fills it.
+const WIDE = 40
+const NARROW = 22
 
-// Where the sprite stands on the grid, and its eyes within the sprite.
-const LEFT = 7
-const TOP = 3
+// How far down the sprite stands, and where its eyes are within it.
+const TOP = 2
 const EYES = [7, 10]
 const EYE_ROW = 5
 
@@ -51,7 +51,9 @@ export function LargeWisp({ className }) {
     }
 
     const light = { x: 0.82, y: 0.11 }
-    const sizes = new Float32Array(COLUMNS * ROWS)
+    let columns = WIDE
+    let rows = 0
+    let sizes = new Float32Array(0)
     let pointer = null
     let frame = 0
     let visible = true
@@ -62,6 +64,9 @@ export function LargeWisp({ className }) {
 
       canvas.width = Math.round(canvas.clientWidth * scale)
       canvas.height = Math.round(canvas.clientHeight * scale)
+      columns = canvas.clientWidth < 560 ? NARROW : WIDE
+      rows = Math.round((canvas.height / canvas.width) * columns) || 0
+      sizes = new Float32Array(columns * rows)
     }
 
     function paint(time) {
@@ -71,7 +76,8 @@ export function LargeWisp({ className }) {
         return
       }
 
-      const cell = width / COLUMNS
+      const cell = width / columns
+      const left = Math.floor((columns - 13) / 2)
       const target = pointer ?? {
         x: 0.5 + Math.cos(time * 0.35 - 0.7) * 0.42,
         y: 0.14 + Math.sin(time * 0.7 - 0.4) * 0.08,
@@ -94,18 +100,17 @@ export function LargeWisp({ className }) {
       const grid = new Path2D()
       const glow = new Path2D()
 
-      for (let row = 0; row < ROWS; row++) {
-        for (let column = 0; column < COLUMNS; column++) {
+      for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++) {
           const x = (column + 0.5) * cell
           const y = (row + 0.5) * cell
-          const eye = isEye(column - LEFT, row - top, gazeX, gazeY, blink)
-          const body = !eye && isBody(column - LEFT, row - top, tail)
-          const far = Math.hypot(column + 0.5 - light.x * COLUMNS, row + 0.5 - light.y * ROWS)
+          const eye = isEye(column - left, row - top, gazeX, gazeY, blink)
+          const body = !eye && isBody(column - left, row - top, tail)
+          const far = Math.hypot(column + 0.5 - light.x * columns, row + 0.5 - light.y * rows)
           const lit = eye ? 0 : 1 - smooth(0.9, 2.7, far)
 
-          const index = row * COLUMNS + column
-          const rest = 0.07 * (0.1 + 0.9 * smooth(0, 0.25, Math.min(column, COLUMNS - 1 - column) / COLUMNS))
-          sizes[index] += ((body ? 0.45 : rest) - sizes[index]) * ease
+          const index = row * columns + column
+          sizes[index] += ((body ? 0.45 : 0.07) - sizes[index]) * ease
 
           const radius = cell * Math.max(sizes[index], 0.45 * lit)
           const path = lit > 0.25 ? glow : sizes[index] > 0.12 ? solid : grid
@@ -187,7 +192,6 @@ export function LargeWisp({ className }) {
       role="img"
       aria-label="A ghost drawn in dots, watching a small light"
       className={className}
-      style={{ aspectRatio: `${COLUMNS} / ${ROWS}` }}
     />
   )
 }

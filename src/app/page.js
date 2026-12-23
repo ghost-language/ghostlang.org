@@ -8,6 +8,7 @@ import { Glyph } from '@/components/micro/dots'
 import { Broadcast, Rings, Screen } from '@/components/micro/figures'
 import { LargeWisp } from '@/components/micro/large-wisp'
 import { Benchmarks, Conformance, Phases, Pipeline } from '@/components/micro/rust'
+import { Ruled } from '@/components/ruled'
 import { getCodeExamples } from '@/lib/code-examples'
 import { fetchLatestRelease } from '@/lib/releases'
 import { RECORDED, conformance } from '@/lib/rust-progress'
@@ -18,9 +19,11 @@ const MODULES = ['console', 'date', 'file', 'ghost', 'http', 'json', 'math', 'os
 
 const PLAN = 'https://github.com/ghost-language/ghost/blob/main/RUST.md'
 
+const CELL = 'min-w-0 px-4 py-8 sm:p-8'
+
 function Feature({ title, href, link, children, figure, className }) {
   return (
-    <article className={`card flex flex-col ${className}`}>
+    <article className={`${CELL} flex flex-col border-line ${className}`}>
       <div className="flex flex-1 items-center justify-center pb-8">{figure}</div>
       <h3 className="title text-xl">{title}</h3>
       <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-mute">
@@ -37,12 +40,12 @@ export default async function Home() {
   const total = conformance.reduce((sum, group) => sum + group.total, 0)
 
   return (
-    <main>
-      <div className="xl:flex">
-        <section className="flex min-w-0 flex-1 flex-col items-center justify-center px-4 pb-16 sm:px-8 xl:min-h-[calc(100vh-80px)] xl:pb-8">
-          <LargeWisp className="w-full max-w-[720px]" />
+    <main className="-mb-24">
+      <Ruled first className="flex flex-col items-center pb-16 sm:pb-20">
+        <LargeWisp className="aspect-[22/15] w-full sm:aspect-[40/15]" />
 
-          <h1 className="title mt-6 text-center text-[36px] leading-[1.05] sm:text-[46px]">
+        <div className="flex w-full flex-col items-center px-4 pt-10">
+          <h1 className="title text-center text-[38px] leading-[1.04] sm:text-[56px]">
             A small language that’s a joy to use
           </h1>
           <p className="mt-4 max-w-[46ch] text-center text-[17px] leading-relaxed text-mute">
@@ -65,15 +68,14 @@ export default async function Home() {
             <div className="text-mute"><dt>Runs on</dt><dd>macOS, Linux, Windows</dd></div>
             <div className="text-mute"><dt>License</dt><dd>MIT license</dd></div>
           </dl>
-        </section>
+        </div>
+      </Ruled>
 
-        <aside aria-label="Examples" className="island mx-2 p-2 xl:my-2 xl:ml-0 xl:h-[calc(100vh-80px)] xl:max-h-[900px] xl:min-h-[620px] xl:w-[min(40%,620px)] xl:shrink-0">
-          <CodePreview projects={getCodeExamples()} />
-        </aside>
-      </div>
+      <Ruled>
+        <CodePreview projects={getCodeExamples()} />
+      </Ruled>
 
-      <div className="page pt-16 lg:pt-24">
-      <section className="grid gap-3 lg:grid-cols-6">
+      <Ruled className="grid lg:grid-cols-6">
         <Feature
           className="lg:col-span-3"
           title="Arithmetic on whole lists"
@@ -93,7 +95,7 @@ export default async function Home() {
         </Feature>
 
         <Feature
-          className="lg:col-span-3"
+          className="border-t lg:col-span-3 lg:border-l lg:border-t-0"
           title="Errors that know what you meant"
           href="/docs/error-handling"
           link="What a report says"
@@ -115,7 +117,7 @@ export default async function Home() {
         </Feature>
 
         <Feature
-          className="lg:col-span-2"
+          className="border-t lg:col-span-2"
           title="Made to be embedded"
           href="/docs/embedding"
           link="Embed Ghost"
@@ -125,7 +127,7 @@ export default async function Home() {
         </Feature>
 
         <Feature
-          className="lg:col-span-2"
+          className="border-t lg:col-span-2 lg:border-l"
           title="A library you import by name"
           href="/docs/modules"
           link="How imports work"
@@ -146,7 +148,7 @@ export default async function Home() {
         </Feature>
 
         <Feature
-          className="md:col-span-1 lg:col-span-2"
+          className="border-t lg:col-span-2 lg:border-l"
           title="Lumen, for making games"
           href="/docs/lumen"
           link="Start a game"
@@ -154,60 +156,55 @@ export default async function Home() {
         >
           A 2D game engine with Ghost built in: drawing, sound, input, and a single file to ship.
         </Feature>
-      </section>
+      </Ruled>
 
-      <section id="rust" className="mt-24 sm:mt-28">
-        <div className="mb-10 grid items-end gap-6 lg:grid-cols-2">
-          <h2 className="title text-[34px] leading-none sm:text-[42px]">Ghost is moving to Rust</h2>
-          <p className="max-w-[56ch] text-[17px] leading-relaxed text-mute lg:justify-self-end">
-            The language stays the same. A compiler and a bytecode machine replace the interpreter that walks the syntax
-            tree, and 1.0 will be the Rust version. <a href={PLAN} className="link whitespace-nowrap text-ink">Read the plan</a>
+      <Ruled id="rust" className={`${CELL} grid items-end gap-6 sm:!py-16 lg:grid-cols-2`}>
+        <h2 className="title text-[34px] leading-none sm:text-[42px]">Ghost is moving to Rust</h2>
+        <p className="max-w-[56ch] text-[16px] leading-relaxed text-mute lg:justify-self-end">
+          The language stays the same. A compiler and a bytecode machine replace the interpreter that walks the syntax
+          tree, and 1.0 will be the Rust version. <a href={PLAN} className="link whitespace-nowrap text-ink">Read the plan</a>
+        </p>
+      </Ruled>
+
+      <Ruled className={CELL}>
+        <h3 className="sr-only">Phases</h3>
+        <Phases />
+      </Ruled>
+
+      <Ruled className="grid lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
+        <div className={CELL}>
+          <h3 className="title text-xl">{passing} of {total.toLocaleString('en')} test programs pass</h3>
+          <p className="mb-8 mt-2 text-[15px] leading-relaxed text-mute">
+            The same programs run on both versions. Each dot is one, and the small ones wait for a part that is not
+            built yet.
+          </p>
+          <Conformance />
+        </div>
+
+        <div className={`${CELL} flex flex-col border-t border-line lg:border-l lg:border-t-0`}>
+          <h3 className="title text-xl">Faster already</h3>
+          <p className="mb-8 mt-2 text-[15px] leading-relaxed text-mute">
+            The three benchmarks of eight that Rust can run so far, against the Go version.
+          </p>
+          <Benchmarks />
+          <p className="mt-auto pt-8 font-mono text-xs leading-5 text-mute">
+            Whole process, best of five. Measured {format(parseISO(RECORDED), 'd MMMM yyyy')}.
           </p>
         </div>
+      </Ruled>
 
-        <div className="space-y-3">
-          <div className="card">
-            <h3 className="sr-only">Phases</h3>
-            <Phases />
-          </div>
+      <Ruled>
+        <h3 className="title px-4 py-7 text-xl sm:px-8">One line, on its way to the machine</h3>
+        <Pipeline />
+      </Ruled>
 
-          <div className="grid gap-3 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
-            <div className="card">
-              <h3 className="title text-xl">{passing} of {total.toLocaleString('en')} test programs pass</h3>
-              <p className="mb-8 mt-2 text-[15px] leading-relaxed text-mute">
-                The same programs run on both versions. Each dot is one, and the small ones wait for a part that is not
-                built yet.
-              </p>
-              <Conformance />
-            </div>
-
-            <div className="card flex flex-col">
-              <h3 className="title text-xl">Faster already</h3>
-              <p className="mb-8 mt-2 text-[15px] leading-relaxed text-mute">
-                The three benchmarks of eight that Rust can run so far, against the Go version.
-              </p>
-              <Benchmarks />
-              <p className="mt-auto pt-8 font-mono text-xs leading-5 text-mute">
-                Whole process, best of five. Measured {format(parseISO(RECORDED), 'd MMMM yyyy')}.
-              </p>
-            </div>
-          </div>
-
-          <div className="card">
-            <h3 className="title mb-6 text-xl">One line, on its way to the machine</h3>
-            <Pipeline />
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-24 sm:mt-28">
-        <div className="mb-6 flex items-baseline justify-between gap-6">
+      <Ruled last className={`${CELL} sm:!py-16`}>
+        <div className="mb-8 flex items-baseline justify-between gap-6">
           <h2 className="title text-[34px] leading-none">From the blog</h2>
           <Link href="/blog" className="link text-[15px]">All posts</Link>
         </div>
         <PostList posts={posts} />
-      </section>
-      </div>
+      </Ruled>
     </main>
   )
 }

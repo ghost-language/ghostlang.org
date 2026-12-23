@@ -83,7 +83,7 @@ const CODE = [
 
 function Stage({ name, children }) {
   return (
-    <li className="flex min-w-0 flex-col rounded-well bg-card p-5">
+    <li className="flex min-w-0 flex-col border-t border-line px-4 py-6 sm:p-8 sm:even:border-l lg:[&:not(:first-child)]:border-l">
       <span className="label">{name}</span>
       <div className="flex flex-1 items-center pt-4 sm:min-h-[132px] sm:pt-0">{children}</div>
     </li>
@@ -95,7 +95,7 @@ export function Pipeline() {
   const nodes = [[90, 14, '+'], [52, 56, '*'], [128, 56, '4'], [24, 98, 'w'], [80, 98, 'h']]
 
   return (
-    <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <ol className="grid sm:grid-cols-2 lg:grid-cols-4">
       <Stage name="Source">
         <code className="font-mono text-[15px]">return w * h + 4</code>
       </Stage>
