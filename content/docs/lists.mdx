@@ -1,6 +1,6 @@
 ---
 title: "Lists"
-section: "Standard Objects"
+section: "Standard objects"
 ---
 
 Lists are an ordered list of elements of possibly different types identified by a number index. Each element in a list can be accessed individually by their index. Lists are constructed as a comma separated list of elements, can contain any type of value, and are enclosed by square brackets:
@@ -17,7 +17,7 @@ Lists are an ordered list of elements of possibly different types identified by 
 
 <callout>A list literal does not allow a trailing comma after its last element. A [map](/docs/maps) literal does.</callout>
 
-## Accessing Elements
+## Accessing elements
 
 You can access any element in a list by calling the subscript operator on it with the index of the element you want. Like most languages, indices start at zero:
 
@@ -63,9 +63,9 @@ console.log([[1, 2], [3, 4]] + [10, 20])  // >> [[11, 22], [13, 24]]
 console.log([[1, 2], [3, 4]] * 2)         // >> [[2, 4], [6, 8]]
 ```
 
-These are the same rules and the same operation as the [`math`](/docs/math#broadcasting) module's methods — `a + b` and `math.add(a, b)` are two ways of writing one thing. Lists have to be rectangular and hold only numbers to take part; anything else is an error rather than a guess.
+These are the same rules and the same operation as the [`math`](/docs/math#broadcasting) module's methods: `a + b` and `math.add(a, b)` are the same. Lists have to be rectangular and hold only numbers. Anything else is an error.
 
-`+` does not join two lists. Joining is [`concat()`](#concat), because the operators are arithmetic — if `+` meant joining, `-`, `*`, `/` and `%` would have no matching reading and the operators would stop agreeing with each other.
+`+` does not join two lists. Joining is [`concat()`](#concat), because the operators on lists are all arithmetic.
 
 ## Comparing
 
@@ -117,7 +117,7 @@ For the remainder of this documentation, we'll discuss each method available on 
   <p>[unshift](#unshift)</p>
 </Collection>
 
-Most of these return a **new** list and leave the receiver alone. The ones that mutate in place — `push`, `pop`, `shift`, `unshift`, `insertAt`, `removeAt`, and assignment through `[]` — say so below.
+Most of these return a **new** list and leave the receiver alone. The ones that mutate in place say so below: `push`, `pop`, `shift`, `unshift`, `insertAt`, `removeAt`, and assignment through `[]`.
 
 ### `chunk()`
 The `chunk` method splits the list into a new list of smaller lists of at most `size` elements each. The last chunk holds whatever is left over:
@@ -200,7 +200,7 @@ The `flatten` method returns a new list with every nested list's elements splice
 // [1, 2, 3]
 ```
 
-There is no depth argument — it flattens completely.
+There is no depth argument. It flattens completely.
 
 ### `indexOf()`
 The `indexOf` method returns the position of the first element equal to a value, or `-1` if there is none. It compares the same way [`contains()`](#contains) does, so a nested list matches on its contents:
@@ -224,7 +224,7 @@ values.insertAt(1, 99)
 An out-of-range position clamps to the nearest end rather than erroring.
 
 ### `isEmpty()`
-The `isEmpty` method reports whether the list has no elements — the same as `length() == 0`, and worth preferring over `if (list)`, since an empty list is [truthy](/docs/values#truthiness):
+The `isEmpty` method reports whether the list has no elements, the same as `length() == 0`. Use it instead of `if (list)`, since an empty list is [truthy](/docs/values#truthiness):
 
 ```typescript
 [].isEmpty()  // true
@@ -257,7 +257,7 @@ The `some` method reports whether **any** element satisfies a test. It stops at 
 ```
 
 ### `unshift()`
-The `unshift` method adds a value to the **front** of the list and returns its new length — the counterpart to [`push()`](#push). It **mutates** the list:
+The `unshift` method adds a value to the **front** of the list and returns its new length. It is the counterpart to [`push()`](#push). It **mutates** the list:
 
 ```typescript
 values = [1, 2, 3]
@@ -363,7 +363,7 @@ The `map` method builds a new list by running every element through a function. 
 // [2, 4, 6]
 ```
 
-For arithmetic specifically, the [operators](#arithmetic) already broadcast — `[1, 2, 3] * 2` is the same list without the function.
+For arithmetic specifically, the [operators](#arithmetic) already broadcast: `[1, 2, 3] * 2` is the same list without the function.
 
 ### `pop()`
 The `pop` method removes the **last** element from the list and returns it. It mutates the list. On an empty list it returns `null`:
@@ -398,7 +398,7 @@ The `reduce` method folds the list down to a single value. The function receives
 // 6
 ```
 
-An optional second argument seeds the accumulator. Without one, the first element seeds it — and reducing an empty list with no seed is an argument error, since there is nothing to answer with:
+An optional second argument seeds the accumulator. Without one, the first element seeds it, and reducing an empty list is an argument error:
 
 ```typescript
 [1, 2, 3].reduce(function (total, value, index) {

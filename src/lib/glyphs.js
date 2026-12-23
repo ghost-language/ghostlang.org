@@ -210,17 +210,17 @@ export const glyphs = {
 
 export const SECTIONS = {
   Introduction: 'ghost',
-  'Standard Library': 'console',
+  'Standard library': 'console',
   Language: 'language',
-  'Standard Objects': 'objects',
+  'Standard objects': 'objects',
   Embedding: 'embedding',
-  'Digging Deeper': 'scanning',
+  'Digging deeper': 'scanning',
   Lumen: 'lumen',
 }
 
 /** The glyph for a page of the documentation: its own, or its section's. */
 export function glyphFor(section, slug) {
-  if (SECTIONS[section] && section !== 'Standard Library') {
+  if (SECTIONS[section] && section !== 'Standard library') {
     return SECTIONS[section]
   }
 

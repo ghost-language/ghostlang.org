@@ -47,10 +47,10 @@ export function Rings({ className }) {
     })
 
   const callouts = [
-    { from: [159, 109], elbow: [92, 40], end: 80, text: 'A SCRIPT', anchor: 'end' },
-    { from: [204, 96], elbow: [258, 40], end: 270, text: 'GHOST' },
-    { from: [118, 146], elbow: [92, 196], end: 80, text: 'FUNCTIONS', anchor: 'end', second: 'YOU ADD' },
-    { from: [240, 164], elbow: [262, 196], end: 274, text: 'YOUR', second: 'PROGRAM' },
+    { from: [159, 109], elbow: [92, 40], end: 80, text: 'A script', anchor: 'end' },
+    { from: [204, 96], elbow: [258, 40], end: 270, text: 'Ghost' },
+    { from: [118, 146], elbow: [92, 196], end: 80, text: 'Functions', anchor: 'end', second: 'you add' },
+    { from: [240, 164], elbow: [262, 196], end: 274, text: 'Your', second: 'program' },
   ]
 
   return (

@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation'
+import { CommandBlock } from '@/components/command-block'
+import { Ruled, RuledTitle } from '@/components/ruled'
 
 const repositories = {
   ghost: 'https://github.com/ghost-language/ghost',
@@ -18,11 +20,12 @@ export default function Page({ params: { slug } }) {
   }
 
   return (
-    <main className="page pb-24 pt-10">
-      <div className="card font-mono text-[15px] leading-8">
-        <p className="break-words">go get ghostlang.org/x/{slug}</p>
-        <a href={repositories[slug]} className="link break-words text-mute">{repositories[slug]}</a>
-      </div>
+    <main>
+      <RuledTitle title={`ghostlang.org/x/${slug}`} />
+      <Ruled last className="min-h-[50vh] px-4 py-8 sm:p-8">
+        <CommandBlock commands={[`go get ghostlang.org/x/${slug}`]} />
+        <p className="mt-6 text-[15px]"><a href={repositories[slug]} className="link">Source on GitHub</a></p>
+      </Ruled>
     </main>
   )
 }

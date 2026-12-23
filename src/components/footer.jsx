@@ -44,10 +44,10 @@ export function Footer() {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-3 lg:gap-x-20">
           {COLUMNS.map(column => (
             <div key={column.name}>
-              <h2 className="label mb-2 !font-sans !text-[13px] !normal-case">{column.name}</h2>
+              <h2 className="mb-2 text-[13px] text-mute">{column.name}</h2>
               <ul>
                 {column.links.map(([name, href]) => (
-                  <li key={href}><Link href={href} className="block py-1 text-[14.5px] hover:underline hover:underline-offset-4">{name}</Link></li>
+                  <li key={href}><Link href={href} className="block py-1 text-[15px] hover:underline hover:underline-offset-4">{name}</Link></li>
                 ))}
               </ul>
             </div>

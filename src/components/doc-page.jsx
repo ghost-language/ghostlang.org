@@ -1,9 +1,9 @@
-import Link from 'next/link'
 import { allDocs, navigation } from 'contentlayer/generated'
 import { useMDXComponent } from 'next-contentlayer/hooks'
 import { components } from '@/components/mdx'
 import { Bars } from '@/components/micro/bars'
 import { Glyph } from '@/components/micro/dots'
+import { PageLinks } from '@/components/page-links'
 import { Joint } from '@/components/ruled'
 import { cn } from '@/lib/utils'
 import { glyphFor } from '@/lib/glyphs'
@@ -21,18 +21,6 @@ function Joints({ className }) {
       <Joint className={cn('-left-1 sm:hidden md:block', className)} />
       <Joint className={cn('-right-1 sm:hidden xl:block', className)} />
     </>
-  )
-}
-
-function Neighbour({ page, label, className }) {
-  return (
-    <Link
-      href={page.href}
-      className={cn('block border-line px-4 py-6 transition-colors hover:bg-card focus-visible:outline-offset-[-3px] sm:p-8', className)}
-    >
-      <span className="block text-[13px] text-mute">{label}</span>
-      <span className="mt-1 block text-[18px] font-medium tracking-[-0.02em]">{page.name}</span>
-    </Link>
   )
 }
 
@@ -64,18 +52,11 @@ export function DocPage({ page }) {
           </article>
         </div>
 
-        <nav aria-label="Pages" className="relative grid border-t border-line sm:grid-cols-2">
+        <div className="relative border-t border-line">
           <Joints className="-top-1" />
           <Joints className="-bottom-1" />
-          {previous && <Neighbour page={previous} label="Previous" />}
-          {next && (
-            <Neighbour
-              page={next}
-              label="Next"
-              className={cn('sm:col-start-2 sm:border-l sm:text-right', previous && 'max-sm:border-t')}
-            />
-          )}
-        </nav>
+          <PageLinks previous={previous} next={next} />
+        </div>
       </main>
 
       <aside className="sticky top-16 hidden h-[calc(100vh-64px)] w-[264px] shrink-0 flex-col xl:flex">
@@ -93,7 +74,7 @@ export function DocPage({ page }) {
                 <li key={`${slug}-${i}`}>
                   <a
                     href={`#${slug}`}
-                    className={`block break-words rounded-lg px-2.5 py-1.5 text-[13.5px] leading-5 transition-colors hover:bg-card ${level === 3 ? 'pl-6 text-mute hover:text-ink' : ''}`}
+                    className={`block break-words rounded-lg px-2.5 py-1.5 text-[14px] leading-5 transition-colors hover:bg-card ${level === 3 ? 'pl-6 text-mute hover:text-ink' : ''}`}
                   >
                     {text}
                   </a>

@@ -1,6 +1,6 @@
 ---
 title: "Ghost"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 ```typescript
@@ -21,7 +21,7 @@ The `ghost` module exposes the interpreter itself: its version, the names it cur
 
 ### `ghost.abort()`
 
-Raises a [value error](/docs/error-handling#kinds-of-error) carrying the given message, stopping the program. This is the one place a script raises an error deliberately, rather than an operation failing on its own. Passing `null` instead does nothing, so a check with nothing to report can hand back `null` and be aborted on unconditionally.
+Raises a [value error](/docs/error-handling#kinds-of-error) carrying the given message, stopping the program. Passing `null` does nothing, so a check can return either a message or `null` and its result can be passed straight to `ghost.abort()`.
 
 ```typescript
 ghost.abort("A critical error was encountered. Aborting.")
@@ -29,7 +29,7 @@ ghost.abort("A critical error was encountered. Aborting.")
 // expected output: A critical error was encountered. Aborting.
 ```
 
-It takes exactly one argument, and that argument must be a string or `null`.
+It takes one argument, a string or `null`.
 
 ### `ghost.execute()`
 
@@ -67,7 +67,7 @@ $ go build -buildmode=plugin -o example.so main.go
 ghost.extend('./example.so')
 ```
 
-<callout>**Go plugins are unavailable on Windows.** Go's `plugin` package has no Windows implementation at all, so `ghost.extend()` cannot be used there, even though Ghost itself ships Windows binaries. On Linux and macOS, a plugin must also be built with the same Go toolchain version, and against the same version of Ghost, as the interpreter loading it — otherwise Go refuses to open it.</callout>
+<callout>**Go plugins are unavailable on Windows.** Go's `plugin` package has no Windows implementation at all, so `ghost.extend()` cannot be used there, even though Ghost itself ships Windows binaries. On Linux and macOS, a plugin must also be built with the same Go toolchain version, and against the same version of Ghost, as the interpreter loading it. Otherwise Go refuses to open it.</callout>
 
 A plugin's module becomes importable the moment it registers, because `import` resolves at the point it runs rather than ahead of time:
 

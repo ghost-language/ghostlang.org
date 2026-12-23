@@ -31,3 +31,13 @@ export function Ruled({ id, first = false, last = false, className, children }) 
     </section>
   )
 }
+
+/** The top of a page: what it is called, and a line about it. */
+export function RuledTitle({ title, children }) {
+  return (
+    <Ruled first className="px-4 pb-10 pt-8 sm:px-8 lg:pb-14 lg:pt-16">
+      <h1 className="title break-words text-4xl leading-none sm:text-[44px]">{title}</h1>
+      {children && <p className="mt-4 max-w-[60ch] text-[17px] text-mute">{children}</p>}
+    </Ruled>
+  )
+}

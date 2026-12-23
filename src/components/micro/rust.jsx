@@ -84,7 +84,7 @@ const CODE = [
 function Stage({ name, children }) {
   return (
     <li className="flex min-w-0 flex-col border-t border-line px-4 py-6 sm:p-8 sm:even:border-l lg:[&:not(:first-child)]:border-l">
-      <span className="label">{name}</span>
+      <span className="text-[13px] text-mute">{name}</span>
       <div className="flex flex-1 items-center pt-4 sm:min-h-[132px] sm:pt-0">{children}</div>
     </li>
   )

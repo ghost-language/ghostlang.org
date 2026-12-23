@@ -9,7 +9,7 @@ import "lumen:filesystem"
 
 Saved games belong in the player's own data directory, not next to the program: a game installed read-only cannot write to its own folder. Ghost's built-in [`file`](/docs/file) module reads and writes next to the source, which is right for assets and wrong for saves, so Lumen adds this module.
 
-## Where Saves Go
+## Where saves go
 
 | Platform | Location |
 | --- | --- |
@@ -42,9 +42,9 @@ Save paths cannot escape the save directory.
 | `getDirectoryItems([name])` | Lists a directory's contents. |
 | `readAsset(path)` | Reads a file shipped with the game, read-only. |
 
-## Saving and Loading
+## Saving and loading
 
-`read()` returns `null` when the file does not exist, so "no save yet" is an ordinary case rather than an error. Combined with [`json`](/docs/json) — imported, like everything else — a save is a few lines:
+`read()` returns `null` when the file does not exist, so "no save yet" is an ordinary case rather than an error. Combined with [`json`](/docs/json), a save is a few lines:
 
 ```typescript
 import "ghost:json"
@@ -73,7 +73,7 @@ function loadGame() {
 }
 ```
 
-## Reading Shipped Data
+## Reading shipped data
 
 `readAsset(path)` is the read-only counterpart, resolved against the game's own directory. Use it for maps, dialogue, and other data you ship with the game:
 
@@ -86,4 +86,4 @@ function load() {
 }
 ```
 
-This is what lets a packaged `.lumen` game read its own data files — the assets are unpacked to a cache directory on first run, and `readAsset` resolves against wherever they actually landed.
+This is what lets a packaged `.lumen` game read its own data files. The assets are unpacked to a cache directory on first run, and `readAsset` looks for them there.

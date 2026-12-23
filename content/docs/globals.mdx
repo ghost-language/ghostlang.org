@@ -1,19 +1,19 @@
 ---
 title: "Globals"
-section: "Standard Library"
+section: "Standard library"
 ---
 
-Ghost's standard library is **import-only**. Two names are the exception: `console` and `type` are reachable from any script with no `import` at all. Everything else — `math`, `date`, `random`, `os`, `file`, `path`, `json`, `http`, `ghost` — has to be [imported by name](/docs/modules#importing-the-standard-library) before a script can use it.
+Ghost's standard library is **import-only**. Two names are the exception: `console` and `type` are reachable from any script with no `import` at all. Everything else (`math`, `date`, `random`, `os`, `file`, `path`, `json`, `http`, `ghost`) has to be [imported by name](/docs/modules#importing-the-standard-library) before a script can use it.
 
 ```typescript
-console.log(type(3.14)) // >> number — both available with no import
+console.log(type(3.14)) // >> number
 
 import "ghost:math"
 
 console.log(math.sqrt(16)) // >> 4
 ```
 
-<callout>A script says what it uses. `console` and `type` are global because they are reached for constantly and are small enough in surface to earn it — not because "frequently used" is a standing invitation to add a third.</callout>
+<callout>`console` and `type` are global because nearly every script uses them.</callout>
 
 ## `console`
 
@@ -25,7 +25,7 @@ console.log("count:", 3, true)   // >> count: 3 true
 console.log()                    // >> (a blank line)
 ```
 
-Multiple arguments are joined with a single space and each is converted to its string form first, so — unlike the `+` operator — `console.log()` is happy to mix types.
+Multiple arguments are joined with a single space and each is converted to its string form first, so `console.log()` can mix types. The `+` operator cannot.
 
 Inside an [`http.handle()`](/docs/http#httphandle) callback, `console.log()` writes to the response body rather than the terminal.
 
@@ -46,7 +46,7 @@ console.log(type({ a: 1 }))   // >> map
 console.log(type(console))    // >> library_module
 ```
 
-Functions report `function`, classes report `class`, and an instance of any class reports `instance` — `type()` names the kind of value, not the class it came from.
+Functions report `function`, classes report `class`, and an instance of any class reports `instance`, whichever class it came from.
 
 ```typescript
 class Dog {}
@@ -55,4 +55,4 @@ console.log(type(Dog))         // >> class
 console.log(type(new Dog()))   // >> instance
 ```
 
-`type()` takes exactly one argument.
+`type()` takes one argument.

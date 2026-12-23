@@ -32,7 +32,7 @@ export function CodePreview({ projects }) {
             ))}
           </div>
 
-          <h2 className="title text-[28px] leading-[1.1]">{project.tagline}</h2>
+          <h2 className="title text-2xl leading-tight">{project.tagline}</h2>
           <p className="mt-4 text-[15px]"><Link href={project.href} className="link">{project.name} docs</Link></p>
         </div>
 

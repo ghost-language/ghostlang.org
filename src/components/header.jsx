@@ -22,7 +22,7 @@ export function Header() {
           <NavigationLink
             key={link.href}
             {...link}
-            className="flex h-9 items-center rounded-full px-4 text-[14.5px] text-mute hover:text-ink aria-[current]:bg-card aria-[current]:text-ink"
+            className="flex h-9 items-center rounded-full px-4 text-[15px] text-mute hover:text-ink aria-[current]:bg-card aria-[current]:text-ink"
           >
             {name}
           </NavigationLink>

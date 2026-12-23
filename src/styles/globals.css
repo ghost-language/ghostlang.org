@@ -29,20 +29,14 @@
 @layer components {
   .page { @apply mx-auto w-full max-w-[1120px] px-4 sm:px-8; }
 
-  .card { @apply min-w-0 rounded-card border border-line bg-paper p-5 sm:p-7; }
-  .label { @apply font-mono text-xs uppercase leading-5 text-mute; }
   .title { @apply font-medium tracking-[-0.035em]; text-wrap: balance; }
   .link { @apply underline decoration-faint underline-offset-4 transition-colors hover:decoration-ink; }
 
   .button {
-    @apply inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-[18px] text-[14.5px] font-medium transition-colors;
+    @apply inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-[18px] text-[15px] font-medium transition-colors;
   }
   .button-ink { @apply bg-ink text-paper hover:bg-[#33363c]; }
   .button-well { @apply bg-card text-ink hover:bg-well; }
-
-  /* A heading and the values under it, as on a specimen label. */
-  .specs { @apply grid grid-cols-[auto_minmax(0,1fr)] gap-x-8 gap-y-0.5 font-mono text-[13px] leading-6; }
-  .specs dt { @apply text-mute; }
 
   .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
 }
@@ -88,9 +82,9 @@
 .prose a:hover { text-decoration-color: var(--ink); }
 
 .prose pre {
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 20px 22px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.7;
   scrollbar-width: thin;
   scrollbar-color: var(--faint) transparent;
@@ -104,14 +98,14 @@
 }
 .prose code::before, .prose code::after { content: none !important; }
 
-.prose table { display: block; overflow-x: auto; font-size: 14.5px; }
-.prose thead th { font-family: var(--font-geist-mono); font-size: 12px; font-weight: 400; text-transform: uppercase; color: var(--mute); }
+.prose table { display: block; overflow-x: auto; font-size: 15px; }
+.prose thead th { font-size: 13px; font-weight: 400; color: var(--mute); }
 .prose img { image-rendering: pixelated; border-radius: 12px; }
 
 .prose callout {
   display: block;
   margin-block: 1.6em;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--card);
   padding: 18px 22px;
 }

@@ -10,7 +10,7 @@ import "lumen:lumen"
 
 Two small modules for talking to the machine and to the engine itself: `system` for the clipboard, the browser, and the power supply, and `lumen` for quitting and frame pacing.
 
-## The `system` Module
+## The `system` module
 
 ### Methods
 
@@ -40,7 +40,7 @@ if (power[0] == 'battery') {
 | `system.os` | `darwin`, `linux`, `windows`, and so on. |
 | `system.processorCount` | Logical CPUs the machine has. |
 
-## The `lumen` Module
+## The `lumen` module
 
 ### Methods
 
@@ -50,7 +50,7 @@ if (power[0] == 'battery') {
 | `setTargetFps(n)` | Caps the frame rate. `0` uncaps it. |
 | `getTargetFps()` | The current cap. |
 
-The default is 60. An uncapped game runs as fast as it can, which is what [`window.setVsync()`](/docs/window#size-and-mode) is usually the better answer to.
+The default is 60. An uncapped game runs as fast as it can. [`window.setVsync()`](/docs/window#size-and-mode) is usually a better choice.
 
 ```typescript
 function keypressed(key, isRepeat) {

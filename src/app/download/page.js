@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { CommandBlock } from '@/components/command-block'
 import { Glyph } from '@/components/micro/dots'
-import { Ruled } from '@/components/ruled'
+import { Ruled, RuledTitle } from '@/components/ruled'
 import { ReleaseDownloads } from '@/components/release-downloads'
 import { fetchLatestRelease, releasesUrl } from '@/lib/releases'
 
@@ -32,7 +32,7 @@ const PROJECTS = [
     repository: 'lumen',
     name: 'Lumen',
     glyph: 'lumen',
-    description: 'The 2D game engine for Ghost. Ghost is built into it, so a game needs nothing else.',
+    description: 'A 2D game engine that runs Ghost. Ghost is built in, so you don’t need to install it separately.',
     cask: 'lumen',
     docs: '/docs/lumen',
     notes: {
@@ -55,7 +55,7 @@ function Project({ project, release }) {
         </a>
       </div>
 
-      <h2 className="title text-[28px] leading-none">{project.name}</h2>
+      <h2 className="title text-2xl leading-none">{project.name}</h2>
       <p className="mb-8 mt-3 text-[15px] leading-relaxed text-mute">
         {project.description} <Link href={project.docs} className="link whitespace-nowrap text-ink">Read the docs</Link>
       </p>
@@ -84,10 +84,7 @@ export default async function Download() {
 
   return (
     <main>
-      <Ruled first className="px-4 pb-10 pt-8 sm:px-8 lg:pb-14 lg:pt-16">
-        <h1 className="title text-4xl leading-none sm:text-[44px]">Download</h1>
-        <p className="mt-4 max-w-[60ch] text-[17px] text-mute">Ghost and Lumen, for macOS, Linux, and Windows.</p>
-      </Ruled>
+      <RuledTitle title="Download">Ghost and Lumen, for macOS, Linux, and Windows.</RuledTitle>
 
       <Ruled className="grid lg:grid-cols-2">
         {PROJECTS.map((project, idx) => (
@@ -99,18 +96,12 @@ export default async function Download() {
         <div className={CELL}>
           <h2 className="title text-2xl leading-tight">With Homebrew, on a Mac</h2>
           <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-mute">
+            <p>Ghost and Lumen share a tap, so you only add it once.</p>
             <p>
-              Both projects live in the same tap, so tapping it once covers Ghost, Lumen, and anything else the project
-              ships later.
+              Homebrew asks you to trust a tap that isn’t its own before it loads anything from it. Trusting this one
+              covers both.
             </p>
-            <p>
-              Homebrew asks you to trust a tap outside its own before it will load anything from it. Trusting this one
-              covers every cask in it, now and later.
-            </p>
-            <p>
-              Both are casks rather than formulae because they ship pre-built binaries. Casks are macOS-only; on Linux
-              and Windows, take the archives above.
-            </p>
+            <p>Casks only work on macOS. On Linux and Windows, use the builds above.</p>
           </div>
         </div>
 

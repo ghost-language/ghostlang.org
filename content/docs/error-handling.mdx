@@ -1,15 +1,15 @@
 ---
-title: "Error Handling"
+title: "Error handling"
 section: "Language"
 ---
 
-Ghost has **no exceptions**. There is no `try`, no `catch`, and no `throw`. Every failure — a syntax error, a type mismatch, a bad argument, a missing file — is an ordinary value that travels back up the call chain until it reaches the top, where it is reported and the program stops.
+Ghost has **no exceptions**. There is no `try`, no `catch`, and no `throw`. Every failure, from a syntax error to a missing file, is an ordinary value that travels back up the call chain until it reaches the top, where it is reported and the program stops.
 
 That is a deliberate design decision rather than a missing feature: an error in Ghost is data, not control flow.
 
 ## What a failure looks like
 
-Every failure Ghost reports carries the same five things: what sort of mistake it is, a sentence saying what happened, the exact place it happened with the offending text underlined, what was in flight at the time, and — where there is one — what to do about it.
+Every failure Ghost reports carries the same five things: what sort of mistake it is, a sentence saying what happened, the place it happened with the offending text underlined, which calls were running, and a suggested fix where there is one.
 
 ```
 name error: `mesage` is not defined
@@ -24,11 +24,11 @@ name error: `mesage` is not defined
 
 Reading it top to bottom:
 
-- **`name error`** — the *kind* of mistake, named below. Ghost never reports a generic "runtime error".
-- **`example.gs:4:22`** — the file, line, and column.
-- **The quoted line** — the source itself, with `^` under exactly the text that failed.
-- **`= in greet(), called at ...`** — the call trace, recorded as the error unwinds. Deep traces are capped at eight frames, with a count of the rest.
-- **`= help:`** — what to do next, rather than a restatement of the problem.
+- **`name error`**: the *kind* of mistake, named below. Ghost never reports a generic "runtime error".
+- **`example.gs:4:22`**: the file, line, and column.
+- **The quoted line**: the source itself, with `^` under the text that failed.
+- **`= in greet(), called at ...`**: the call trace, recorded as the error unwinds. Deep traces are capped at eight frames, with a count of the rest.
+- **`= help:`**: what to do next.
 
 Not every failure has all of these. A trace only appears when the error happened inside a call, and a help line only when there is something useful to say.
 
@@ -46,7 +46,7 @@ The first two words say what sort of mistake it is before the sentence explains 
 | `value error` | a value of the right type the operation cannot accept |
 | `property error` | a member the value does not have |
 | `import error` | a module that could not be found, read, or resolved |
-| `system error` | the world outside the program refusing — a missing file, a port that will not bind |
+| `system error` | something outside the program failed, such as a missing file or a port that will not bind |
 | `internal error` | a bug in Ghost itself, with a note asking for it to be reported |
 
 ## Syntax errors
@@ -78,7 +78,7 @@ name error: `mesage` is not defined
   = help: did you mean `message`?
 ```
 
-The suggestion is a real edit-distance search over the names actually in scope — variables, class members, or a module's own methods, depending on where the mistake is — not a guess. The same machinery covers misspelled properties and misspelled imports:
+The suggestion comes from an edit-distance search over the names in scope: variables, class members, or a module's own methods, depending on where the mistake is. The same search covers misspelled properties and misspelled imports:
 
 ```
 property error: module `math` has no property `pii`
@@ -138,7 +138,7 @@ argument error: `math.sqrt()` expects 1 argument, got 0
   |      ^^^^
 ```
 
-[Functions and methods you define yourself](/docs/functions#argument-count) are checked for a minimum but have no maximum, so the wording differs — `expects at least 2 arguments, got 1`. Either way the error is raised before the body runs, so no frame for the call appears in the trace — it never started.
+[Functions and methods you define yourself](/docs/functions#argument-count) are checked for a minimum but have no maximum, so the wording differs: `expects at least 2 arguments, got 1`. Either way the error is raised before the body runs, so no frame for the call appears in the trace.
 
 ## Nothing can crash the host
 
@@ -146,7 +146,7 @@ A Ghost program cannot take down the Go program running it. Runaway recursion is
 
 ## Raising an error yourself
 
-[`ghost.abort()`](/docs/ghost#ghostabort) is the one place a script deliberately raises an error rather than an operation failing on its own:
+[`ghost.abort()`](/docs/ghost#ghostabort) is how a script raises an error itself:
 
 ```typescript
 import "ghost:ghost"
@@ -154,11 +154,11 @@ import "ghost:ghost"
 ghost.abort("Something bad happened")
 ```
 
-It takes exactly one argument, and that argument must be a string or `null`. A string raises a value error carrying that message; `null` does nothing at all, which lets a check with nothing to complain about hand back `null` and be aborted on unconditionally.
+It takes one argument, a string or `null`. A string raises a value error carrying that message. `null` does nothing, so a check can return either a message or `null` and its result can be passed straight to `ghost.abort()`.
 
 ## Values that aren't errors
 
-Not every miss is an error. A few operations answer with `null` instead, and are worth knowing so you don't reach for error handling where a comparison will do:
+Not every miss is an error. A few operations answer with `null` instead, so a comparison is enough to check for them:
 
 - A list index that is out of range.
 - A map key that isn't present.

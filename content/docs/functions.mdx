@@ -5,7 +5,7 @@ section: "Language"
 
 Functions are first-class values in Ghost. That means they can be stored in variables, passed as arguments to other functions, and returned as results. This gives great flexibility to the language.
 
-## Defining Functions
+## Defining functions
 
 You define functions using the `function` statement, followed by a list of parameters, and a body:
 
@@ -23,7 +23,7 @@ function sum(a, b) {
 }
 ```
 
-## Calling Functions
+## Calling functions
 
 Once you have a function, calling it is as simple as passing the required parameters along with the function name:
 
@@ -31,9 +31,9 @@ Once you have a function, calling it is as simple as passing the required parame
 value = sum(1, 2)
 ```
 
-The assigned value is whatever the function's `return` statement produced. A function that falls off the end of its body without returning gives back `null` — the last expression in a body is not an implicit return value.
+The assigned value is whatever the function's `return` statement produced. A function that falls off the end of its body without returning gives back `null`. The last expression in a body is not returned for you.
 
-## Default Parameters
+## Default parameters
 
 A parameter may declare a default value, used when the caller leaves that argument out:
 
@@ -46,9 +46,9 @@ console.log(greet("Ghost"))       // >> Hello, Ghost
 console.log(greet("Ghost", "Hi")) // >> Hi, Ghost
 ```
 
-The default expression is evaluated when the function is called, not when it is defined, and it is evaluated in the function's own scope — so a default can reference an earlier parameter or a name from the enclosing scope.
+The default expression is evaluated when the function is called, not when it is defined, and it is evaluated in the function's own scope, so a default can reference an earlier parameter or a name from the enclosing scope.
 
-## Argument Count
+## Argument count
 
 A function has a **minimum** but no maximum. Leaving a required parameter unbound is an [argument error](/docs/error-handling#argument-errors) naming the call:
 
@@ -61,15 +61,15 @@ sum(1)
 // argument error: `sum()` expects at least 2 arguments, got 1
 ```
 
-The error is raised before the body runs, so a miscall never half-executes, and no call frame is added to the report — the call never got started.
+The error is raised before the body runs, so a bad call never runs partway, and no call frame is added to the report.
 
-Extra arguments, on the other hand, are simply dropped:
+Extra arguments are dropped:
 
 ```typescript
 console.log(sum(1, 2, 3, 4)) // >> 3
 ```
 
-That is what lets a function name only the parameters its body actually uses. A [`map()`](/docs/lists#map) callback is handed both the element and its index, but a callback that only wants the element can just say so:
+A function only has to name the parameters it uses. A [`map()`](/docs/lists#map) callback is given both the element and its index, but it can take the element alone:
 
 ```typescript
 console.log([1, 2, 3].map(function (item) {
@@ -83,7 +83,7 @@ A parameter with a default is optional and does not count toward the minimum. A 
 
 <callout>Standard library functions are stricter: they enforce a maximum as well, so `math.sqrt(16, 2)` is an argument error rather than a silently ignored second argument. A library call has one known shape; a function you write is often a callback whose caller decides what to pass.</callout>
 
-## Rest Parameters
+## Rest parameters
 
 The **last** parameter may be written `...name`, which collects every remaining argument into a list:
 
@@ -102,7 +102,7 @@ console.log(sum(1, 2, 3)) // >> 6
 console.log(sum())        // >> 0
 ```
 
-It is always a list, even when there was nothing left to collect — an empty one, never `null`. A rest parameter cannot have a default, since it is already optional, and writing `...` anywhere but last is a syntax error.
+It is always a list, even when there was nothing left to collect, in which case it is empty. A rest parameter cannot have a default, since it is already optional, and writing `...` anywhere but last is a syntax error.
 
 Ordinary parameters may come before it:
 
@@ -131,9 +131,9 @@ The same works inside a list literal, which is the tidy way to build one list ou
 console.log([0, ...[1, 2], 3]) // >> [0, 1, 2, 3]
 ```
 
-What you spread has to be a list; spreading anything else is a type error. `...` is only meaningful in those two places — written anywhere else, such as `x = ...list`, it is a syntax error rather than a value.
+What you spread has to be a list; spreading anything else is a type error. `...` is only allowed in those two places. Anywhere else, such as `x = ...list`, it is a syntax error.
 
-## Anonymous Functions
+## Anonymous functions
 
 Functions are _first class_ in Ghost, which just means they are real values that you can get a reference to, store in variables, pass around, etc.
 
@@ -190,4 +190,4 @@ newFunction = returnFunction()
 newFunction() // >> outside
 ```
 
-Note that a closure can _read_ those variables but assigning to one inside the inner function creates a local instead. See [Variables](/docs/variables#assignment-inside-a-function-is-always-local).
+A closure can _read_ those variables, but assigning to one inside the inner function creates a local instead. See [Variables](/docs/variables#assignment-inside-a-function-is-always-local).

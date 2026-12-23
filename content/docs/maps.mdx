@@ -1,9 +1,9 @@
 ---
 title: "Maps"
-section: "Standard Objects"
+section: "Standard objects"
 ---
 
-Maps — sometimes called _associative arrays_, _hashes_, or _dictionaries_ in other programming languages, store a collection of key-value pairings. Maps are constructed as a comma-separated list of key-value pairs enclosed by curly braces. Each key-value pair uses a colon to differentiate between the key and the value.
+Maps, called _associative arrays_, _hashes_, or _dictionaries_ in other programming languages, store a collection of key-value pairs. Maps are constructed as a comma-separated list of key-value pairs enclosed by curly braces. Each key-value pair uses a colon to differentiate between the key and the value.
 
 ```typescript
 {
@@ -22,7 +22,7 @@ A key written as a bare identifier is taken as a string, so these two are the sa
 
 Strings, numbers, and booleans can all be used as keys.
 
-When a value is already in a variable of the same name as the key, the key can be left off entirely — the **shorthand** form:
+When a value is already in a variable of the same name as the key, the key can be left off. This is the **shorthand** form:
 
 ```typescript
 name = "Ghost"
@@ -36,7 +36,7 @@ Shorthand and ordinary pairs mix freely in one literal: `{ name, count: 2 }`. Th
 
 ## Order
 
-A map remembers the order its keys were **first inserted**, and every operation that walks it — [`for ... in`](/docs/control-flow#for--in-statement), [`keys()`](#keys), [`values()`](#values), [`entries()`](#entries) — reports that order.
+A map remembers the order its keys were **first inserted**, and every operation that walks it reports that order: [`for ... in`](/docs/control-flow#for--in-statement), [`keys()`](#keys), [`values()`](#values), and [`entries()`](#entries).
 
 ```typescript
 scores = { zebra: 1, apple: 2 }
@@ -52,7 +52,7 @@ Two things cannot carry an order through, because there is none for them to carr
 - [`json.encode()`](/docs/json#encode) writes a map's keys alphabetically whatever order they went in, and [`json.decode()`](/docs/json#decode) cannot recover the order a JSON text was written in. A decoded map still has a fixed, repeatable order, just not the document's.
 - A map built by a Go program [embedding Ghost](/docs/embedding) starts life as a Go map, which has no order of its own. It settles into one and keeps it from then on.
 
-## Accessing Elements
+## Accessing elements
 
 You can access any element in a map by calling the subscript operator on it with the _key_ of the element you want.
 
@@ -76,9 +76,9 @@ Calling a key that does not exist will return a `null` value.
 console.log(people["Arasaka"]) // >> null
 ```
 
-## Adding and Changing Elements
+## Adding and changing elements
 
-Assigning through either form adds the key if it isn't there, and replaces the value if it is. Maps are mutable and are held by reference, so a map passed into a function and changed there stays changed afterwards — which makes a map the usual home for state a function needs to update.
+Assigning through either form adds the key if it isn't there, and replaces the value if it is. Maps are mutable and are held by reference, so a map passed into a function and changed there stays changed afterwards. Use one for state that a function needs to update.
 
 ```typescript
 people["Arasaka"] = 12
@@ -140,7 +140,7 @@ console.log(config.window.width) // >> 1280
 </Collection>
 
 ### `entries()`
-The `entries` method returns the map as a [list](/docs/lists) of `[key, value]` pairs, in insertion order — the counterpart to `keys()` and `values()` when you want both at once:
+The `entries` method returns the map as a [list](/docs/lists) of `[key, value]` pairs, in insertion order:
 
 ```typescript
 { a: 1, b: 2 }.entries()
@@ -149,7 +149,7 @@ The `entries` method returns the map as a [list](/docs/lists) of `[key, value]` 
 ```
 
 ### `get()`
-The `get` method reads a key, and takes an optional fallback for when the key is absent. Without one, a missing key answers `null` — the same as `[]` indexing.
+The `get` method reads a key, and takes an optional fallback for when the key is absent. Without one, a missing key answers `null`, the same as `[]` indexing.
 
 ```typescript
 scores = { a: 1 }
@@ -200,7 +200,7 @@ defaults.merge({ width: 1280 })
 ```
 
 ### `remove()`
-The `remove` method deletes a key and answers the value that was stored under it. A key that was not there answers `null` rather than erroring — the same leniency reading a missing key has. It mutates the map:
+The `remove` method deletes a key and answers the value that was stored under it. A key that was not there answers `null`, as reading one does. It mutates the map:
 
 ```typescript
 scores = { a: 1, b: 2 }
@@ -213,7 +213,7 @@ console.log(scores.keys())      // >> [b]
 The removed key leaves no gap in the map's [order](#order).
 
 ### `set()`
-The `set` method assigns a key and returns the map itself, so calls can be chained. It mutates the map, exactly as assigning through `[]` or `.` does:
+The `set` method assigns a key and returns the map itself, so calls can be chained. It mutates the map, as assigning through `[]` or `.` does:
 
 ```typescript
 config = {}
@@ -232,6 +232,6 @@ The `values` method returns the map's values as a [list](/docs/lists):
 // [1, 2]
 ```
 
-A map's `values()` line up with its [`keys()`](#keys) — both report insertion order, so the same position in each refers to the same pair.
+A map's `values()` line up with its [`keys()`](#keys): the same position in each refers to the same pair.
 
 <callout>There is no `forEach` on a map. Use [`for ... in`](/docs/control-flow#for--in-statement), which gives you the key and the value together.</callout>

@@ -1,6 +1,6 @@
 ---
 title: "OS"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 ```typescript
@@ -38,7 +38,7 @@ os.exit(0, "Process completed successfully")
 // expected output: Process completed successfully
 ```
 
-The message is optional; `os.exit(1)` exits quietly. Arguments are validated before anything is printed, so a miscall does not half-run. Nothing deferred runs either — the process ends immediately.
+The message is optional; `os.exit(1)` prints nothing. Arguments are checked before anything is printed. The process ends immediately, and nothing deferred runs.
 
 ### `os.sleep()`
 
@@ -49,7 +49,7 @@ Pauses for the given number of milliseconds. A negative duration is a value erro
 os.sleep(1000)
 ```
 
-<callout>Pausing lives here rather than on [`date`](/docs/date): stopping the program is something the program does, not something a calendar instant does. Reading the clock is [`date.now()`](/docs/date#building-and-converting).</callout>
+<callout>To read the clock, use [`date.now()`](/docs/date#building-and-converting).</callout>
 
 ## Properties
 
