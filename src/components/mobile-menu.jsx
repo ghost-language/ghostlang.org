@@ -3,6 +3,7 @@
 import * as React from 'react'
 import Link from 'next/link'
 import * as Dialog from '@radix-ui/react-dialog'
+import { Logo } from '@/components/micro/wisp'
 import { DocsNavigation } from '@/components/docs-navigation'
 
 export function MobileMenu({ links, sections }) {
@@ -16,7 +17,8 @@ export function MobileMenu({ links, sections }) {
       <Dialog.Portal>
         <Dialog.Content className="fixed inset-0 z-50 overflow-y-auto bg-paper pb-8 md:hidden" aria-describedby={undefined}>
           <div className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-line bg-paper px-4">
-            <Dialog.Title className="text-[17px] font-medium tracking-[-0.03em]">Menu</Dialog.Title>
+            <Dialog.Title className="sr-only">Menu</Dialog.Title>
+            <Link href="/" onClick={close}><Logo /></Link>
             <Dialog.Close className="button button-well">Close</Dialog.Close>
           </div>
 

@@ -1,7 +1,8 @@
-import { DotPath } from '@/components/micro/dots'
-import { sprite } from '@/lib/glyphs'
-
-/** The Ghost mark: solid, for the logo and anywhere too small for dots. */
+/**
+ * The Ghost mark: solid, for the logo and anywhere too small for dots. Where
+ * there is room for dots, use the `ghost` glyph. `app/icon.svg` has a copy of
+ * this path, and the two have to stay the same.
+ */
 export function Wisp({ className }) {
   return (
     <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
@@ -14,16 +15,12 @@ export function Wisp({ className }) {
   )
 }
 
-/** The same ghost at low resolution, standing still. */
-export function Sprite({ className }) {
-  const cells = [...sprite.body, ...sprite.up].flatMap((row, y) =>
-    Array.from(row).map((cell, x) => ({ lit: cell === '#', at: [x + 0.5, y + 0.5] }))
-  )
-
+/** The mark and the name. */
+export function Logo() {
   return (
-    <svg viewBox="0 0 13 12" className={className} aria-hidden="true">
-      <DotPath points={cells.filter(cell => !cell.lit).map(cell => cell.at)} size={0.3} className="stroke-faint" />
-      <DotPath points={cells.filter(cell => cell.lit).map(cell => cell.at)} size={0.9} className="stroke-current" />
-    </svg>
+    <span className="flex w-fit items-center gap-2.5 text-[17px] font-medium tracking-[-0.03em]">
+      <Wisp className="h-7 w-7" />
+      Ghost
+    </span>
   )
 }

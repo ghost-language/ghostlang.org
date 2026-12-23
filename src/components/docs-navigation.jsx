@@ -5,12 +5,18 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { SECTIONS } from '@/lib/glyphs'
 import { Glyph } from '@/components/micro/dots'
+import { Wisp } from '@/components/micro/wisp'
 import { NavigationLink } from '@/components/navigation-link'
 
 const ROW =
   'flex h-12 w-full items-center gap-3 px-4 text-left text-[14.5px] transition-colors hover:bg-card focus-visible:outline-offset-[-3px] sm:px-6'
 
 function Icon({ name }) {
+  // Too small for the ghost's dots, so it is the solid mark here.
+  if (name === 'ghost') {
+    return <Wisp className="h-[18px] w-[18px] shrink-0" />
+  }
+
   return <Glyph name={name} grid={false} className="h-[18px] w-[18px] shrink-0" />
 }
 

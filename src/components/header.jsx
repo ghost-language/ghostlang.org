@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { navigation } from 'contentlayer/generated'
-import { Wisp } from '@/components/micro/wisp'
+import { Logo } from '@/components/micro/wisp'
 import { MobileMenu } from '@/components/mobile-menu'
 import { NavigationLink } from '@/components/navigation-link'
 import { StickyHeader } from '@/components/sticky-header'
@@ -15,10 +15,7 @@ const LINKS = [
 export function Header() {
   return (
     <StickyHeader className="grid h-[63px] grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
-      <Link href="/" className="flex w-fit items-center gap-2.5 text-[17px] font-medium tracking-[-0.03em]">
-        <Wisp className="h-7 w-7" />
-        Ghost
-      </Link>
+      <Link href="/" className="w-fit"><Logo /></Link>
 
       <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
         {LINKS.map(({ name, ...link }) => (

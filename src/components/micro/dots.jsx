@@ -30,7 +30,7 @@ export function Glyph({ name, className, grid = true }) {
   })
 
   return (
-    <svg viewBox="0 0 9 9" className={className} aria-hidden="true">
+    <svg viewBox={`0 0 ${rows[0].length} ${rows.length}`} className={className} aria-hidden="true">
       {grid && <DotPath points={empty} size={0.36} className="stroke-faint" />}
       <DotPath points={lit} size={0.88} className="stroke-current" />
       <DotPath points={glowing} size={0.88} className="stroke-glow" />

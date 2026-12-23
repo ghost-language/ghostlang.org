@@ -1,19 +1,46 @@
-// Pictures drawn in dots, nine to a side. `#` is a dot, `o` is the dot that
-// glows, and anything else is an empty place on the grid.
+// `#` is a dot, `o` is the dot that glows, and anything else is an empty place
+// on the grid.
 const draw = picture => picture.trim().split('\n').map(row => row.trim())
 
-export const glyphs = {
-  ghost: draw(`
-    ...####..
-    ..######.
-    ..#######
-    ..##.##.#
-    ..##.##.#
-    ..#######
-    ..######.
-    ########.
-    .#####...
+/**
+ * The ghost in dots. This is the only drawing of it: every picture of the
+ * mascot comes from here, so that it is the same ghost everywhere. The tail is
+ * apart from the body because it moves: up is how it rests, and down is the
+ * other half of the flick.
+ */
+export const sprite = {
+  body: draw(`
+    ......#####..
+    ....########.
+    ...##########
+    ...##########
+    ...####.##.##
+    ...####.##.##
+    ...####.##.##
+    ...##########
+    ...##########
   `),
+  up: draw(`
+    ..##########.
+    ##########...
+    .########....
+  `),
+  down: draw(`
+    ..##########.
+    .##########..
+    #########....
+  `),
+  // What fills the eyes, but for a slit, when it blinks.
+  lids: draw(`
+    .......#..#..
+    .............
+    .......#..#..
+  `),
+}
+
+// Pictures nine dots to a side, and the ghost, which is larger.
+export const glyphs = {
+  ghost: [...sprite.body, ...sprite.up],
   console: draw(`
     .........
     #........
@@ -178,40 +205,6 @@ export const glyphs = {
     ....#....
     #.......#
     #########
-  `),
-}
-
-/**
- * The ghost as a sprite, for screens. The tail is apart from the body because
- * it moves: up is how it rests, and down is the other half of the flick.
- */
-export const sprite = {
-  body: draw(`
-    ......#####..
-    ....########.
-    ...##########
-    ...##########
-    ...####.##.##
-    ...####.##.##
-    ...####.##.##
-    ...##########
-    ...##########
-  `),
-  up: draw(`
-    ..##########.
-    ##########...
-    .########....
-  `),
-  down: draw(`
-    ..##########.
-    .##########..
-    #########....
-  `),
-  // What fills the eyes, but for a slit, when it blinks.
-  lids: draw(`
-    .......#..#..
-    .............
-    .......#..#..
   `),
 }
 
