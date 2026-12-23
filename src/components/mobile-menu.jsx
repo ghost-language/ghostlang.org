@@ -11,7 +11,7 @@ export function MobileMenu({ links, sections }) {
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger className="button bg-paper md:hidden">Menu</Dialog.Trigger>
+      <Dialog.Trigger className="button button-well md:hidden">Menu</Dialog.Trigger>
 
       <Dialog.Portal>
         <Dialog.Content className="island fixed inset-2 z-50 overflow-y-auto pb-8 md:hidden" aria-describedby={undefined}>
