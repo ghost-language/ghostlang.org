@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Glyph } from '@/components/micro/dots'
+import { Wisp } from '@/components/micro/wisp'
 
 const COLUMNS = [
   {
@@ -34,7 +34,7 @@ export function Footer() {
     <footer className="mt-24 bg-gradient-to-b from-paper to-[#dcdde0]">
       <div className="page grid gap-12 pb-12 pt-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-24">
         <div className="max-w-md">
-          <Glyph name="ghost" grid={false} className="mb-6 h-12 w-12" />
+          <Wisp className="-ml-0.5 mb-6 h-14 w-14" />
           <blockquote className="text-[15px] leading-relaxed text-mute">
             “[...] I am not an AI. My code name is Project 2501. I am a living, thinking entity that was created in the
             sea of information.”

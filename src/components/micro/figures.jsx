@@ -1,5 +1,5 @@
 import { DotPath } from '@/components/micro/dots'
-import { glyphs } from '@/lib/glyphs'
+import { sprite } from '@/lib/glyphs'
 
 const area = (points, values, scale) =>
   points.map(([x, y], i) => <circle key={`${x},${y}`} cx={x} cy={y} r={Math.sqrt(values[i]) * scale} />)
@@ -107,8 +107,8 @@ export function Screen({ className }) {
   }
 
   const moon = sky.filter(([x, y]) => Math.hypot(x - 48.5, y - 8.5) < 4.2)
-  const sprite = glyphs.ghost.flatMap((row, y) =>
-    Array.from(row).flatMap((cell, x) => (cell === '#' ? [[x + 0.5, y + 14.5]] : []))
+  const part = (rows, top) => rows.flatMap((row, y) =>
+    Array.from(row).flatMap((cell, x) => (cell === '#' ? [[x + 0.5, y + top + 11.5]] : []))
   )
 
   return (
@@ -122,7 +122,10 @@ export function Screen({ className }) {
       <g clipPath="url(#screen)">
         <g className="sprite-drift">
           <g className="sprite-hover">
-            <DotPath points={sprite} size={0.9} className="stroke-paper" />
+            <DotPath points={part(sprite.body, 0)} size={0.9} className="stroke-paper" />
+            <DotPath points={part(sprite.up, 9)} size={0.9} className="sprite-up stroke-paper" />
+            <DotPath points={part(sprite.down, 9)} size={0.9} className="sprite-down stroke-paper" />
+            <DotPath points={part(sprite.lids, 4)} size={0.9} className="sprite-lids stroke-paper" />
           </g>
         </g>
       </g>

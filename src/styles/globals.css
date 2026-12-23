@@ -118,11 +118,20 @@
 /* ---- Motion ---- */
 
 @keyframes hover-sprite { 0%, 100% { transform: none } 50% { transform: translateY(1px) } }
-@keyframes drift-sprite { from { transform: translateX(-12px) } to { transform: translateX(62px) } }
+@keyframes drift-sprite { from { transform: translateX(-14px) } to { transform: translateX(60px) } }
 .sprite-drift { animation: drift-sprite 14s steps(74) infinite; }
 .sprite-hover { animation: hover-sprite 1.2s steps(2, jump-none) infinite; }
 
+/* Frames, shown one at a time. */
+@keyframes frame-first { 0%, 49.9% { opacity: 1 } 50%, 100% { opacity: 0 } }
+@keyframes frame-second { 0%, 49.9% { opacity: 0 } 50%, 100% { opacity: 1 } }
+@keyframes frame-blink { 0%, 95.9% { opacity: 0 } 96%, 100% { opacity: 1 } }
+.sprite-up { animation: frame-first 1.2s step-end infinite; }
+.sprite-down { animation: frame-second 1.2s step-end infinite; }
+.sprite-lids { animation: frame-blink 3.8s step-end infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  .sprite-drift, .sprite-hover { animation: none; }
-  .sprite-drift { transform: translateX(14px); }
+  .sprite-drift, .sprite-hover, .sprite-up, .sprite-down, .sprite-lids { animation: none; }
+  .sprite-drift { transform: translateX(22px); }
+  .sprite-down, .sprite-lids { opacity: 0; }
 }

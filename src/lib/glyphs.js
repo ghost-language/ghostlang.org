@@ -4,15 +4,15 @@ const draw = picture => picture.trim().split('\n').map(row => row.trim())
 
 export const glyphs = {
   ghost: draw(`
-    ..#####..
-    .#######.
-    #########
-    ##.###.##
-    ##.###.##
-    #########
-    #########
-    #########
-    #.##.##.#
+    ...####..
+    ..######.
+    ..#######
+    ..##.##.#
+    ..##.##.#
+    ..#######
+    ..######.
+    ########.
+    .#####...
   `),
   console: draw(`
     .........
@@ -178,6 +178,40 @@ export const glyphs = {
     ....#....
     #.......#
     #########
+  `),
+}
+
+/**
+ * The ghost as a sprite, for screens. The tail is apart from the body because
+ * it moves: up is how it rests, and down is the other half of the flick.
+ */
+export const sprite = {
+  body: draw(`
+    ......#####..
+    ....########.
+    ...##########
+    ...##########
+    ...####.##.##
+    ...####.##.##
+    ...####.##.##
+    ...##########
+    ...##########
+  `),
+  up: draw(`
+    ..##########.
+    ##########...
+    .########....
+  `),
+  down: draw(`
+    ..##########.
+    .##########..
+    #########....
+  `),
+  // What fills the eyes, but for a slit, when it blinks.
+  lids: draw(`
+    .......#..#..
+    .............
+    .......#..#..
   `),
 }
 
