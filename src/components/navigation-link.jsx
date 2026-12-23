@@ -6,12 +6,13 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 /**
- * A link that knows whether it leads to the page it is on, or `within` it. In a
+ * A link that knows whether it leads to the page it is on, or `within` it, apart
+ * from one page `except`ed because another link leads there. In a
  * list that scrolls, `reveal` brings the current one into view.
  */
-export function NavigationLink({ href, within = false, reveal = false, className, ...props }) {
+export function NavigationLink({ href, within = false, except, reveal = false, className, ...props }) {
   const pathname = usePathname()
-  const current = pathname === href || (within && pathname.startsWith(`${href}/`))
+  const current = pathname === href || (within && pathname !== except && pathname.startsWith(`${href}/`))
 
   const ref = React.useRef(null)
 

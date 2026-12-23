@@ -39,7 +39,7 @@ export default async function Home() {
   return (
     <main>
       <div className="xl:flex">
-        <section className="flex min-w-0 flex-1 flex-col items-center justify-center px-4 pb-16 sm:px-8 xl:min-h-[calc(100vh-16px)] xl:pb-8">
+        <section className="flex min-w-0 flex-1 flex-col items-center justify-center px-4 pb-16 sm:px-8 xl:min-h-[calc(100vh-80px)] xl:pb-8">
           <LargeWisp className="w-full max-w-[720px]" />
 
           <h1 className="title mt-6 text-center text-[36px] leading-[1.05] sm:text-[46px]">
@@ -67,7 +67,7 @@ export default async function Home() {
           </dl>
         </section>
 
-        <aside aria-label="Examples" className="island mx-2 p-2 xl:sticky xl:top-2 xl:my-2 xl:ml-0 xl:h-[calc(100vh-16px)] xl:min-h-[620px] xl:w-[460px] xl:shrink-0">
+        <aside aria-label="Examples" className="island mx-2 p-2 xl:my-2 xl:ml-0 xl:h-[calc(100vh-80px)] xl:max-h-[900px] xl:min-h-[620px] xl:w-[min(40%,620px)] xl:shrink-0">
           <CodePreview projects={getCodeExamples()} />
         </aside>
       </div>

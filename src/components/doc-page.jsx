@@ -50,7 +50,7 @@ export function DocPage({ page }) {
         </nav>
       </main>
 
-      <aside className="island sticky top-2 my-2 mr-2 hidden h-[calc(100vh-16px)] w-[252px] shrink-0 flex-col p-2 xl:flex">
+      <aside className="island sticky top-[72px] my-2 mr-2 hidden h-[calc(100vh-80px)] w-[252px] shrink-0 flex-col p-2 xl:flex">
         <div className="rounded-[14px] border border-line bg-paper p-6">
           <Glyph name={glyph} className="mx-auto h-[108px] w-[108px]" />
           <Bars paragraphs={page.paragraphs} count={14} className="mx-auto mt-6" />
