@@ -1,6 +1,6 @@
 ---
 title: "HTTP"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 ```typescript
@@ -13,7 +13,7 @@ The `http` module runs a small HTTP server: register handlers for paths, then st
 
 ### `http.handle()`
 
-Registers a handler for the given path pattern. The handler is a function taking one argument — a map describing the request.
+Registers a handler for the given path pattern. The handler is a function taking one argument, a map describing the request.
 
 Inside a handler, [`console.log()`](/docs/console#consolelog) writes to the response body instead of the terminal. Whatever the handler prints is what the client receives.
 
@@ -45,7 +45,7 @@ A pattern ending in `/` matches every path beneath it, and `/` on its own matche
 
 ### `http.listen()`
 
-Starts the server on the given port, and runs the optional callback once it is up. This call blocks — nothing after it runs until the server stops.
+Starts the server on the given port, and runs the optional callback once it is up. This call blocks: nothing after it runs until the server stops.
 
 ```typescript
 http.listen(3000, function() {
@@ -55,4 +55,4 @@ http.listen(3000, function() {
 
 The server shuts down gracefully on `Ctrl + C`, giving in-flight requests up to 30 seconds to finish.
 
-<callout>The module is deliberately minimal: there is no routing beyond the path patterns above, no way to set a status code or response headers, no route parameters, and no client for making outbound requests.</callout>
+<callout>The module is small: there is no routing beyond the path patterns above, no way to set a status code or response headers, no route parameters, and no client for making outbound requests.</callout>

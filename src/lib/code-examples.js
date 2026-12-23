@@ -1,9 +1,7 @@
-import hljs from 'highlight.js/lib/common'
+import hljs from 'highlight.js/lib/core'
+import ghostLanguage from '@/lib/ghost-language'
 
-// Ghost has no highlight.js grammar of its own. TypeScript is what the docs
-// already tag Ghost snippets with, and it covers the syntax Ghost shares with
-// it: classes, functions, template literals, comments, and strings.
-const LANGUAGE = 'typescript'
+hljs.registerLanguage('ghost', ghostLanguage)
 
 // The projects shown on the home page, each a set of files from one working
 // example rather than disconnected snippets, so the tabs show how a real
@@ -17,7 +15,7 @@ const PROJECTS = [
   {
     id: 'ghost',
     name: 'Ghost',
-    tagline: 'A small, object-oriented scripting language.',
+    tagline: 'The cheapest route through a graph, in three files',
     href: '/docs',
     files: [
       {
@@ -148,7 +146,7 @@ function trace(previous, start, goal) {
   {
     id: 'lumen',
     name: 'Lumen',
-    tagline: 'A 2D game engine, with Ghost built in.',
+    tagline: 'A tiny role-playing game, in three files',
     href: '/docs/lumen',
     files: [
       {
@@ -312,8 +310,8 @@ export function getCodeExamples() {
     ...project,
     files: project.files.map(file => ({
       name: file.name,
-      lineCount: file.code.split('\n').length,
-      html: hljs.highlight(file.code, { language: LANGUAGE }).value,
+      code: file.code,
+      html: hljs.highlight(file.code, { language: 'ghost' }).value,
     })),
   }))
 }

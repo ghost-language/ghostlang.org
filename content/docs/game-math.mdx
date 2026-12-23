@@ -7,7 +7,7 @@ section: "Lumen"
 import "ghost:math"
 ```
 
-Maths a game needs on nearly every frame — square roots, rounding, angles, interpolation — all come from Ghost's own [`math`](/docs/math) module, imported as `ghost:math`. This page is the part of it a game reaches for most; [Math](/docs/math) and [Arrays](/docs/math-arrays) document the whole thing.
+The square roots, rounding, angles, and interpolation a game needs all come from Ghost's own [`math`](/docs/math) module, imported as `ghost:math`. This page covers the parts games use most; [Math](/docs/math) and [Arrays](/docs/math-arrays) document the whole thing.
 
 ## Angles
 
@@ -20,7 +20,7 @@ bullet.vx = math.cos(angle) * speed
 bullet.vy = math.sin(angle) * speed
 ```
 
-`math.atan2(y, x)` is correct in all four quadrants, which `math.atan()` cannot be. `math.angle(x1, y1, x2, y2)` is the same thing given two points instead of a difference, and `math.degrees()` converts for the places a game thinks in degrees — [`source.setPosition()`](/docs/audio#source), for one.
+`math.atan2(y, x)` is correct in all four quadrants, which `math.atan()` cannot be. `math.angle(x1, y1, x2, y2)` is the same thing given two points instead of a difference, and `math.degrees()` converts for the places a game uses degrees, such as [`source.setPosition()`](/docs/audio#source).
 
 ## Following and bounds
 
@@ -55,7 +55,7 @@ if (math.distance(player.x, player.y, enemy.x, enemy.y) < 64) {
 | `math.noise(x, [y])` | Smooth noise for the given coordinate, between 0 and 1. |
 | [`random.random()`](/docs/random) | A decimal, from the same generator. |
 
-**Lumen seeds the generator with 1 before your game runs.** A procedural level therefore looks the same every time it is opened, which is what makes it something to iterate on rather than something that shifts underfoot. Call `math.randomSeed()` yourself for a different world each run:
+**Lumen seeds the generator with 1 before your game runs.** A procedural level therefore looks the same every time it is opened, which makes it easier to work on. Call `math.randomSeed()` yourself for a different world each run:
 
 ```typescript
 function load() {
@@ -65,7 +65,7 @@ function load() {
 
 <callout>Ghost's `math` and [`random`](/docs/random) modules share one generator, so Lumen's seed governs `random.random()` too, and either module's seed call reseeds both.</callout>
 
-`noise()` is what you want when variation should be smooth rather than jittery — terrain height, cloud cover, a torch flicker. Neighbouring inputs give neighbouring outputs, which is exactly what `randomInt()` does not do, and the same input always gives the same result.
+Use `noise()` when variation should be smooth, as in terrain height, cloud cover, or a torch flicker. Unlike `randomInt()`, neighbouring inputs give neighbouring outputs, and the same input always gives the same result.
 
 ```typescript
 height = math.noise(x * 0.05) * 40
@@ -73,7 +73,7 @@ height = math.noise(x * 0.05) * 40
 
 ## Everything else
 
-Ghost's math module also carries statistics, whole-number mathematics, and linear algebra — vectors, matrices, dot and cross products, and solving systems. Vector maths in particular is worth knowing about for movement and collision:
+Ghost's math module also carries statistics, whole-number mathematics, and linear algebra: vectors, matrices, dot and cross products, and solving systems. Vector maths is useful for movement and collision:
 
 ```typescript
 direction = math.normalize([target.x - player.x, target.y - player.y])

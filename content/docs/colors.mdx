@@ -13,9 +13,9 @@ The `color` module builds colors for use when drawing to the screen. Lumen comes
 
 **Red, green, and blue run 0-255. Alpha runs 0-1.**
 
-The two ranges are deliberately different. A single range accepting both and guessing from the value cannot tell `1` (nearly transparent) from `1.0` (fully opaque), and gets it silently wrong either way.
+The two ranges are different on purpose. A single range that guessed from the value could not tell `1` (nearly transparent) from `1.0` (fully opaque).
 
-## Creating Colors
+## Creating colors
 
 ### `color.rgb()`
 
@@ -36,7 +36,7 @@ color.hex('#ff8800')
 color.hex('#ff8800cc')
 ```
 
-Note that in hex form the alpha channel is a byte like the others — the 0-1 range applies to `rgb()` and `withAlpha()`.
+In hex form the alpha channel is a byte like the others. The 0-1 range applies to `rgb()` and `withAlpha()`.
 
 ### `color.hsl()`
 
@@ -47,9 +47,9 @@ color.hsl(30, 1, 0.5)      // the same orange
 color.hsl(30, 1, 0.5, 0.5)
 ```
 
-`hsl` is the convenient one for generating a spread of related colors — walk the hue and keep saturation and lightness fixed.
+Use `hsl` to generate a spread of related colors: walk the hue and keep saturation and lightness fixed.
 
-## Color Methods
+## Color methods
 
 Colors are objects, and carry methods of their own.
 
@@ -70,7 +70,7 @@ flash = game.baseColor.lerp(color.white, 0.6)
 
 `lerp` is how a health bar goes green to red, or a sprite flashes white on a hit.
 
-## Built-in Palette
+## Built-in palette
 
 <div class="grid grid-cols-2 lg:grid-cols-4 py-4 gap-6">
   <div>
@@ -209,4 +209,4 @@ flash = game.baseColor.lerp(color.white, 0.6)
   </div>
 </div>
 
-These are here to keep prototypes readable before a game settles on its own palette — not a suggestion that a game should ship with them.
+These keep prototypes readable until a game settles on its own palette.

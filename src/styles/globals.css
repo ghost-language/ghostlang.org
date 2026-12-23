@@ -1,87 +1,133 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- 
+
+:root {
+  color-scheme: light;
+
+  --paper: #ffffff;
+  --card: #f2f3f5;
+  --well: #e3e5e8;
+  --line: #e2e4e7;
+  --faint: #c3c6cb;
+  --mute: #63676e;
+  --ink: #101215;
+
+  /* The one colour. It marks the live thing in a graphic, and nothing else. */
+  --glow: #f4694a;
+  /* The same hue, dark enough to read as text. */
+  --glow-ink: #b23c1d;
+}
+
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
- 
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
- 
-    --primary: 220.9 39.3% 11%;
-    --primary-foreground: 210 20% 98%;
- 
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
- 
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
- 
-    --accent: 220 14.3% 95.9%;
-    --accent-foreground: 220.9 39.3% 11%;
- 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 224 71.4% 4.1%;
- 
-    --radius: 0.5rem;
-  }
- 
-  .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
- 
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
- 
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
- 
-    --primary: 210 20% 98%;
-    --primary-foreground: 220.9 39.3% 11%;
- 
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
- 
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
- 
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
- 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
- 
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
-  }
-}
- 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+  html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  ::selection { background: var(--ink); color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 }
 
-.prose :where(pre):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
-  @apply p-4;
+@layer components {
+  .page { @apply mx-auto w-full max-w-[1120px] px-4 sm:px-8; }
 
-  background: #1a1b26;
+  .title { @apply font-medium tracking-[-0.035em]; text-wrap: balance; }
+  .link { @apply underline decoration-faint underline-offset-4 transition-colors hover:decoration-ink; }
+
+  .button {
+    @apply inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-[18px] text-[15px] font-medium transition-colors;
+  }
+  .button-ink { @apply bg-ink text-paper hover:bg-[#33363c]; }
+  .button-well { @apply bg-card text-ink hover:bg-well; }
+
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
 }
 
-/* If code is inside a pre tag, dont apply padding */
-pre code.hljs {
-  padding: 0 !important;
+/* ---- Code ---- */
+
+.hljs { color: #3d4148; }
+.hljs-keyword, .hljs-built_in, .hljs-type { color: var(--ink); font-weight: 600; }
+.hljs-title { color: var(--ink); }
+.hljs-string, .hljs-number, .hljs-literal, .hljs-regexp { color: var(--glow-ink); }
+.hljs-subst { color: #3d4148; }
+.hljs-comment, .hljs-meta { color: #71757c; }
+
+/* ---- Documents ---- */
+
+.prose {
+  --tw-prose-body: #33363c;
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--mute);
+  --tw-prose-bullets: var(--faint);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--line);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: #3d4148;
+  --tw-prose-pre-bg: var(--card);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--well);
+  max-width: 46rem;
+  overflow-wrap: break-word;
+}
+.prose > * { max-width: 46rem; }
+.prose > pre, .prose > table, .prose > .wide { max-width: none; }
+
+.prose :is(h2, h3, h4) { font-weight: 500; letter-spacing: -0.025em; }
+.prose h2 { margin-top: 2.6em; font-size: 1.625rem; line-height: 1.2; }
+.prose h3 { margin-top: 2.2em; font-size: 1.2rem; }
+.prose > :first-child { margin-top: 0; }
+.prose :is(h2, h3, h4) code { font-weight: 500; }
+.prose a { font-weight: 400; text-underline-offset: 4px; text-decoration-color: var(--faint); }
+.prose a:hover { text-decoration-color: var(--ink); }
+
+.prose pre {
+  border-radius: 12px;
+  padding: 20px 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  scrollbar-width: thin;
+  scrollbar-color: var(--faint) transparent;
+}
+.prose :not(pre) > code {
+  border-radius: 6px;
+  background: var(--card);
+  padding: 0.15em 0.38em;
+  font-size: 0.86em;
+  font-weight: 400;
+}
+.prose code::before, .prose code::after { content: none !important; }
+
+.prose table { display: block; overflow-x: auto; font-size: 15px; }
+.prose thead th { font-size: 13px; font-weight: 400; color: var(--mute); }
+.prose img { image-rendering: pixelated; border-radius: 12px; }
+
+.prose callout {
+  display: block;
+  margin-block: 1.6em;
+  border-radius: 12px;
+  background: var(--card);
+  padding: 18px 22px;
+}
+.prose callout :not(pre) > code { background: var(--paper); }
+
+/* ---- Motion ---- */
+
+@keyframes hover-sprite { 0%, 100% { transform: none } 50% { transform: translateY(1px) } }
+@keyframes drift-sprite { from { transform: translateX(-14px) } to { transform: translateX(60px) } }
+.sprite-drift { animation: drift-sprite 14s steps(74) -5s infinite; }
+.sprite-hover { animation: hover-sprite 1.2s steps(2, jump-none) infinite; }
+
+/* Frames, shown one at a time. */
+@keyframes frame-first { 0%, 49.9% { opacity: 1 } 50%, 100% { opacity: 0 } }
+@keyframes frame-second { 0%, 49.9% { opacity: 0 } 50%, 100% { opacity: 1 } }
+@keyframes frame-blink { 0%, 95.9% { opacity: 0 } 96%, 100% { opacity: 1 } }
+.sprite-up { animation: frame-first 1.2s step-end infinite; }
+.sprite-down { animation: frame-second 1.2s step-end infinite; }
+.sprite-lids { animation: frame-blink 3.8s step-end infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite-drift, .sprite-hover, .sprite-up, .sprite-down, .sprite-lids { animation: none; }
+  .sprite-drift { transform: translateX(22px); }
+  .sprite-down, .sprite-lids { opacity: 0; }
 }

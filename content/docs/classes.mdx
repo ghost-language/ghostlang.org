@@ -7,9 +7,9 @@ Classes define an object's _behavior_ and _state_. Behavior is defined by [metho
 
 Methods are declared by name with no `function` keyword, and instances are created with `new`.
 
-## Defining A Class
+## Defining a class
 
-Classes are created using the `class` keyword, unsurprisingly:
+Classes are created using the `class` keyword:
 
 ```typescript
 class Player {
@@ -41,7 +41,7 @@ class Player {
 }
 ```
 
-Methods take [default parameter values](/docs/functions#default-parameters) and [rest parameters](/docs/functions#rest-parameters) just like functions do, and their [argument counts work the same way](/docs/functions#argument-count) — a required parameter left unbound is an error, extra arguments are dropped. The error names the class and the method:
+Methods take [default parameter values](/docs/functions#default-parameters) and [rest parameters](/docs/functions#rest-parameters) just like functions do, and their [argument counts work the same way](/docs/functions#argument-count): a required parameter left unbound is an error, and extra arguments are dropped. The error names the class and the method:
 
 ```
 argument error: `Player.move()` expects at least 2 arguments, got 1
@@ -80,7 +80,7 @@ hero = new Player("Artemis", 100)
 rival = new Player("Orion", 80)
 ```
 
-Note that we didn't call the `constructor` method directly. `new` creates the instance first, then invokes the constructor on it. That distinction matters, because inside the constructor body you can already use `this`, assign fields, and call other methods.
+`new` creates the instance first, then calls the constructor on it, so inside the constructor body you can already use `this`, assign fields, and call other methods.
 
 ## Fields
 
@@ -114,9 +114,9 @@ class Character {
 console.log(new Character().health) // >> 100
 ```
 
-These declarations are **initializers, not shared class state**. They are re-evaluated for every instance — ancestors first, then the class itself — before the constructor runs, so two instances never share a field's value.
+These declarations are **initializers**. They are evaluated again for every instance, ancestors first and then the class itself, before the constructor runs, so two instances never share a field's value.
 
-## Method Scope
+## Method scope
 
 Up to this point, "[scope](/docs/variables#scope)" has been used to talk exclusively about [variables](/docs/variables). Classes introduce a second kind: _object scope_, which contains the methods available on an object. When you write:
 
@@ -182,7 +182,7 @@ class Enemy extends Character {
 }
 ```
 
-This declares a new class `Enemy` that inherits from `Character` — every method and field `Character` defines is available on an `Enemy` without repeating it.
+This declares a new class `Enemy` that inherits from `Character`. Every method and field `Character` defines is available on an `Enemy`.
 
 ### `super`
 
@@ -212,13 +212,13 @@ class Enemy extends Character {
 console.log(new Enemy("Grendel").describe()) // >> Grendel (hostile)
 ```
 
-A subclass constructor that doesn't call `super.constructor()` simply doesn't run the parent's — field declarations from ancestors are still applied either way.
+A subclass constructor that doesn't call `super.constructor()` doesn't run the parent's. Field declarations from ancestors are applied either way.
 
 ## Traits
 
 In addition to class inheritance, Ghost supports _traits_. Traits are like classes, but they can't be instantiated. Instead, they're used to share methods and fields between classes.
 
-Inheritance is for what something **is**; a trait is for what something **can do**. Taking damage is not the sort of thing that belongs to one branch of a hierarchy — a player, an enemy, and a destructible crate all do it, without being the same kind of thing.
+Inheritance is for what something **is**; a trait is for what something **can do**. A player, an enemy, and a destructible crate can all take damage without being the same kind of thing.
 
 ```typescript
 trait Damageable {
@@ -260,7 +260,7 @@ class Player {
 }
 ```
 
-A trait's methods can call methods the using class provides, which is the usual way to build one. The trait supplies the behavior and leaves a hole for the class to fill:
+A trait's methods can call methods the using class provides, so the class can supply the part that differs:
 
 ```typescript
 trait Shouts {
@@ -282,7 +282,7 @@ console.log(new Ogre().taunt()) // >> GRRR
 
 `Shouts` knows nothing about ogres. Any class that can `speak()` can `use` it.
 
-## Comparing Instances
+## Comparing instances
 
 Instances compare by identity. Two instances of the same class holding equal fields are still two different objects, so `==` between them is `false` unless they are literally the same object.
 
@@ -302,7 +302,7 @@ console.log(a == a) // >> true
 
 This is the one place classes differ from [lists and maps](/docs/operators#comparison-operators), which compare by their contents. To compare two instances by what they hold, compare the fields you care about.
 
-## Classes From Modules
+## Classes from modules
 
 A class can come from somewhere other than the file you are in. A [module](/docs/modules) exports its top-level classes like any other name, and a Go program [embedding Ghost](/docs/embedding#registering-a-class) can register one whose instances it builds itself. Either way, `new` works identically:
 
@@ -320,7 +320,7 @@ import "helpers" as m
 point = new m.Point(1, 2).add(3).toString()
 ```
 
-## What Ghost's Classes Don't Have
+## What Ghost's classes don't have
 
 Deliberately small, and unlikely to grow:
 

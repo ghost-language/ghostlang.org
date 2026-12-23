@@ -1,9 +1,6 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
-import { cn } from '@/lib/utils'
-import { DownloadIcon, FileArchiveIcon } from 'lucide-react'
 
 // Enough to tell the three desktop platforms apart, and no more. Order
 // matters: "Macintosh" is checked before Windows because `win` appears inside
@@ -30,24 +27,19 @@ function AssetLinks({ assets }) {
   return assets.map((asset, idx) => (
     <React.Fragment key={asset.name}>
       {idx > 0 && ', '}
-      <Link href={asset.url} className="font-mono underline underline-offset-4 hover:text-foreground">
-        {asset.name}
-      </Link>
+      <a href={asset.url} className="link break-words font-mono text-[13px] hover:text-ink">{asset.name}</a>
     </React.Fragment>
   ))
 }
 
-export function ReleaseDownloads({ platforms, checksums = [], extras = [], notes = {} }) {
+export function ReleaseDownloads({ name, platforms, checksums = [], extras = [], notes = {} }) {
   const [selected, setSelected] = React.useState(platforms[0]?.id ?? null)
-  const [detected, setDetected] = React.useState(null)
 
   // Detection runs after hydration rather than during render, so the markup
   // the server produced and the markup the first client render produces are
   // the same. The visitor's own platform is selected a moment later.
   React.useEffect(() => {
     const platform = detectPlatform()
-
-    setDetected(platform)
 
     if (platform && platforms.some(candidate => candidate.id === platform)) {
       setSelected(platform)
@@ -62,83 +54,44 @@ export function ReleaseDownloads({ platforms, checksums = [], extras = [], notes
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Platform">
+      <div className="mb-6 flex w-fit max-w-full rounded-full bg-card p-1" role="group" aria-label={`Platform for ${name}`}>
         {platforms.map(platform => (
           <button
             key={platform.id}
             type="button"
-            role="tab"
-            aria-selected={platform.id === active.id}
+            aria-pressed={platform.id === active.id}
             onClick={() => setSelected(platform.id)}
-            className={cn(
-              'inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors',
-              platform.id === active.id
-                ? 'border-foreground bg-foreground text-background'
-                : 'border-border text-foreground/70 hover:bg-accent hover:text-foreground'
-            )}
+            className="h-8 rounded-full px-3.5 text-[14px] font-medium text-mute transition-colors hover:text-ink aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(16_18_21/0.08)]"
           >
             {platform.name}
-
-            {platform.id === detected && (
-              <span
-                className={cn(
-                  'rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
-                  platform.id === active.id ? 'bg-background/20' : 'bg-muted text-muted-foreground'
-                )}
-              >
-                Yours
-              </span>
-            )}
           </button>
         ))}
       </div>
 
-      <ul className="mt-4 divide-y rounded-lg border">
+      <ul className="-mx-4 divide-y divide-line border-y border-line sm:-mx-8">
         {active.downloads.map(download => (
           <li key={download.name}>
-            <Link
+            <a
               href={download.url}
-              className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-accent"
+              className="flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-card focus-visible:outline-offset-[-3px] sm:px-8"
             >
-              <FileArchiveIcon className="h-5 w-5 shrink-0 text-foreground/40" />
-
-              <div className="min-w-0 flex-1">
-                <div className="text-sm font-medium">
-                  {active.name}
-                  {download.architectureName ? ` · ${download.architectureName}` : ''}
-                </div>
-
-                <div className="truncate font-mono text-xs text-muted-foreground">
-                  {download.name}
-                </div>
-              </div>
-
-              <div className="hidden shrink-0 text-xs text-muted-foreground sm:block">
-                {[download.format, download.size].filter(Boolean).join(' · ')}
-              </div>
-
-              <DownloadIcon className="h-4 w-4 shrink-0 text-foreground/40" />
-            </Link>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-medium">{download.architectureName ?? active.name}</span>
+                <span className="block truncate font-mono text-xs leading-5 text-mute">{download.name}</span>
+              </span>
+              <span className="shrink-0 font-mono text-xs text-mute">
+                {download.size ?? download.format}
+              </span>
+            </a>
           </li>
         ))}
       </ul>
 
-      {notes[active.id] && (
-        <p className="mt-3 text-sm text-muted-foreground">{notes[active.id]}</p>
-      )}
-
-      {checksums.length > 0 && (
-        <p className="mt-3 text-sm text-muted-foreground">
-          Verify a download against{' '}
-          <AssetLinks assets={checksums} />.
-        </p>
-      )}
-
-      {extras.length > 0 && (
-        <p className="mt-3 text-sm text-muted-foreground">
-          Also in this release: <AssetLinks assets={extras} />.
-        </p>
-      )}
+      <div className="mt-6 space-y-3 text-sm leading-relaxed text-mute">
+        {notes[active.id] && <p>{notes[active.id]}</p>}
+        {checksums.length > 0 && <p>Verify a download against <AssetLinks assets={checksums} />.</p>}
+        {extras.length > 0 && <p>Also in this release: <AssetLinks assets={extras} />.</p>}
+      </div>
     </div>
   )
 }

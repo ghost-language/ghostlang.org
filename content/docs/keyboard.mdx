@@ -9,13 +9,13 @@ import "lumen:keyboard"
 
 The `keyboard` module reads the state of the keyboard, and switches text entry on and off.
 
-## Detecting Key Presses
+## Detecting key presses
 
 <div className="flex justify-center m-0 p-0">
   <Image src="/keyboard_wasd.gif" width={192} height={128} />
 </div>
 
-`isDown` reports whether a key is currently held. It is true on every frame the key is down, which is what continuous movement wants.
+`isDown` reports whether a key is currently held. It is true on every frame the key is down, so use it for continuous movement.
 
 ```typescript
 function update(dt) {
@@ -57,18 +57,18 @@ if (keyboard.isDown('left', 'a')) {
 | `stopTextInput()` | Stop. |
 | `isTextInputActive()` | Whether text input is on. |
 
-## Key Names
+## Key names
 
 Names are SDL key names, matched case-insensitively: `'left'`, `'right'`, `'up'`, `'down'`, `'space'`, `'escape'`, `'return'`, `'tab'`, `'backspace'`, `'lshift'`, `'f1'` through `'f12'`, `'a'` through `'z'`, `'0'` through `'9'`, and so on.
 
-An unrecognised name is an error rather than a silently false result, so a typo shows up the first time the line runs instead of as a control that quietly does nothing.
+An unrecognised name is an error rather than a silently false result, so a typo shows up the first time the line runs.
 
-## Held vs. Pressed
+## Held vs. pressed
 
 The distinction matters more than it looks.
 
 - `isDown` is true every frame the key is held. Use it for movement, and anything else that should keep happening.
-- `wasPressed` is true for the single frame the key went down. Use it for menus, jumps, dialogue advance — anything that should happen once per physical press.
+- `wasPressed` is true for the single frame the key went down. Use it for menus, jumps, dialogue, and anything else that should happen once per physical press.
 
 ```typescript
 function update(dt) {
@@ -79,9 +79,9 @@ function update(dt) {
 
 The [`keypressed(key, isRepeat)` callback](/docs/game-loop#event-callbacks) does the same job as `wasPressed` from the other direction, and tells you whether the event came from the operating system's key repeat.
 
-## Text Input
+## Text input
 
-Reading letters through `isDown` gives you key positions, not characters — it can't tell you about shift, layouts, or accents. For anything the player types, switch on text input and take the characters from the `textinput` callback.
+Reading letters through `isDown` gives you key positions, not characters. It can't tell you about shift, layouts, or accents. For anything the player types, switch on text input and take the characters from the `textinput` callback.
 
 ```typescript
 function load() {
@@ -99,6 +99,6 @@ function textinput(text) {
 }
 ```
 
-Call `keyboard.startTextInput()` when a field takes focus and `stopTextInput()` when it loses it. `isTextInputActive()` reports which state you are in — useful for suppressing game controls while a field has focus.
+Call `keyboard.startTextInput()` when a field takes focus and `stopTextInput()` when it loses it. `isTextInputActive()` reports which state you are in, which is useful for suppressing game controls while a field has focus.
 
-<callout>Lumen gives you the raw characters and nothing else. Caret movement, selection, backspace handling, and clipboard paste are yours to build; [`system.getClipboardText()`](/docs/system#the-system-module) is there for the last of those.</callout>
+<callout>Lumen only gives you the raw characters. A text field has to handle caret movement, selection, backspace, and paste itself. Use [`system.getClipboardText()`](/docs/system#the-system-module) for paste.</callout>

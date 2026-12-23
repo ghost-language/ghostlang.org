@@ -2,92 +2,71 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import { cn } from '@/lib/utils'
-import { ArrowRightIcon } from 'lucide-react'
+import { Minimap } from '@/components/micro/bars'
 
+/** Programs to read. */
 export function CodePreview({ projects }) {
-  const [projectId, setProjectId] = React.useState(projects[0]?.id)
+  const [projectId, setProjectId] = React.useState(projects[0].id)
   // Each project remembers which of its files was last open, so switching to
   // Lumen and back does not throw away where you were in Ghost.
   const [openFiles, setOpenFiles] = React.useState({})
 
   const project = projects.find(candidate => candidate.id === projectId) ?? projects[0]
-  const fileName = openFiles[project.id] ?? project.files[0]?.name
-  const file = project.files.find(candidate => candidate.name === fileName) ?? project.files[0]
+  const file = project.files.find(candidate => candidate.name === openFiles[project.id]) ?? project.files[0]
 
   return (
-    <div className="flex min-w-0 flex-col">
-      <div className="mb-3 flex items-center justify-between gap-4">
-        <div className="inline-flex rounded-md bg-muted p-1" role="tablist" aria-label="Project">
-          {projects.map(candidate => (
-            <button
-              key={candidate.id}
-              type="button"
-              role="tab"
-              aria-selected={candidate.id === project.id}
-              onClick={() => setProjectId(candidate.id)}
-              className={cn(
-                'rounded px-3 py-1 text-sm font-medium transition-colors',
-                candidate.id === project.id
-                  ? 'bg-background text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground'
-              )}
-            >
-              {candidate.name}
-            </button>
-          ))}
+    <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
+      <div className="flex min-w-0 flex-col border-line max-lg:border-b lg:border-r">
+        <div className="flex-1 px-4 py-8 sm:p-8">
+          <div className="mb-8 flex w-fit rounded-full bg-card p-[3px]" role="group" aria-label="Project">
+            {projects.map(candidate => (
+              <button
+                key={candidate.id}
+                type="button"
+                aria-pressed={candidate.id === project.id}
+                onClick={() => setProjectId(candidate.id)}
+                className="h-8 rounded-full px-4 text-[14px] text-mute transition-colors hover:text-ink aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(16_18_21/0.08)]"
+              >
+                {candidate.name}
+              </button>
+            ))}
+          </div>
+
+          <h2 className="title text-2xl leading-tight">{project.tagline}</h2>
+          <p className="mt-4 text-[15px]"><Link href={project.href} className="link">{project.name} docs</Link></p>
         </div>
 
-        <Link
-          href={project.href}
-          className="hidden items-center gap-1 text-sm text-muted-foreground hover:text-foreground sm:inline-flex"
-        >
-          Docs
-          <ArrowRightIcon className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-
-      {/* The window is sized by the column beside it, never by the file that
-          happens to be open: the panel below is taken out of flow so a long
-          file scrolls instead of growing the page and shifting every tab. */}
-      <div className="relative min-h-[420px] flex-1 overflow-hidden rounded-lg border bg-[#1a1b26]">
-        <div className="absolute inset-0 flex flex-col">
-        <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-white/10 px-2 py-1.5">
+        {/* Each file is drawn from its own text, so the picture is the shape of
+            the code it opens. */}
+        <div className="grid grid-cols-3 border-t border-line" role="group" aria-label="File">
           {project.files.map(candidate => (
             <button
               key={candidate.name}
               type="button"
-              role="tab"
-              aria-selected={candidate.name === file.name}
+              aria-pressed={candidate.name === file.name}
               onClick={() => setOpenFiles(open => ({ ...open, [project.id]: candidate.name }))}
-              className={cn(
-                'whitespace-nowrap rounded px-2.5 py-1 font-mono text-xs transition-colors',
-                candidate.name === file.name
-                  ? 'bg-white/10 text-white'
-                  : 'text-white/50 hover:bg-white/5 hover:text-white/80'
-              )}
+              className="flex min-w-0 flex-col border-line p-4 text-left text-faint transition-colors hover:text-mute focus-visible:outline-offset-[-3px] aria-pressed:bg-card aria-pressed:text-ink [&:not(:first-child)]:border-l"
             >
-              {candidate.name}
+              <span className="mb-3 block h-[132px] w-full overflow-hidden"><Minimap code={candidate.code} className="w-full" /></span>
+              <span className={`w-full truncate font-mono text-xs ${candidate.name === file.name ? 'text-ink' : 'text-mute'}`}>{candidate.name}</span>
             </button>
           ))}
         </div>
+      </div>
 
-        <div className="min-h-0 flex-1 overflow-auto">
-          <pre className="p-4 text-[13px] leading-relaxed">
-            {/* The HTML is highlight.js output built at build time from the
-                literals in `code-examples.js`, never from anything a visitor
-                or a request can reach. */}
-            <code
-              className="hljs bg-transparent"
-              dangerouslySetInnerHTML={{ __html: file.html }}
-            />
-          </pre>
-        </div>
-
-        <p className="shrink-0 border-t border-white/10 px-4 py-2 font-mono text-xs text-white/40">
-          {project.tagline}
-        </p>
-        </div>
+      <div
+        className="scrollbar-thin h-[440px] min-w-0 overflow-auto focus-visible:outline-offset-[-3px] lg:h-[560px]"
+        tabIndex={0}
+        role="region"
+        aria-label={file.name}
+        key={`${project.id}/${file.name}`}
+      >
+        <pre className="w-fit px-4 py-8 font-mono text-[13px] leading-[1.75] sm:p-8">
+          {/* The HTML is highlight.js output built at build time from the
+              literals in `code-examples.js`, never from anything a visitor
+              or a request can reach. */}
+          <code className="hljs" dangerouslySetInnerHTML={{ __html: file.html }} />
+        </pre>
       </div>
     </div>
   )

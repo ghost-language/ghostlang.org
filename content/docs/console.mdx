@@ -1,6 +1,6 @@
 ---
 title: "Console"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 The `console` module writes to and reads from the terminal.
@@ -9,7 +9,7 @@ Along with [`type()`](/docs/globals#type), `console` is one of only two names av
 
 The logging methods each prefix their output with a label, which is what separates them from `log()`.
 
-Output goes through the current scope's writer rather than straight to the process's standard output, so redirected output is respected — inside an [`http.handle()`](/docs/http#httphandle) callback, every method here writes to the response body.
+Output goes through the current scope's writer rather than straight to the process's standard output, so redirected output is respected. Inside an [`http.handle()`](/docs/http#httphandle) callback, every method here writes to the response body.
 
 ## Methods
 
