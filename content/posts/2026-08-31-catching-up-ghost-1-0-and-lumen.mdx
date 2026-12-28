@@ -88,7 +88,7 @@ See [Variables](/docs/variables#destructuring) and [Functions](/docs/functions#r
 
 ### And A Pile Of Smaller Ones
 
-`string.find` and friends flipped to read as `subject.find(pattern)`. `==` and `!=` now answer for every type instead of erroring on a mismatch. Maps are backed by an insertion ordered structure, so `for ... in`, `keys()`, `values()`, and `entries()` all walk them in the order the keys went in. Postfix `++` and `--` work on properties and indexes. The `-i` flag runs a file and then drops you into the REPL with that script's environment still loaded, which is the one flag worth committing to memory.
+`string.find` and friends flipped to read as `subject.find(pattern)`. `==` and `!=` now work on every type, and any value can be compared to `null`. Comparing two different types is still an error. Maps are backed by an insertion ordered structure, so `for ... in`, `keys()`, `values()`, and `entries()` all walk them in the order the keys went in. Postfix `++` and `--` work on properties and indexes. The `-i` flag runs a file and then drops you into the REPL with that script's environment still loaded, which is the one flag worth committing to memory.
 
 ## Numbers Got A Lot Faster
 

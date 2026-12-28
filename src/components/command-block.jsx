@@ -2,7 +2,6 @@
 
 import * as React from 'react'
 import { cn } from '@/lib/utils'
-import { CheckIcon, CopyIcon } from 'lucide-react'
 
 export function CommandBlock({ commands, className }) {
   const [copied, setCopied] = React.useState(false)
@@ -28,12 +27,12 @@ export function CommandBlock({ commands, className }) {
   }
 
   return (
-    <div className={cn('group relative rounded-md bg-foreground text-background/90 font-mono text-sm', className)}>
-      <pre className="overflow-x-auto p-4 pr-12">
+    <div className={cn('flex min-w-0 items-start gap-2 rounded-well bg-card p-1.5 pl-4', className)}>
+      <pre className="scrollbar-thin min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[13px] leading-6">
         <code>
-          {commands.map((command, idx) => (
-            <span key={idx} className="block whitespace-pre">
-              <span className="select-none text-background/40">$ </span>
+          {commands.map(command => (
+            <span key={command} className="block whitespace-pre">
+              <span className="select-none text-faint">$ </span>
               {command}
             </span>
           ))}
@@ -43,10 +42,9 @@ export function CommandBlock({ commands, className }) {
       <button
         type="button"
         onClick={copy}
-        aria-label={copied ? 'Copied' : 'Copy to clipboard'}
-        className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md bg-foreground text-background/60 transition-colors hover:bg-background/10 hover:text-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-background/40"
+        className="h-9 shrink-0 rounded-lg px-3 text-sm text-mute transition-colors hover:bg-well hover:text-ink"
       >
-        {copied ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />}
+        <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
       </button>
     </div>
   )

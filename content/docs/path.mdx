@@ -1,6 +1,6 @@
 ---
 title: "Path"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 ```typescript
@@ -8,7 +8,7 @@ import "ghost:path"
 import { join, basename } from "ghost:path"
 ```
 
-The `path` module builds and takes apart file paths. It is **pure string manipulation** — nothing here touches the filesystem, and nothing here knows where the running script lives. That is the line between this module and [`file`](/docs/file): building a path and reading one are different jobs, even though a script usually does both together.
+The `path` module builds and takes apart file paths. It only works on strings. Nothing here touches the filesystem or knows where the running script is. To read and write files, use [`file`](/docs/file).
 
 ## Methods
 
@@ -72,11 +72,11 @@ path.join('saves', '..', 'assets')
 // 'assets'
 ```
 
-Building a path this way rather than by string concatenation is what keeps a script working on Windows as well as Unix.
+A path built this way works on Windows as well as Unix.
 
 ## Working with `file`
 
-The two modules are meant to be used together — `path` decides where, `file` does the reading and writing:
+The two modules are meant to be used together: `path` decides where, and `file` does the reading and writing:
 
 ```typescript
 import "ghost:file"

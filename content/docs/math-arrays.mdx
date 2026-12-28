@@ -1,6 +1,6 @@
 ---
 title: "Arrays"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 ```typescript
@@ -9,7 +9,7 @@ import "ghost:math"
 
 Ghost has no separate array type. A list of numbers is a vector, a list of lists is a matrix, and everything on this page reads and returns ordinary [lists](/docs/lists) that the rest of the language can index, iterate, and print.
 
-These methods are part of the [`math`](/docs/math) module. That page covers the scalar and elementwise half — roots, logarithms, trigonometry, and the [broadcasting rule](/docs/math#broadcasting) that lets any of them work on a whole list at once.
+These methods are part of the [`math`](/docs/math) module. That page covers the scalar and elementwise half: roots, logarithms, trigonometry, and the [broadcasting rule](/docs/math#broadcasting) that lets any of them work on a whole list at once.
 
 ## Reading values
 
@@ -23,11 +23,11 @@ math.mean([[1, 2], [3, 4]])       // 2.5
 
 Nesting is flattened first, so a reduction over a matrix reads every value in it.
 
-There is no axis argument. To total a matrix along one axis, multiply by a row of ones — which is what summing along an axis is:
+There is no axis argument. To total a matrix along one axis, multiply by a row of ones:
 
 ```typescript
-math.dot(math.ones(2), [[1, 2], [3, 4]])   // [4, 6] — down the columns
-math.dot([[1, 2], [3, 4]], math.ones(2))   // [3, 7] — across the rows
+math.dot(math.ones(2), [[1, 2], [3, 4]])   // [4, 6], down the columns
+math.dot([[1, 2], [3, 4]], math.ones(2))   // [3, 7], across the rows
 ```
 
 ## Building
@@ -97,7 +97,7 @@ math.standardDeviation(scores)    // 10.418999738725189
 math.percentile(scores, 90)       // 90
 ```
 
-The plain forms divide by how many values there are, describing the values you have. The `sample` forms divide by one less, estimating the wider population those values came from — which is what you want when the numbers are a sample rather than the whole story. `percentile` interpolates between neighbours when the position falls between two values.
+The plain forms divide by how many values there are, describing the values you have. The `sample` forms divide by one less, estimating the wider population those values came from. Use them when the numbers are a sample. `percentile` interpolates between neighbours when the position falls between two values.
 
 ### Extremes
 
@@ -138,7 +138,7 @@ math.cumulativeSum([1, 2, 3])     // [1, 3, 6]
 | `math.cross(a, b)` | The cross product. |
 | `math.outer(a, b)` | Every element of `a` multiplied by every element of `b`, as a matrix. |
 | `math.norm(v)` | The length of the vector. |
-| `math.norm(v, p)` | Its p-norm — `1` sums the absolute values, `math.infinity` takes the largest. |
+| `math.norm(v, p)` | Its p-norm. `1` sums the absolute values, `math.infinity` takes the largest. |
 | `math.normalize(v)` | The vector scaled to a length of 1, keeping its direction. |
 | `math.distance(…)` | The straight-line distance between two points. |
 | `math.angle(x1, y1, x2, y2)` | The angle from one point to another, in radians. |
@@ -150,7 +150,7 @@ math.normalize([3, 4])               // [0.6, 0.8]
 math.cross([1, 0, 0], [0, 1, 0])     // [0, 0, 1]
 ```
 
-`cross` on two three-dimensional vectors gives the vector perpendicular to both. On two-dimensional vectors it gives the single number that is all a cross product can hold there — positive when the turn is one way, negative the other.
+`cross` on two three-dimensional vectors gives the vector perpendicular to both. On two-dimensional vectors it gives a single number, positive when the turn is one way and negative the other.
 
 `distance` takes its points however you have them, in as many dimensions as they have:
 
@@ -190,7 +190,7 @@ math.solve([[2, 1], [1, 3]], [5, 10])   // [1, 3]
 
 ## A worked example
 
-Enough of the module is here to train a neural network in Ghost alone — a 2-4-1 network learning XOR, with the forward pass, the loss, and backpropagation all expressed as whole-matrix operations. All four samples train at once: the bias is a single row added to a matrix of four, which works because [shapes line up from the right](/docs/math#broadcasting) and the row stretches down the batch.
+The module has enough to train a neural network in Ghost alone. This is a 2-4-1 network learning XOR, with the forward pass, the loss, and backpropagation all expressed as whole-matrix operations. All four samples train at once: the bias is a single row added to a matrix of four, which works because [shapes line up from the right](/docs/math#broadcasting) and the row stretches down the batch.
 
 ```typescript
 import "ghost:math"
@@ -243,6 +243,6 @@ for (epoch = 0; epoch < 4000; epoch++) {
 }
 ```
 
-After four thousand epochs it answers `0.048`, `0.952`, `0.949`, and `0.054` — XOR, learned.
+After four thousand epochs it answers `0.048`, `0.952`, `0.949`, and `0.054`, which is XOR.
 
-Notice how little of that is about Ghost. `sigmoid` is written once as `1 / (1 + math.exp(z * -1))` and works unchanged on a number, a vector, or a matrix, because [every arithmetic operator broadcasts](/docs/lists#arithmetic). `weights2 -= math.dot(math.transpose(hidden), delta2) * rate` is the update rule as you would write it on paper. The one thing still spelled out by hand is summing down the batch, which is the `columnSums` helper above — the module has no axis argument on its reductions.
+`sigmoid` is written once as `1 / (1 + math.exp(z * -1))` and works unchanged on a number, a vector, or a matrix, because [every arithmetic operator broadcasts](/docs/lists#arithmetic). `weights2 -= math.dot(math.transpose(hidden), delta2) * rate` is the update rule as you would write it on paper. The one thing still spelled out by hand is summing down the batch, which is the `columnSums` helper above, because the module has no axis argument on its reductions.

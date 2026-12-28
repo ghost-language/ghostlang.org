@@ -1,7 +1,7 @@
 {
   "links": {
     "Introduction": {
-      "Getting Started": "/docs",
+      "Getting started": "/docs",
       "Download": "/download"
     },
     "Language": {
@@ -9,20 +9,20 @@
       "Values": "/docs/values",
       "Variables": "/docs/variables",
       "Operators": "/docs/operators",
-      "Control Flow": "/docs/control-flow",
+      "Control flow": "/docs/control-flow",
       "Functions": "/docs/functions",
-      "Error Handling": "/docs/error-handling",
+      "Error handling": "/docs/error-handling",
       "Classes": "/docs/classes",
-      "Method Calls": "/docs/method-calls",
+      "Method calls": "/docs/method-calls",
       "Modules": "/docs/modules"
     },
-    "Standard Objects": {
+    "Standard objects": {
       "Lists": "/docs/lists",
       "Maps": "/docs/maps",
       "Strings": "/docs/strings",
       "Numbers": "/docs/numbers"
     },
-    "Standard Library": {
+    "Standard library": {
       "Globals": "/docs/globals",
       "Console": "/docs/console",
       "Date": "/docs/date",
@@ -39,12 +39,12 @@
     "Embedding": {
       "Embedding": "/docs/embedding"
     },
-    "Digging Deeper": {
+    "Digging deeper": {
       "Scanning": "/docs/scanning"
     },
     "Lumen": {
-      "Getting Started": "/docs/lumen",
-      "Game Loop": "/docs/game-loop",
+      "Getting started": "/docs/lumen",
+      "Game loop": "/docs/game-loop",
       "Canvas": "/docs/canvas",
       "Colors": "/docs/colors",
       "Image": "/docs/image",
@@ -58,7 +58,7 @@
       "Filesystem": "/docs/filesystem",
       "System": "/docs/system",
       "Math": "/docs/game-math",
-      "Shipping a Game": "/docs/shipping"
+      "Shipping a game": "/docs/shipping"
     }
   }
 }

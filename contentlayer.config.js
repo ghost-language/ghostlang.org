@@ -2,8 +2,33 @@ import remarkGfm from 'remark-gfm'
 import rehypeSlug from 'rehype-slug'
 import remarkMath from 'remark-math'
 import GithubSlugger from 'github-slugger'
+import { common } from 'lowlight'
 import rehypeHighlight from 'rehype-highlight'
+import ghostLanguage from './src/lib/ghost-language.js'
 import { defineDocumentType, makeSource} from 'contentlayer/source-files'
+
+// The headings of a document, for the list beside it. Code is taken out first:
+// a comment in a shell snippet starts with `#` too.
+function headingsOf(raw) {
+  const slugger = new GithubSlugger()
+
+  return Array.from(
+    raw.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^(?<flag>#{1,6})\s+(?<content>.+)$/gm)
+  ).map(({ groups: { flag, content } }) => ({
+    level: flag.length,
+    text: content.replace(/`/g, ''),
+    slug: slugger.slug(content.replace(/`/g, '')),
+  }))
+}
+
+// How long each paragraph is, in words. It is what the bars beside a document
+// are drawn from, so no two documents have the same ones.
+function paragraphsOf(raw) {
+  return raw
+    .split(/\n\s*\n/)
+    .map(paragraph => paragraph.split(/\s+/).filter(Boolean).length)
+    .filter(Boolean)
+}
 
 export const Doc = defineDocumentType(() => ({
   name: 'Doc',
@@ -14,31 +39,10 @@ export const Doc = defineDocumentType(() => ({
     section: { type: 'string', required: true },
   },
   computedFields: {
-    headings: {
-      type: 'json',
-      resolve: async (doc) => {
-        const headingsRegex = /\n(?<flag>#{1,6})\s+(?<content>.+)/g
-        const slugger = new GithubSlugger
-        const headings = Array.from(doc.body.raw.matchAll(headingsRegex)).map(
-          ({ groups }) => {
-            const flag = groups?.flag
-            const content = groups?.content
-
-            return {
-              level: flag.length == 1 ? 'one'
-                : flag?.length == 2 ? 'two'
-                : 'three',
-              text: content,
-              slug: content ? slugger.slug(content) : undefined,
-            }
-          }
-        )
-
-        return headings
-      }
-    },
+    headings: { type: 'json', resolve: (doc) => headingsOf(doc.body.raw) },
+    paragraphs: { type: 'json', resolve: (doc) => paragraphsOf(doc.body.raw) },
     slug: { type: 'string', resolve: (doc) => doc._raw.sourceFileName.replace('.mdx', '') },
-    url: { type: 'string', resolve: (doc) => `/docs/${doc.slug}`}
+    url: { type: 'string', resolve: (doc) => `/docs/${doc._raw.sourceFileName.replace('.mdx', '')}` },
   }
 }))
 
@@ -63,29 +67,8 @@ export const Post = defineDocumentType(() => ({
     version: { type: 'string', required: false },
   },
   computedFields: {
-    headings: {
-      type: 'json',
-      resolve: async (post) => {
-        const headingsRegex = /\n(?<flag>#{1,6})\s+(?<content>.+)/g
-        const slugger = new GithubSlugger
-        const headings = Array.from(post.body.raw.matchAll(headingsRegex)).map(
-          ({ groups }) => {
-            const flag = groups?.flag
-            const content = groups?.content
-
-            return {
-              level: flag.length == 1 ? 'one'
-                : flag?.length == 2 ? 'two'
-                : 'three',
-              text: content,
-              slug: content ? slugger.slug(content) : undefined,
-            }
-          }
-        )
-
-        return headings
-      }
-    },
+    headings: { type: 'json', resolve: (post) => headingsOf(post.body.raw) },
+    paragraphs: { type: 'json', resolve: (post) => paragraphsOf(post.body.raw) },
     url: { type: 'string', resolve: (post) => `/blog/${post._raw.flattenedPath.split('/')[1]}` },
     slug: { type: 'string', resolve: (post) => post._raw.flattenedPath.split('/')[1] },
   }
@@ -96,6 +79,11 @@ export default makeSource({
   documentTypes: [Doc, Navigation, Post],
   mdx: {
     remarkPlugins: [remarkGfm, remarkMath],
-    rehypePlugins: [rehypeHighlight, rehypeSlug],
+    // The documents tag Ghost code as TypeScript, which is what GitHub can
+    // highlight. Here the tag means Ghost.
+    rehypePlugins: [
+      [rehypeHighlight, { languages: { ...common, typescript: ghostLanguage } }],
+      rehypeSlug,
+    ],
   }
 })

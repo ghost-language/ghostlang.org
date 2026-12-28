@@ -1,5 +1,5 @@
 ---
-title: "Method Calls"
+title: "Method calls"
 section: "Language"
 ---
 
@@ -27,7 +27,7 @@ Ghost executes a method call like so:
 2. Look up the method on the receiver's object.
 3. Invoke it, passing in the argument values.
 
-## Methods On Built-in Values
+## Methods on built-in values
 
 Methods aren't only for class instances. Every built-in type carries its own set, and they're called the same way:
 
@@ -41,7 +41,7 @@ See [Strings](/docs/strings), [Lists](/docs/lists), and [Numbers](/docs/numbers)
 
 ## Properties
 
-The same `.` also reads a value rather than calling something — a field on an instance, a key on a map, or a property on a library module:
+The same `.` also reads a value: a field on an instance, a key on a map, or a property on a library module:
 
 ```typescript
 dog.name      // a field
@@ -59,9 +59,9 @@ A method call is an expression, so its result can be the receiver of the next ca
 "  Ghost  ".trim().toUpperCase() // >> GHOST
 ```
 
-## Missing Methods
+## Missing methods
 
-Calling a method a value doesn't have is a [property error](/docs/error-handling#kinds-of-error), reported the moment the call is reached — and Ghost suggests the nearest name the value actually has:
+Calling a method a value doesn't have is a [property error](/docs/error-handling#kinds-of-error), reported when the call is reached. Ghost suggests the nearest name the value has:
 
 ```
 property error: class `Foo` has no method `spek`

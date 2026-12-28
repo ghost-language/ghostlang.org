@@ -58,16 +58,16 @@ These are the positions on an Xbox-style pad. SDL maps other controllers onto th
 
 `'leftx'`, `'lefty'`, `'rightx'`, `'righty'`, `'triggerleft'`, `'triggerright'`.
 
-Sticks report -1 to 1, triggers 0 to 1. A dead zone of 0.15 is applied by default, so a stick at rest reads as exactly zero rather than drifting; pass a third argument to `getAxis` to use a different one.
+Sticks report -1 to 1, triggers 0 to 1. A dead zone of 0.15 is applied by default, so a stick at rest reads as zero. Pass a third argument to `getAxis` to use a different one.
 
 ```typescript
 x = joystick.getAxis(1, 'leftx')       // 0.15 dead zone
 x = joystick.getAxis(1, 'leftx', 0.25) // a larger one, for a worn stick
 ```
 
-## Connecting and Disconnecting
+## Connecting and disconnecting
 
-The [`joystickadded(count)` and `joystickremoved(count)` callbacks](/docs/game-loop#event-callbacks) fire when a controller is plugged in or unplugged, each carrying the new total — enough to show "controller disconnected" and pause.
+The [`joystickadded(count)` and `joystickremoved(count)` callbacks](/docs/game-loop#event-callbacks) fire when a controller is plugged in or unplugged, each carrying the new total, so a game can show "controller disconnected" and pause.
 
 ```typescript
 function joystickremoved(count) {

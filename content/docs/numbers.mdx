@@ -1,6 +1,6 @@
 ---
 title: "Numbers"
-section: "Standard Objects"
+section: "Standard objects"
 ---
 
 Ghost has a single numeric type, `number`. There are no separate integer, float, or double types to declare, convert between, or keep straight.
@@ -15,16 +15,16 @@ Ghost has a single numeric type, `number`. There are no separate integer, float,
 -1.76
 ```
 
-## Whole Numbers and Decimals
+## Whole numbers and decimals
 
 Underneath the single type, a number holds either a 64-bit integer or a 64-bit float, and Ghost chooses as it goes:
 
 - A literal without a decimal point or exponent is an integer.
-- Arithmetic between two integers stays an integer — exactly, with no rounding, anywhere in the 64-bit range.
+- Arithmetic between two integers stays an integer, with no rounding, anywhere in the 64-bit range.
 - Anything involving a decimal produces a decimal.
 - **Division always produces a decimal**, even when it divides evenly: `10 / 4` is `2.5`, and `10 / 5` is `2`.
 
-Both are the same `number` type to your code — [`type()`](/docs/globals#type) reports `number` for either, and they mix freely in arithmetic and comparisons.
+Both are the same `number` type to your code: [`type()`](/docs/globals#type) reports `number` for either, and they mix freely in arithmetic and comparisons.
 
 ```typescript
 console.log(2 + 2)     // >> 4
@@ -48,11 +48,11 @@ console.log(value)
 // >> 9.999999999999831
 ```
 
-<callout>Do not use decimals for money or for anything else that has to be exact. Count in the smallest whole unit instead — cents rather than dollars — so the arithmetic stays on the integer side, which is exact.</callout>
+<callout>Do not use decimals for money or for anything else that has to be exact. Count in the smallest whole unit instead, such as cents, because integer arithmetic is exact.</callout>
 
 The same caution applies to comparing decimals. `0.1 + 0.2 == 0.3` is `false`; compare the difference against a small tolerance instead.
 
-## Scientific Notation
+## Scientific notation
 
 Numeric values can be represented in scientific notation by using `e`. This returns a value multiplied by the specified power of `10`, and always produces a decimal.
 
@@ -86,7 +86,7 @@ Numeric values can be represented in scientific notation by using `e`. This retu
   <p>[toString](#tostring)</p>
 </Collection>
 
-Each of these mirrors its counterpart on the [`math`](/docs/math) module exactly, so `n.pow(2)` and `math.pow(n, 2)` agree for every input. Use whichever reads better where you are.
+Each of these mirrors its counterpart on the [`math`](/docs/math) module, so `n.pow(2)` and `math.pow(n, 2)` agree for every input. Use whichever reads better where you are.
 
 ### `abs()`
 
@@ -153,7 +153,7 @@ console.log(math.infinity.isInfinite()) // >> true
 
 ### `isInteger()`
 
-The `isInteger()` method reports whether the number has no fractional part — true for every whole number, and for a decimal that happens to land on one.
+The `isInteger()` method reports whether the number has no fractional part. That is true for every whole number, and for a decimal that happens to land on one.
 
 ```typescript
 console.log(4.isInteger())   // >> true
@@ -184,7 +184,7 @@ The `isPositive()` method reports whether the number is above zero.
 
 ### `isZero()`
 
-The `isZero()` method reports whether the number is exactly zero. Worth reaching for given that `0` is [truthy](/docs/values#truthiness) in Ghost, so `if (n)` does not test this.
+The `isZero()` method reports whether the number is zero. `0` is [truthy](/docs/values#truthiness) in Ghost, so `if (n)` does not test this.
 
 ```typescript
 console.log(0.isZero()) // >> true
@@ -219,7 +219,7 @@ value = 123.456.round(1)
 
 ### `toString()`
 
-The `toString()` method returns the given number as a string. Ghost will not concatenate a number onto a string on its own, so this is what you reach for when building a message.
+The `toString()` method returns the given number as a string. Ghost will not concatenate a number onto a string on its own, so use this when building a message.
 
 ```typescript
 value = 3.141592.toString()
@@ -239,4 +239,4 @@ console.log(`pi is ${3.14}`)
 // >> pi is 3.14
 ```
 
-<callout>The methods above are the ones with a natural "call this on the number" reading. The rest of the numeric toolkit — `sqrt`, `lerp`, the trigonometric functions, the statistics — lives on the [`math`](/docs/math) module and has to be imported: `math.sqrt(16)`, with no `16.sqrt()` counterpart.</callout>
+<callout>Everything else, including `sqrt`, `lerp`, trigonometry, and statistics, is in the [`math`](/docs/math) module and has to be imported: `math.sqrt(16)`, with no `16.sqrt()` counterpart.</callout>

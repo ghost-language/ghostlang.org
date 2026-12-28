@@ -1,11 +1,11 @@
 ---
 title: "Strings"
-section: "Standard Objects"
+section: "Standard objects"
 ---
 
 Strings are useful for holding data that can be represented in text form.
 
-## Creating Strings
+## Creating strings
 
 Strings are created using either single or double quotes, and can hold unicode text.
 
@@ -15,7 +15,7 @@ string2 = 'This is also a string value'
 string3 = "こんにちは、世界"
 ```
 
-## Accessing Characters
+## Accessing characters
 
 The subscript operator reads a single character by index, counting from zero. An index outside the string reads as `null`.
 
@@ -24,7 +24,7 @@ console.log("Ghost"[0]) // >> G
 console.log("Ghost"[9]) // >> null
 ```
 
-## Template Literals
+## Template literals
 
 A string written in backticks is a *template literal*, and interpolates any expression written inside `${}`.
 
@@ -39,7 +39,7 @@ console.log(`there are ${count} item${count == 1 ? "" : "s"}`)
 // >> there are 3 items
 ```
 
-Each interpolated value is converted with its own string form — the same representation [`console.log()`](/docs/console#consolelog) and [`format()`](#format) already use — so no value needs an explicit `toString()` to appear cleanly.
+Each interpolated value is converted with its own string form, the same one [`console.log()`](/docs/console#consolelog) and [`format()`](#format) use, so no value needs an explicit `toString()`.
 
 ```typescript
 console.log(`the list is ${[1, 2, 3]}`)
@@ -53,9 +53,9 @@ console.log(`outer ${`inner ${1 + 1}`}`)
 // >> outer inner 2
 ```
 
-<callout>This is deliberately not a loosening of what `+` means. `"count: " + count` is still a type error, because both sides of `+` have to be the same type. The template literal is the fluent way to build a string out of mixed types.</callout>
+<callout>`"count: " + count` is still a type error, because both sides of `+` have to be the same type. Use a template literal to build a string out of mixed types.</callout>
 
-## Comparing Strings
+## Comparing strings
 
 Strings can be compared against each other using the `==` operator. This will compare strings in a case-sensitive manner.
 
@@ -67,7 +67,7 @@ string2 = "b"
 result = string1 == string2
 ```
 
-## Long Strings
+## Long strings
 
 Sometimes, your code will include strings which are very long. Rather than having lines that go on endlessly, or wrap at the whim of your editor, you may wish to specifically break the string into multiple lines in the source code without affecting the actual string contents.
 
@@ -79,7 +79,7 @@ longString = "This is a very long string which needs " +
               "otherwise the code will be unreadable."
 ```
 
-A string may also simply span several lines literally, newlines included:
+A string may also span several lines, newlines included:
 
 ```typescript
 longString = "This string
@@ -131,7 +131,7 @@ console.log("こんにちは".charAt(1)) // >> ん
 
 ### `contains()`
 
-The `contains()` method reports whether a substring appears anywhere in the string. This is a plain substring search, not a pattern — use [`matches()`](#matches) for a regular expression.
+The `contains()` method reports whether a substring appears anywhere in the string. This is a plain substring search, not a pattern. Use [`matches()`](#matches) for a regular expression.
 
 ```typescript
 result = "Ghost".contains("host")
@@ -150,7 +150,7 @@ console.log("banana".indexOf("zz")) // >> -1
 
 ### `isEmpty()`
 
-The `isEmpty()` method reports whether the string has no characters — the same as `length() == 0`.
+The `isEmpty()` method reports whether the string has no characters, the same as `length() == 0`.
 
 ```typescript
 console.log("".isEmpty())      // >> true
@@ -167,7 +167,7 @@ console.log("banana".lastIndexOf("an")) // >> 3
 
 ### `padEnd()`
 
-The `padEnd()` method grows the string to a given length by repeating a pad string on the right. The pad defaults to a space, and is truncated to fit exactly.
+The `padEnd()` method grows the string to a given length by repeating a pad string on the right. The pad defaults to a space, and is truncated to fit.
 
 ```typescript
 console.log("7".padEnd(3))      // >> "7  "
@@ -178,7 +178,7 @@ A string already at or past the requested length comes back unchanged.
 
 ### `padStart()`
 
-The `padStart()` method is `padEnd()` from the other side — the usual way to line numbers up.
+The `padStart()` method is `padEnd()` from the other side. Use it to line numbers up.
 
 ```typescript
 console.log("7".padStart(3, "0")) // >> 007
@@ -215,7 +215,7 @@ console.log("Ghost".slice(1, 3)) // >> ho
 
 ### `find()`
 
-The `find()` method searches the string for a regular expression and returns the text that matched. **The receiver is the string being searched, and the argument is the pattern** — the same way round as JavaScript, PHP, and Python. When nothing matches, it returns an empty string.
+The `find()` method searches the string for a regular expression and returns the text that matched. **The receiver is the string being searched, and the argument is the pattern**, the same way round as in JavaScript. When nothing matches, it returns an empty string.
 
 ```typescript
 found = "I need coffee".find("need (.*)")
@@ -252,7 +252,7 @@ message = "%s is %s years old.".format(name, age)
 // expected value: "Soma is 3 years old."
 ```
 
-Every argument is converted to its string form before being substituted, so `%s` is the formatter to use for any value — numbers included.
+Every argument is converted to its string form before being substituted, so `%s` is the formatter to use for any value, numbers included.
 
 | Formatter | Description |
 |-----------|-------------|
@@ -397,4 +397,4 @@ value = "  Ghost  ".trimStart()
 // expected value: "Ghost  "
 ```
 
-<callout>Where another language offers two names for one operation, Ghost picks one. There is no `includes` (use [`contains`](#contains)), no `at` (use [`charAt`](#charat)), and no `substring` (use [`slice`](#slice)) — the spellings chosen are the ones [lists](/docs/lists) already use.</callout>
+<callout>Ghost has one name for each operation, and it is the same one [lists](/docs/lists) use. There is no `includes` (use [`contains`](#contains)), no `at` (use [`charAt`](#charat)), and no `substring` (use [`slice`](#slice)).</callout>

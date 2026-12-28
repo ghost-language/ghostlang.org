@@ -34,7 +34,7 @@ console.log(first)  // >> 10
 console.log(second) // >> 20
 ```
 
-Asking for more names than the list has is not an error — the extras are `null`, the same leniency [indexing](/docs/operators#subscript-and-property-access) out of range already has.
+Asking for more names than the list has is not an error. The extras are `null`, as with [indexing](/docs/operators#subscript-and-property-access) out of range.
 
 A map pattern binds by key. Naming a key on its own binds it to a variable of that name:
 
@@ -53,9 +53,9 @@ console.log(version) // >> 1.0.0-beta.3
 console.log(title) // >> Ghost
 ```
 
-Destructuring is a statement, not an expression — it cannot be used as a call argument. The patterns bind plain names only: no nesting, and no `obj.x` or `list[0]` on the left. The right-hand side has to already be a list for a `[...]` pattern, and a map for a `{...}` one, or it is a type error.
+Destructuring is a statement, not an expression, so it cannot be used as a call argument. The patterns bind plain names only: no nesting, and no `obj.x` or `list[0]` on the left. The right-hand side has to already be a list for a `[...]` pattern, and a map for a `{...}` one, or it is a type error.
 
-<callout>A statement that opens with `[` can be read as a continuation of the line above it, since Ghost has no significant newlines. If the previous line ends in something indexable, end it with a `;` — see [Statements](/docs/syntax#statements).</callout>
+<callout>A statement that opens with `[` can be read as a continuation of the line above it, since Ghost has no significant newlines. If the previous line ends in something indexable, end it with a `;`. See [Statements](/docs/syntax#statements).</callout>
 
 ## Scope
 
@@ -138,7 +138,7 @@ console.log(a) // >> outer
 
 ### Loop variables
 
-The counter of a `for` loop, and the key and value of a `for ... in` loop, belong to the loop. When the loop finishes, they are removed again — and if the name was already in use, its previous value is put back.
+The counter of a `for` loop, and the key and value of a `for ... in` loop, belong to the loop. When the loop finishes, they are removed again, and if the name was already in use, its previous value is put back.
 
 ```typescript
 for (i = 0; i < 3; i++) {

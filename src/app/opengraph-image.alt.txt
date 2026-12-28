@@ -1,0 +1,1 @@
+Ghost: a small language that’s a joy to use

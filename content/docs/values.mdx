@@ -19,7 +19,7 @@ A boolean value represents truthy or falsy states. There are two boolean values,
 
 ### Truthiness
 
-Any value can be used where a condition is expected. **`null`, `false`, and the empty string are falsy. Everything else is truthy** — including `0`, an empty list, and an empty map.
+Any value can be used where a condition is expected. **`null`, `false`, and the empty string are falsy. Everything else is truthy**, including `0`, an empty list, and an empty map.
 
 ```typescript
 if (0) { console.log("runs") }     // >> runs
@@ -47,7 +47,7 @@ Lists are an ordered list of elements of possibly different types identified by 
 
 ## Maps
 
-Maps — sometimes called _associative arrays_, _hashes_, or _dictionaries_ in other programming languages, store a collection of key-value pairings. Maps are constructed as a comma-separated list of key-value pairs enclosed by curly braces. Each key-value pair uses a colon to differentiate between the key and the value.
+Maps, called _associative arrays_, _hashes_, or _dictionaries_ in other programming languages, store a collection of key-value pairs. Maps are constructed as a comma-separated list of key-value pairs enclosed by curly braces. Each key-value pair uses a colon to differentiate between the key and the value.
 
 ```typescript
 {
@@ -65,7 +65,7 @@ Ghost, like many languages, has a special value `null`. It functions a bit like 
 
 Ghost has a single numeric type, `number`, which covers whole numbers and decimals alike. There is no separate integer type to declare or convert to.
 
-Underneath, a number holds either a 64-bit integer or a 64-bit float, and Ghost picks between them as it goes: whole-number arithmetic stays exact, and anything that produces a fraction — division included — becomes a float. Both are the same `number` type as far as your code is concerned.
+Underneath, a number holds either a 64-bit integer or a 64-bit float, and Ghost picks between them as it goes: whole-number arithmetic stays exact, and anything that produces a fraction, division included, becomes a float. Both are the same `number` type as far as your code is concerned.
 
 ```typescript
 0
@@ -98,7 +98,7 @@ See [Strings](/docs/strings).
 
 ## Dates
 
-A `date` is a single instant in time, together with the time zone it should be read in — UTC unless you say otherwise. Dates are never written as a literal — they come out of the [`date`](/docs/date) module, and every operation on one is a function in that module rather than a method on the value, which keeps a date immutable.
+A `date` is a single instant in time, together with the time zone it should be read in, which is UTC unless you say otherwise. Dates are never written as a literal. They come out of the [`date`](/docs/date) module, and every operation on one is a function in that module rather than a method on the value, which keeps a date immutable.
 
 ```typescript
 import "ghost:date"
@@ -106,7 +106,7 @@ import "ghost:date"
 console.log(type(date.now())) // >> date
 ```
 
-Comparisons look at the instant, so they do not depend on which zone either date carries. The zone decides what reading a *calendar* position back out — the year, the hour, the weekday — answers. See [Date](/docs/date#time-zones).
+Comparisons look at the instant, so they do not depend on which zone either date carries. The zone decides what you get when you read a *calendar* position such as the year, the hour, or the weekday. See [Date](/docs/date#time-zones).
 
 ## Durations
 
@@ -121,12 +121,12 @@ console.log(type(span)) // >> duration
 console.log(span)       // >> P1Y2M3D
 ```
 
-Unlike a date, a duration reads its own fields with methods — `span.years()`, `span.months()`, and so on.
+Unlike a date, a duration reads its own fields with methods: `span.years()`, `span.months()`, and so on.
 
 ## Functions
 
 Functions are values. They can be stored in variables, passed to other functions, and returned from them. See [Functions](/docs/functions).
 
-## Classes, Traits, and Instances
+## Classes, traits, and instances
 
 A `class` declaration creates a class value, `new` creates an _instance_ of one, and a `trait` is a bundle of methods a class can adopt. See [Classes](/docs/classes).

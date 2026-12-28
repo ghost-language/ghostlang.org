@@ -1,6 +1,6 @@
 ---
 title: "File"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 ```typescript
@@ -54,7 +54,7 @@ file.delete('./log.txt')
 
 ### `file.exists()`
 
-Returns whether anything — a file or a directory — is at the path.
+Returns whether there is a file or a directory at the path.
 
 ```typescript
 if (!file.exists('./save.json')) {
@@ -64,7 +64,7 @@ if (!file.exists('./save.json')) {
 
 ### `file.isDirectory()`
 
-Returns whether the path is a directory. A path that does not exist at all is a system error rather than `false` — use [`exists()`](#fileexists) for the existence question itself.
+Returns whether the path is a directory. A path that does not exist at all is a system error rather than `false`. Use [`exists()`](#fileexists) to check for that first.
 
 ```typescript
 file.isDirectory('./saves')
@@ -82,7 +82,7 @@ for (name in file.list('./saves')) {
 
 ### `file.mkdir()`
 
-Creates a directory, along with any missing parent directories on the way to it — the equivalent of `mkdir -p`.
+Creates a directory, along with any missing parent directories on the way to it, like `mkdir -p`.
 
 ```typescript
 file.mkdir('./saves/slot1')
@@ -120,7 +120,7 @@ Writes content to a file, replacing everything already in it. Takes the path fir
 file.write('./log.txt', content)
 ```
 
-<callout>`file.write()` only writes to a file that already exists — it keeps the file's existing permissions rather than inventing new ones, so it needs the file to be there to read them from. Use [`file.append()`](#fileappend) to create one.</callout>
+<callout>`file.write()` only writes to a file that already exists, because it keeps that file's permissions. Use [`file.append()`](#fileappend) to create one.</callout>
 
 ## What isn't here
 

@@ -1,5 +1,5 @@
 ---
-title: "Getting Started"
+title: "Getting started"
 section: "Introduction"
 ---
 
@@ -11,7 +11,7 @@ Ghost is a small scripting language that supports both functional and object-ori
 
 ### Homebrew
 
-On a Mac, Homebrew is the shortest way in. Ghost lives in the project's own tap, alongside [Lumen](/docs/lumen) and anything else the project ships:
+On a Mac, use Homebrew. Ghost is in the project's own tap, alongside [Lumen](/docs/lumen):
 
 ```bash
 brew tap ghost-language/tap
@@ -26,17 +26,9 @@ brew trust --tap ghost-language/tap
 
 Upgrading later is `brew upgrade --cask ghost`.
 
-Ghost is a **cask** rather than a formula because it ships pre-built binaries rather than building from source, which is what Homebrew asks a cask to be used for. That also makes it macOS-only — on Linux and Windows, take a build from the [download page](/download).
+Ghost is a **cask** rather than a formula because it ships pre-built binaries. Casks only work on macOS, so on Linux and Windows, take a build from the [download page](/download).
 
-### Go Install
-
-If you have Go installed, you may use `go install`:
-
-```bash
-go install ghostlang.org/x/ghost
-```
-
-### Direct Download
+### Direct download
 
 Builds for macOS, Linux, and Windows are on the [download page](/download), which lists everything attached to the latest release and picks out your platform. They come from Ghost's GitHub [releases](https://github.com/ghost-language/ghost/releases) page, which you can also browse directly.
 
@@ -44,7 +36,7 @@ A downloaded archive is quarantined by macOS and refused on first run, since the
 
 ## Building Ghost
 
-If you're on a Unix or Mac machine, you can easily download the source code and build directly:
+If you're on a Unix or Mac machine, you can download the source code and build directly:
 
 ```bash
 git clone https://github.com/ghost-language/ghost
@@ -56,7 +48,7 @@ This downloads and builds the latest version of Ghost found on GitHub. You will 
 
 ## Running Ghost
 
-### Interactive Mode
+### Interactive mode
 
 If you just run `ghost` without any arguments, it starts the interpreter in interactive mode (aka, REPL mode, _read-eval-print loop_). You can type in a line of code, and immediately execute it. While in this mode, your state is saved until you exit the program. Meaning if you define a variable, you may reference the variable later on.
 
@@ -71,7 +63,7 @@ Hello, world!
 
 `Ctrl+C` aborts the line you are typing; `Ctrl+D` ends the session. A line that fails is reported in full and the session carries on.
 
-### Running a File
+### Running a file
 
 Ghost source files use the `.gs` extension. Pass one to `ghost` and it is executed, then control returns to your terminal.
 
@@ -92,7 +84,7 @@ Anything after the filename is passed through to your script, where [`os.args()`
 
 A file that fails exits with status 1, so a script's success can be tested from a shell or a build.
 
-`-i` is the one worth knowing about. It runs a file and then hands you the prompt with that script's environment still loaded, so everything it defined is there to poke at — including bindings made before a failure partway through:
+`-i` runs a file and then gives you the prompt with that script's environment still loaded, so you can inspect everything it defined, including bindings made before a failure partway through:
 
 ```bash
 ghost -i example.gs
@@ -100,7 +92,7 @@ ghost -i example.gs
 
 It composes with `-t` (the timing prints before the prompt appears), and does nothing on its own without a file.
 
-## Hello, World
+## Hello, world
 
 Ready to give Ghost a spin?
 
@@ -112,7 +104,7 @@ console.log("Hello, world!")
 
 ## Importing what you use
 
-Ghost's standard library is **import-only**. Only two names — `console` and `type` — are available without an `import`; everything else is asked for by name:
+Ghost's standard library is **import-only**. Only two names, `console` and `type`, are available without an `import`; everything else is asked for by name:
 
 ```typescript
 import "ghost:math"
@@ -130,18 +122,18 @@ console.log(sqrt(16)) // >> 4
 
 Using a module you haven't imported is an error that names the exact import to add, so this is not something you have to memorise. See [Modules](/docs/modules).
 
-## Three rules worth knowing early
+## Three rules to learn early
 
-Three of Ghost's rules are deliberate, load-bearing, and easiest to learn before you trip over them:
+These three catch people coming from other languages:
 
-**Types are never converted for you.** `"count: " + 1` is a type error, not `"count: 1"`. Use a [template literal](/docs/strings#template-literals) — `` `count: ${1}` `` — to build a string out of mixed types. For the same reason, comparing values of different types with `==` is an error rather than `false`.
+**Types are never converted for you.** `"count: " + 1` is a type error, not `"count: 1"`. Use a [template literal](/docs/strings#template-literals), such as `` `count: ${1}` ``, to build a string out of mixed types. For the same reason, comparing values of different types with `==` is an error rather than `false`.
 
-**`0` and `[]` are truthy.** Only `null`, `false`, and the empty string are falsy — see [Truthiness](/docs/values#truthiness).
+**`0` and `[]` are truthy.** Only `null`, `false`, and the empty string are falsy. See [Truthiness](/docs/values#truthiness).
 
 **`and` and `or` do not short-circuit.** Both sides are evaluated before the operator is applied, so a test on the left cannot guard the expression on the right.
 
-Once you have Ghost setup and installed, you're ready to jump into [learning the language](/docs/syntax).
+Once Ghost is installed, start with [the syntax](/docs/syntax).
 
-## Building Games
+## Building games
 
-Ghost also has a 2D game engine, [Lumen](/docs/lumen), which gives it a game loop, a renderer, input, audio, and file access — enough that a whole game can be written in Ghost and nothing else.
+Ghost also has a 2D game engine, [Lumen](/docs/lumen), which gives it a game loop, a renderer, input, audio, and file access. A whole game can be written in Ghost.

@@ -1,5 +1,5 @@
 ---
-title: "Game Loop"
+title: "Game loop"
 section: "Lumen"
 ---
 
@@ -7,7 +7,7 @@ At the heart of every Lumen game, the game loop drives the lifecycle of the appl
 
 Lumen calls `load()` once, then `update(dt)` and `draw()` every frame until the game quits.
 
-The three callbacks — and every [event callback](#event-callbacks) below — are ordinary top-level functions in your game's entry file. Lumen looks them up by name, so there is nothing to register.
+The three callbacks, and every [event callback](#event-callbacks) below, are ordinary top-level functions in your game's entry file. Lumen looks them up by name, so there is nothing to register.
 
 1. `load()`
 2. `update(dt)`
@@ -51,7 +51,7 @@ function update(dt) {
 }
 ```
 
-`dt` is capped at 0.25 seconds, so a frame that stalls — a breakpoint, a window drag, a machine going to sleep — cannot teleport everything through a wall.
+`dt` is capped at 0.25 seconds, so a frame that stalls because of a breakpoint, a window drag, or a machine going to sleep cannot move everything through a wall.
 
 A game that ignores the argument still works: Ghost drops arguments a function does not declare, so `function update()` is valid. Anything that moves will then run at whatever speed the machine happens to manage.
 
@@ -67,7 +67,7 @@ function draw() {
 }
 ```
 
-The draw state — transform, color, line width, blend mode, scissor — is reset to its defaults before `draw()` runs, so each frame is self-contained and nothing leaks from the last one. The current font is the exception: it is a choice a game makes once and keeps.
+The draw state (transform, color, line width, blend mode, scissor) is reset to its defaults before `draw()` runs, so nothing carries over from the last frame. The current font is the exception, and stays set.
 
 After `draw()` is executed, the game loop returns to `update()` and the cycle repeats until the game is closed.
 
@@ -75,7 +75,7 @@ After `draw()` is executed, the game loop returns to `update()` and the cycle re
   <Image src="/update_draw_loop.gif" width={512} height={192} />
 </div>
 
-## Event Callbacks
+## Event callbacks
 
 Beyond the three above, Lumen calls a callback when something happens. Every one is optional; define the ones your game needs.
 
@@ -112,6 +112,6 @@ function quit() {
 }
 ```
 
-## Errors During the Loop
+## Errors during the loop
 
-An error inside `update()`, `draw()`, or an input callback is reported on an [error screen in the window](/docs/lumen#when-something-goes-wrong) as well as to the console, and the game holds still on it — pressing `enter` carries on past that frame. An error in `load()`, or in the game's source, is fatal, as described above: neither ever built the state every later frame reads. A failure carried on past is counted in the console rather than stopped for again, so one broken frame cannot bury everything above it.
+An error inside `update()`, `draw()`, or an input callback is reported on an [error screen in the window](/docs/lumen#when-something-goes-wrong) as well as to the console, and the game stops there until you press `enter` to carry on. An error in `load()`, or in the game's source, is fatal, as described above, because later frames need the state it never built. If you carry on and the same failure happens again, it is counted in the console and does not stop the game a second time.

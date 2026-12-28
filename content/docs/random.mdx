@@ -1,6 +1,6 @@
 ---
 title: "Random"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 ```typescript
@@ -10,7 +10,7 @@ import { random, seed } from "ghost:random"
 
 The `random` module generates random numbers.
 
-<callout>This module and [`math`](/docs/math#randomness-and-noise) share one generator. Seeding either one seeds both, so a seeded run replays exactly however you ask for your numbers.</callout>
+<callout>This module and [`math`](/docs/math#randomness-and-noise) share one generator. Seeding either one seeds both, so a seeded run always replays the same way.</callout>
 
 ## Methods
 
@@ -39,7 +39,7 @@ With two, they are the minimum and the maximum:
 random.random(5, 10) // between 5 and 10
 ```
 
-The result is always a decimal. For a whole number, use [`math.randomInt()`](/docs/math#randomness-and-noise), which draws from the same generator and is the one call that always answers a whole number — that is why the two are named apart.
+The result is always a decimal. For a whole number, use [`math.randomInt()`](/docs/math#randomness-and-noise), which draws from the same generator.
 
 ### `random.seed()`
 
@@ -63,4 +63,4 @@ random.seed(42)
 console.log(random.currentSeed) // >> 42
 ```
 
-<callout>Reading the seed and setting it are deliberately two different words: `random.currentSeed` is the property, `random.seed()` is the method. A getter and its setter never share a name in Ghost, so which one a piece of code means is never a guess from context.</callout>
+<callout>`random.currentSeed` is a property that reads the seed, and `random.seed()` is a method that sets it.</callout>

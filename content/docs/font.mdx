@@ -23,7 +23,7 @@ function load() {
 
 A font is loaded at a fixed pixel size. Two sizes of the same face are two `new Font()` calls.
 
-`new Font(size)` — a single numeric argument — gives Lumen's built-in font at that size.
+`new Font(size)`, with a single number, gives Lumen's built-in font at that size.
 
 ## Methods
 
@@ -39,7 +39,7 @@ titleFont = font.system(32)
 
 <callout>The built-in font is `font.system()` rather than `font.default()` because [`default` is a reserved word](/docs/syntax#reserved-words) in Ghost and cannot be used as a method name.</callout>
 
-## Using a Font
+## Using a font
 
 Set it as the current font and draw through the canvas:
 
@@ -50,7 +50,7 @@ function draw() {
 }
 ```
 
-Unlike the rest of the draw state, the current font is **not** reset between frames — it is a choice a game makes once and keeps. `canvas.resetFont()` goes back to the built-in one.
+Unlike the rest of the draw state, the current font is **not** reset between frames. `canvas.resetFont()` goes back to the built-in one.
 
 ## Font
 
@@ -74,8 +74,8 @@ x = (window.width - game.titleFont.getWidth(label)) / 2
 game.titleFont.print(label, x, 100)
 ```
 
-`getWrap()` answers the same question for wrapped text — how many lines a dialogue box needs before it is drawn.
+`getWrap()` answers the same question for wrapped text: how many lines a dialogue box needs before it is drawn.
 
 Rendered strings are cached, so drawing the same text every frame costs almost nothing; text that changes every frame is evicted automatically.
 
-Text is drawn in the current [color](/docs/colors), like everything else — set it back to `color.white` if a previous draw tinted it.
+Text is drawn in the current [color](/docs/colors), like everything else. Set it back to `color.white` if a previous draw tinted it.

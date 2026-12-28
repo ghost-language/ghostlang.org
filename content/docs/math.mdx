@@ -1,6 +1,6 @@
 ---
 title: "Math"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 ```typescript
@@ -10,7 +10,7 @@ import { sqrt, pi } from "ghost:math"
 
 The `math` module covers the mathematics a program is likely to need: rounding, roots, logarithms, trigonometry, statistics, and linear algebra. Every method here works on a single number, and almost all of them work just as well on a list of numbers, or a list of lists.
 
-The array half of the module — building lists of numbers, reshaping them, and the linear algebra — has its own page: [Arrays](/docs/math-arrays).
+The array half of the module covers building lists of numbers, reshaping them, and linear algebra. It has its own page: [Arrays](/docs/math-arrays).
 
 ## Broadcasting
 
@@ -25,20 +25,20 @@ math.sqrt([[1, 4], [9, 16]])  // [[1, 2], [3, 4]]
 Where more than one value is involved, shapes are lined up **from the right**. At each axis the two lengths must match, or one of them must be 1, or one side must have no axis there at all. Whichever it is, the shorter side repeats.
 
 ```typescript
-math.add([1, 2, 3], 10)              // [11, 12, 13]  — the number repeats
-math.add(10, [1, 2, 3])              // [11, 12, 13]  — either side may be the list
-math.multiply([1, 2, 3], [4, 5, 6])  // [4, 10, 18]   — paired off
-math.clamp([-5, 5, 15], 0, 10)       // [0, 5, 10]    — bounds repeat
+math.add([1, 2, 3], 10)              // [11, 12, 13], the number repeats
+math.add(10, [1, 2, 3])              // [11, 12, 13], either side may be the list
+math.multiply([1, 2, 3], [4, 5, 6])  // [4, 10, 18], paired off
+math.clamp([-5, 5, 15], 0, 10)       // [0, 5, 10], the bounds repeat
 ```
 
-The case worth knowing is a row against a matrix. The row is stretched down every row of the matrix rather than paired against them, which is what makes a single bias row apply to a whole batch:
+A row against a matrix is repeated for every row of the matrix:
 
 ```typescript
 math.add([[1, 2], [3, 4]], [10, 20])      // [[11, 22], [13, 24]]
 math.add([[1, 2], [3, 4]], [[10], [20]])  // [[11, 12], [23, 24]]
 ```
 
-Lists have to be rectangular to take part — a ragged list has no shape to line up, and says so rather than guessing.
+Lists have to be rectangular to take part. A ragged list is an error.
 
 Whole numbers stay whole wherever the answer is exact, so a result can index a list without a conversion.
 
@@ -111,7 +111,7 @@ x = math.cos(angle) * speed
 y = math.sin(angle) * speed
 ```
 
-`atan2` is the one to reach for over `atan`: it takes both coordinates, so it knows which quadrant the point is in.
+Use `atan2` rather than `atan` for the angle to a point: it takes both coordinates, so it knows which quadrant the point is in.
 
 ## Arithmetic
 
@@ -124,7 +124,7 @@ Arithmetic on lists is elementwise, and the operators say so directly:
 [[1, 2], [3, 4]] + [10, 20];   // [[11, 22], [13, 24]]
 ```
 
-The methods below are the same operations under a name, broadcasting identically — `a + b` and `math.add(a, b)` are one operation reached two ways. Reach for whichever reads better: the operators for arithmetic in the middle of an expression, the methods where a name carries more.
+The methods below are the same operations under a name, broadcasting identically: `a + b` and `math.add(a, b)` are the same. Use whichever reads better.
 
 See [Lists](/docs/lists) for what the operators mean in full, including comparison and joining.
 
@@ -151,7 +151,7 @@ math.maximum(prices, 15)      // [15, 20, 30]
 
 ## Comparison and predicates
 
-Each of these answers `true` or `false`, and broadcasts like everything else — given a list, you get a list of booleans.
+Each of these answers `true` or `false`, and broadcasts like everything else. Given a list, you get a list of booleans.
 
 | Method | True when |
 | --- | --- |
@@ -182,7 +182,7 @@ It compares against both an absolute and a relative tolerance, so it holds up fo
 | `math.lerp(from, to, amount)` | A value between `from` and `to`, at `amount` from 0 to 1. |
 | `math.smoothstep(low, high, value)` | The same, eased in and out, clamped to the edges. |
 
-`clamp` keeps a value inside a range — a camera inside its map, a health bar between empty and full. `lerp` is how something follows smoothly rather than snapping:
+`clamp` keeps a value inside a range, such as a camera inside its map. `lerp` moves part of the way from one value to another, which is how a camera follows smoothly:
 
 ```typescript
 camera.x = math.lerp(camera.x, target.x, 8 * dt)
@@ -202,7 +202,7 @@ camera.x = math.clamp(camera.x, 0, map.width - window.width)
 | `math.permutations(n, k)` | The same, order counted. |
 
 ```typescript
-math.combinations(52, 5)   // 2598960 — five-card poker hands
+math.combinations(52, 5)   // 2598960 five-card poker hands
 math.factorial(20)         // 2432902008176640000
 ```
 
@@ -217,11 +217,11 @@ These stay exact while the answer fits in a whole number and fall back to decima
 | `math.randomSeed(n)` | Seeds the generator. |
 | `math.noise(x)` / `math.noise(x, y)` | Smooth noise for the given coordinate, between 0 and 1. |
 
-`math.randomInt()` is the one call that always answers a whole number. For a decimal, use [`random.random()`](/docs/random#randomrandom) — the two are named apart precisely because they answer different kinds of number from the same generator.
+`math.randomInt()` is the one call that always answers a whole number. For a decimal, use [`random.random()`](/docs/random#randomrandom), which draws from the same generator.
 
-`math.randomSeed()` and [`random.seed()`](/docs/random) drive that one shared generator, so a single seed governs both modules and a seeded run replays exactly however you ask for your numbers.
+`math.randomSeed()` and [`random.seed()`](/docs/random) drive that one shared generator, so a single seed governs both modules and a seeded run always replays the same way.
 
-`noise()` is what you want when variation should be smooth rather than jittery — terrain height, cloud cover, a flicker. Neighbouring inputs give neighbouring outputs, which is exactly what `randomInt()` does not do, and the same input always gives the same result.
+Use `noise()` when variation should be smooth, as in terrain height or cloud cover. Unlike `randomInt()`, neighbouring inputs give neighbouring outputs, and the same input always gives the same result.
 
 ```typescript
 math.randomSeed(1234)   // the same sequence every run
@@ -268,7 +268,7 @@ math.pi.round(2)
 ```
 
 ### `tau`
-The mathematical constant `τ = 6.283185…`, which is `2π` — the ratio of a circle's circumference to its radius.
+The mathematical constant `τ = 6.283185…`, which is `2π`, the ratio of a circle's circumference to its radius.
 
 ```typescript
 math.tau.round(2)
@@ -316,7 +316,7 @@ math.epsilon
 // (printing it writes the value out in full)
 ```
 
-For "are these two numbers close enough", reach for [`math.isClose()`](#comparison-and-predicates) rather than comparing against `epsilon` by hand — it combines an absolute and a relative tolerance, so it holds up near zero and for very large values alike.
+To check whether two numbers are close enough, use [`math.isClose()`](#comparison-and-predicates) rather than comparing against `epsilon` by hand. It combines an absolute and a relative tolerance, so it holds up near zero and for very large values alike.
 
 ### `smallestNumber`
 The smallest positive decimal distinguishable from zero, `5e-324`.
@@ -328,7 +328,7 @@ The largest representable decimal, `1.797693…e+308`. Like `smallestNumber`, pr
 The bounds of a whole number, `-9223372036854775808` and `9223372036854775807`.
 
 ### `infinity`
-A value larger than every other. Dividing by zero is an error in Ghost, so this is how you name infinity when an algorithm needs it — as a starting point for a running minimum, say, or as the order argument to [`math.norm()`](/docs/math-arrays#vectors).
+A value larger than every other. Dividing by zero is an error in Ghost, so use this when an algorithm needs infinity: as a starting point for a running minimum, say, or as the order argument to [`math.norm()`](/docs/math-arrays#vectors).
 
 ### `nan`
 "Not a number": the result of an undefined operation, such as the square root of a negative. It compares equal to nothing, itself included, so test for it with `math.isNaN()`.

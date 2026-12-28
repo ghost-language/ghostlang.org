@@ -7,7 +7,7 @@ section: "Lumen"
 import { Image, Spritesheet, Animation } from "lumen:image"
 ```
 
-The `image` module holds the classes a game draws with — `Image`, `Spritesheet`, and `Animation`. It has no free functions of its own: everything here is a class you `new`, and drawing happens through the object rather than through the module.
+The `image` module holds the classes a game draws with: `Image`, `Spritesheet`, and `Animation`. It has no functions of its own. You create an object with `new` and draw by calling its methods.
 
 Paths resolve relative to the directory your game's entry file is in.
 
@@ -25,7 +25,7 @@ function load() {
 }
 ```
 
-Loading the same path twice hands back the image already in memory rather than uploading a second copy of it, so loading a shared sheet from two places costs one texture.
+Loading the same path twice returns the image already in memory, so loading a shared sheet from two places costs one texture.
 
 Load in `load()`, not in `draw()`. PNG, JPEG, and the other formats SDL2_image supports all work.
 
@@ -52,7 +52,7 @@ import { Animation } from "lumen:image"
 walk = new Animation(sheet, [4, 5, 6, 7], 0.16)
 ```
 
-<callout>`Quad` lives on [`canvas`](/docs/canvas#quad), not here — `import { Quad } from "lumen:canvas"`.</callout>
+<callout>`Quad` is in the [`canvas`](/docs/canvas#quad) module: `import { Quad } from "lumen:canvas"`.</callout>
 
 ## Image
 
@@ -81,7 +81,7 @@ sprite.draw(x, y, angle, 1, 1, 8, 8) // rotated about its own centre, for a 16x1
 
 `getPixel()` reads from the source image rather than the screen, which lets collision or spawn data be baked into a map image.
 
-`setFilter('nearest')` is what pixel art wants — `'linear'` blurs it.
+`setFilter('nearest')` suits pixel art. `'linear'` blurs it.
 
 ## Spritesheet
 
@@ -140,7 +140,7 @@ function draw() {
 
 A duration of `0` holds the first frame, which is how a still pose is written. `'once'` stops on the last frame and sets `isFinished()`; `'loop'` and `'pingpong'` never finish.
 
-Each animation carries its own playhead, so two characters showing the same walk cycle need one each — `clone()` is the cheap way to get one. A game that already keeps its own clock can skip `update()` and call `seek(elapsed)` instead.
+Each animation carries its own playhead, so two characters showing the same walk cycle need one each. `clone()` is the cheap way to get one. A game that already keeps its own clock can skip `update()` and call `seek(elapsed)` instead.
 
 ## Quad
 

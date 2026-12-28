@@ -1,33 +1,30 @@
 import '@/styles/globals.css'
-import { Inter } from 'next/font/google'
+import { GeistSans } from 'geist/font/sans'
+import { GeistMono } from 'geist/font/mono'
+import { Analytics } from '@vercel/analytics/react'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
-import 'highlight.js/styles/tokyo-night-dark.css'
-import { Analytics } from '@vercel/analytics/react'
 
-const inter = Inter({ subsets: ['latin'] })
+const description = 'Ghost is a small, object-oriented scripting language. Run it on its own, or embed it in a larger program.'
 
 export const metadata = {
-  title: 'Ghost',
-  description: 'A small, class-based programming language',
+  metadataBase: new URL('https://ghostlang.org'),
+  title: { default: 'Ghost, a small programming language', template: '%s · Ghost' },
+  description,
+  openGraph: { siteName: 'Ghost', type: 'website' },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`antialiased bg-white ${inter.className}`}>
-        <div className="flex flex-col min-h-screen">
-          <Header />
-
-          <div className="flex-1">
-            <div className="container relative">
-              {children}
-            </div>
-          </div>
-        </div>
-
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className="flex min-h-screen flex-col overflow-x-clip">
+        <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">
+          Skip to the content
+        </a>
+        <Header />
+        <div id="content" className="flex-1">{children}</div>
         <Footer />
-
         <Analytics />
       </body>
     </html>

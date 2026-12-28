@@ -1,19 +1,19 @@
 ---
 title: "Scanning"
-section: "Digging Deeper"
+section: "Digging deeper"
 ---
 
 ## Introduction
 
-Scanning is the first step in taking raw source code and turning it into a useable format that the interpreter can use to execute. Scanning is also arguably the easiest step in the process and can written by hand in a clean and maintainable manner.
+Scanning is the first step in taking raw source code and turning it into a format the interpreter can use. It is also arguably the easiest step, and can be written by hand.
 
-## What Is Scanning?
+## What is scanning?
 
-In short, scanning is the process of converting raw text into a series of **tokens**. Tokens are small data structures that store information that Ghost's parser and interpreter use later for things like reporting errors and actually executing code.
+Scanning is the process of converting raw text into a series of **tokens**. Tokens are small data structures that store information that Ghost's parser and interpreter use later for things like reporting errors and actually executing code.
 
 <callout>**Tokens** are the smallest elements of a programming language. They can range from single characters (`+`) to a range of characters (`class`).</callout>
 
-The act of scanning is also referred to as _lexing_, _lexical analysis_, _tokenizing_, and probably some other terms. For the sake of simplicity, Ghost refers to this step simply as _scanning_.
+The act of scanning is also referred to as _lexing_, _lexical analysis_, _tokenizing_, and probably some other terms. Ghost calls this step _scanning_.
 
 The scanner takes in raw source code, and walks through it character-by-character extracting everything out into a series of tokens.
 
@@ -34,16 +34,13 @@ STRING("Hello, world!")
 RIGHTPAREN(")")
 ```
 
-These series of tokens are much easier to work with than the individual characters we started with. That, in a nutshell, sums up the entire process of interpreting a programming language. At each step of the process we're creating bigger and bigger representations of our code.
+Tokens are much easier to work with than the individual characters we started with. Each step of interpreting a language builds a bigger representation of the code in this way.
 
-```mermaid
-    flowchart LR
-        A["28 characters"] --> B["6 tokens"] --> C["1 AST node"]
-```
+<Flow steps={["28 characters", "6 tokens", "1 AST node"]} />
 
 ## Tokens
 
-Tokens themselves are nothing more than constants defined within Go. In Ghost, all tokens are defined within the `token` package -- here's what they all look like at the time of this writing:
+Tokens themselves are nothing more than constants defined within Go. In Ghost, all tokens are defined within the `token` package:
 
 ```go
 const (
@@ -120,7 +117,7 @@ const (
 )
 ```
 
-Each constant is an integer rather than a string. That is a deliberate choice: the parser looks up a token's precedence and the evaluator dispatches on its operator many times per line of source, and comparing integers lets those switches compile to jump tables instead of string comparisons. A separate table maps each type back to its source spelling, which is what error messages print:
+Each constant is an integer rather than a string. The parser looks up a token's precedence and the evaluator dispatches on its operator many times per line of source, and comparing integers lets those switches compile to jump tables instead of string comparisons. A separate table maps each type back to its source spelling, which is what error messages print:
 
 ```go
 var typeNames = [...]string{
@@ -135,11 +132,11 @@ var typeNames = [...]string{
 }
 ```
 
-## Token Struct
+## Token struct
 
-Token's themselves not only hold the token representation itself, but other useful information on its makeup. Ghost uses this additional information at later stages for evaluation or in cases of errors.
+A token also records where it came from and what it contains. Ghost uses this later, for evaluation and for error reports.
 
-Ghost's token type struct looks like the following - we'll go over each of the properties after:
+The token struct looks like this:
 
 ```go
 type Token struct {
@@ -164,7 +161,7 @@ The `Lexeme` property holds the _value_ of the token in **string** format. This 
 
 The `Literal` property holds the _value_ of the token in its native format. A `STRING` token, for instance, carries the Go `string` with its surrounding quotes already stripped.
 
-<callout>Numbers are the exception: a `NUMBER` token carries only the raw text it was read from. Deciding whether `42` is an `int64` and `4.2` a `float64` is left to the parser, which splits on whether the lexeme contains a `.` or an `e` — the same split [numbers](/docs/numbers) keep at runtime.</callout>
+<callout>Numbers are the exception: a `NUMBER` token carries only the raw text it was read from. Deciding whether `42` is an `int64` and `4.2` a `float64` is left to the parser, which splits on whether the lexeme contains a `.` or an `e`, the same split [numbers](/docs/numbers) keep at runtime.</callout>
 
 ### Line
 
@@ -178,10 +175,9 @@ The `Column` property holds the column where the token is found on its given lin
 
 The `File` property holds the filename the token is found in. This is particularly helpful for error reporting.
 
-```mermaid
-    flowchart LR
-	    A["Raw Source"] --> B["Token"] --- C["Type"] & D["Lexeme"] & E["Literal"] & F["Line"] & G["Column"] & H["File"]
-```
+<Flow steps={["Raw source", "Token"]} />
+
+Each token holds its type, lexeme, literal, line, column, and file.
 
 ## Scanning
 ...
@@ -192,7 +188,7 @@ The `File` property holds the filename the token is found in. This is particular
 
 - The first step in the compilation process is scanning.
 - Scanning is the process of taking the "raw" source code, and walking through the text character-by-character and transforming them into a series of **tokens**.
-- Tokens are part of whats called the **lexical grammar**.
+- Tokens are part of what's called the **lexical grammar**.
 - Lexical grammar describes the structure of the language's vocabulary.
 
 ## Glossary

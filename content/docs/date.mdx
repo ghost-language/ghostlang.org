@@ -1,6 +1,6 @@
 ---
 title: "Date"
-section: "Standard Library"
+section: "Standard library"
 ---
 
 ```typescript
@@ -14,7 +14,7 @@ Two things shape the whole module:
 
 **Every date is immutable.** Nothing here changes a date in place. Every function takes a date and returns a *new* one, which is why the operations are functions in this module rather than methods on the value.
 
-**A date is an instant plus a time zone.** The instant is what comparisons look at, so it never depends on where the program runs. The zone only decides what reading a *calendar* position back out — the year, the hour, the weekday — answers. New dates are UTC unless you say otherwise. See [Time zones](#time-zones).
+**A date is an instant plus a time zone.** The instant is what comparisons look at, so it never depends on where the program runs. The zone only decides what you get when you read a *calendar* position such as the year, the hour, or the weekday. New dates are UTC unless you say otherwise. See [Time zones](#time-zones).
 
 ```typescript
 import "ghost:date"
@@ -37,7 +37,7 @@ console.log(date.of(2024, 1, 31))
 
 ## Comparing dates
 
-Dates support `==`, `!=`, `<`, `<=`, `>`, and `>=` directly, comparing instants. Which [time zone](#time-zones) each date is attached to makes no difference — two dates naming the same moment are equal even when they read it in different zones:
+Dates support `==`, `!=`, `<`, `<=`, `>`, and `>=` directly, comparing instants. Which [time zone](#time-zones) each date is attached to makes no difference. Two dates naming the same moment are equal even when they read it in different zones:
 
 ```typescript
 if (date.now() > deadline) {
@@ -45,7 +45,7 @@ if (date.now() > deadline) {
 }
 ```
 
-Arithmetic operators do **not** work on dates — `a + b` on two dates is a type error. Use [`addDays()`](#arithmetic) and the rest below.
+Arithmetic operators do **not** work on dates: `a + b` on two dates is a type error. Use [`addDays()`](#arithmetic) and the rest below.
 
 ## Building and converting
 
@@ -54,12 +54,12 @@ Arithmetic operators do **not** work on dates — `a + b` on two dates is a type
 | `now()` | The current instant. |
 | `today()` | Midnight UTC today. |
 | `of(year, month, day, [hour, minute, second])` | A date from its parts, read as UTC. The month is 1–12. |
-| `ofInZone(year, month, day, [hour, minute, second], zone)` | `of()` with a required trailing zone — the parts are read as local time *in that zone*. |
+| `ofInZone(year, month, day, [hour, minute, second], zone)` | `of()` with a required trailing zone. The parts are read as local time *in that zone*. |
 | `parseISO(text)` | Parses RFC3339, or a bare `YYYY-MM-DD`. An explicit offset in the text is kept rather than normalized away. |
 | `fromUnix(seconds)` | A date from a Unix timestamp. |
 | `toUnix(date)` | Seconds since the Unix epoch. |
 | `toUnixNano(date)` | Nanoseconds since the Unix epoch. |
-| `format(date, pattern)` | The date as a string — see [Formatting](#formatting). |
+| `format(date, pattern)` | The date as a string. See [Formatting](#formatting). |
 
 An out-of-range day, hour, minute, or second given to `of()` is a value error rather than silently rolling into the next period.
 
@@ -73,13 +73,13 @@ console.log(date.parseISO("2024-03-01"))
 
 ## Time zones
 
-A date carries the zone it should be read in. Moving it to another one changes nothing about the instant — only what the calendar reads answer from then on.
+A date carries the zone it should be read in. Moving it to another one changes what the calendar functions return, and leaves the instant alone.
 
 | Method | What it does |
 | --- | --- |
 | `inTimeZone(date, zone)` | The same instant, read in a different zone. |
 | `timeZone(date)` | The zone's IANA name, or `""` for a date built from a bare numeric offset. |
-| `zoneOffset(date)` | The offset from UTC in seconds, east positive, at that exact instant — so it accounts for daylight saving. |
+| `zoneOffset(date)` | The offset from UTC in seconds, east positive, at that instant, including daylight saving. |
 
 ```typescript
 import "ghost:date"
@@ -96,7 +96,7 @@ console.log(date.hour(local))   // >> 5
 console.log(date.timeZone(local)) // >> America/New_York
 ```
 
-Zones are always named explicitly, using [IANA identifiers](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) like `America/New_York`. Ghost embeds the zone database in its own binary, so the same name resolves the same way on every machine — there is deliberately no `date.local()` reading the host's configured zone, which would make a script's output depend on where it ran. An unrecognized name is a value error.
+Zones are always named explicitly, using [IANA identifiers](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) like `America/New_York`. Ghost embeds the zone database in its own binary, so the same name resolves the same way on every machine. There is no `date.local()`, because reading the host's zone would make a script's output depend on where it ran. An unrecognized name is a value error.
 
 <callout>`ofInZone()` and `inTimeZone()` are not the same operation. `ofInZone(2024, 7, 15, 9, 0, 0, "America/New_York")` builds the instant that **is** 9am in New York. `inTimeZone(of(2024, 7, 15, 9, 0, 0), "America/New_York")` takes 9am UTC and reads it in New York, giving 5am. Build with the first, re-read with the second.</callout>
 
@@ -114,13 +114,13 @@ Each takes a date and a count, and returns a new date.
 | `addMinutes(date, n)` / `subMinutes(date, n)` | |
 | `addSeconds(date, n)` / `subSeconds(date, n)` | |
 
-<callout>Adding months **clamps** to the target month's last day rather than rolling over. January 31 plus one month is February 28 — or the 29th in a leap year — not March 2. That is almost always what a calendar-shaped calculation means.</callout>
+<callout>Adding months **clamps** to the target month's last day rather than rolling over. January 31 plus one month is February 28, or the 29th in a leap year.</callout>
 
-The calendar units — days, weeks, months, years — keep the wall-clock reading in the date's own zone across a daylight-saving change, the way a calendar app's "same time next month" does. The clock units — hours, minutes, seconds — shift by a fixed real duration regardless of zone, so "add 3 hours" always means three real hours.
+The calendar units (days, weeks, months, years) keep the wall-clock reading in the date's own zone across a daylight-saving change, the way a calendar app's "same time next month" does. The clock units (hours, minutes, seconds) shift by a fixed real duration regardless of zone, so "add 3 hours" always means three real hours.
 
 ## Differences
 
-Each takes two dates and returns a whole number, truncated toward zero — so `differenceInDays(a, b)` is always exactly `-differenceInDays(b, a)`.
+Each takes two dates and returns a whole number, truncated toward zero, so `differenceInDays(a, b)` is always `-differenceInDays(b, a)`.
 
 `differenceInDays(a, b)`, `differenceInHours(a, b)`, `differenceInMinutes(a, b)`, `differenceInSeconds(a, b)`.
 
@@ -131,7 +131,7 @@ console.log(date.differenceInDays(date.of(2024, 3, 1), date.of(2024, 1, 31)))
 
 ## Durations
 
-A `duration` is a calendar-and-clock span, kept as six separate components rather than one number of seconds — because "one month" has no fixed length in days.
+A `duration` is a calendar-and-clock span, kept as six separate components, because "one month" has no fixed length in days.
 
 | Method | What it does |
 | --- | --- |
@@ -140,7 +140,7 @@ A `duration` is a calendar-and-clock span, kept as six separate components rathe
 | `addDuration(date, duration)` | Applies one to a date. |
 | `subDuration(date, duration)` | Applies one backwards. |
 
-Every component you give `duration()` has to point the same way — all positive or all negative, with zeroes not counting either way — or it is a value error.
+Every component you give `duration()` has to have the same sign, or it is a value error. Zeroes do not count either way.
 
 A duration reads its own fields with **methods**, which is the one place this module departs from "everything is a free function": `years()`, `months()`, `days()`, `hours()`, `minutes()`, `seconds()`, and `toString()`.
 
@@ -155,7 +155,7 @@ console.log(span.months()) // >> 2
 console.log(span.days())   // >> 5
 ```
 
-`toString()` gives an ISO 8601 duration — `PT0S` for an empty one.
+`toString()` gives an ISO 8601 duration, or `PT0S` for an empty one.
 
 `addDuration()` and `durationBetween()` are exact inverses, so a span taken between two dates puts one back on the other:
 
@@ -167,7 +167,7 @@ console.log(date.addDuration(start, date.durationBetween(end, start)))
 // >> 2024-03-15T00:00:00Z
 ```
 
-This sits alongside the `differenceInX` functions rather than replacing them — "how many whole days apart" and "the full calendar breakdown" are different questions.
+Use the `differenceInX` functions for a single number, such as how many whole days apart two dates are. Use this one for the full calendar breakdown.
 
 Two durations compare with `==` and `!=`, component by component. Ordering them with `<` or `>` is not supported: which of two spans is longer has no answer without a reference date.
 
@@ -183,7 +183,7 @@ Each reads the date's own [time zone](#time-zones), so the same instant can answ
 
 `isSameDay(a, b)`, `isWeekend(date)`, `isLeapYear(date)`.
 
-These read the date's own zone too — an instant that is Saturday in UTC but already Sunday in Tokyo answers for Tokyo once moved there.
+These read the date's own zone too. An instant that is Saturday in UTC and already Sunday in Tokyo counts as Sunday once the date is moved there.
 
 ## Period boundaries
 
@@ -197,7 +197,7 @@ console.log(date.endOfYear(date.of(2024, 7, 15)))
 // >> 2024-12-31T23:59:59Z
 ```
 
-Each is computed in the date's own zone — midnight in Tokyo for a date moved there, not midnight UTC. `startOfWeek()` and `endOfWeek()` treat **Sunday** as the first day of the week, matching `weekday()`'s own numbering.
+Each is computed in the date's own zone, so a date moved to Tokyo starts its day at midnight in Tokyo. `startOfWeek()` and `endOfWeek()` treat **Sunday** as the first day of the week, matching `weekday()`'s own numbering.
 
 ## Formatting
 
@@ -225,4 +225,4 @@ date.format(d, "h:mm a")               // '12:00 AM'
 
 ## Pausing a program
 
-Sleeping is not a date operation and does not live here — it belongs to the program itself. See [`os.sleep()`](/docs/os#ossleep).
+To pause a program, see [`os.sleep()`](/docs/os#ossleep).

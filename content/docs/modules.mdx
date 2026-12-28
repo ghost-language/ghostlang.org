@@ -3,7 +3,7 @@ title: "Modules"
 section: "Language"
 ---
 
-Ghost has one `import` statement, and two things can appear on the right of it: a **file** on disk, or a **module behind a scheme** — a standard library module under `ghost:`, or a module an embedding host registered under a scheme of its own.
+Ghost has one `import` statement, and two things can appear on the right of it: a **file** on disk, or a **module behind a scheme**, which is a standard library module under `ghost:`, or a module an embedding host registered under a scheme of its own.
 
 ```typescript
 import "helpers"          // a .gs file sitting next to this one
@@ -11,11 +11,11 @@ import "ghost:math"       // the standard library's math module
 import "lumen:canvas"     // a module Lumen registered under its own scheme
 ```
 
-Ghost tells the two apart by the string alone: anything matching `scheme:` — two or more letters followed by a colon — is a scheme import, and everything else is a file path. (Two letters, so a Windows drive letter is never mistaken for a scheme.)
+Ghost tells the two apart by the string alone: anything matching `scheme:`, two or more letters followed by a colon, is a scheme import, and everything else is a file path. (Two letters, so a Windows drive letter is never mistaken for a scheme.)
 
 ## Importing files
 
-Every Ghost file is its own module with its own scope. Paths are written without the `.gs` extension and are resolved **relative to the file doing the importing** — there is no project root, no search path, and no package registry.
+Every Ghost file is its own module with its own scope. Paths are written without the `.gs` extension and are resolved **relative to the file doing the importing**. There is no project root, no search path, and no package registry.
 
 Importing a file into another does not merge its scope. Two modules can define the same top-level variable without colliding.
 
@@ -71,7 +71,7 @@ import * from "helpers"
 
 ## Importing the standard library
 
-The standard library lives behind the `ghost:` scheme, and — [`console` and `type` aside](/docs/globals) — a script has to import what it uses.
+The standard library lives behind the `ghost:` scheme. A script has to import what it uses, [`console` and `type` aside](/docs/globals).
 
 ```typescript
 import "ghost:math"                    // the whole module, bound to `math`
@@ -83,7 +83,7 @@ import * from "ghost:math"             // every method, property, and class
 
 The bare form binds the module itself, so dot access works as it always has: `math.pi`, `math.sqrt(2)`.
 
-The `from` forms pull individual methods, properties, and classes out by name. A property is evaluated once, at the import — `import { pi } from "ghost:math"` binds a plain number, the same value `math.pi` would read.
+The `from` forms pull individual methods, properties, and classes out by name. A property is evaluated once, at the import: `import { pi } from "ghost:math"` binds a plain number, the same value `math.pi` would read.
 
 ```typescript
 import { sqrt, pi } from "ghost:math"
@@ -94,18 +94,18 @@ console.log(pi)       // >> 3.141592653589793
 
 The modules under `ghost:` are [`math`](/docs/math), [`date`](/docs/date), [`random`](/docs/random), [`os`](/docs/os), [`file`](/docs/file), [`path`](/docs/path), [`json`](/docs/json), [`http`](/docs/http), and [`ghost`](/docs/ghost).
 
-<callout>Using a module without importing it is a name error that tells you the exact import to add, rather than a generic "did you mean". Misspelling the module name itself — `"ghost:mathh"` — gets the same nearest-match suggestion every other unresolved name in Ghost gets.</callout>
+<callout>Using a module without importing it is a name error that tells you the import to add. If you misspell the module name itself, as in `"ghost:mathh"`, Ghost suggests the nearest match.</callout>
 
 ## Importing from a host
 
-`ghost:` is not special-cased. It is simply the one scheme Ghost itself pre-registers, and a Go program [embedding Ghost](/docs/embedding#claiming-a-scheme) can claim a scheme of its own. [Lumen](/docs/lumen), the game engine, registers its modules under `lumen:`:
+`ghost:` is not special-cased. It is the one scheme Ghost itself registers, and a Go program [embedding Ghost](/docs/embedding#claiming-a-scheme) can claim a scheme of its own. [Lumen](/docs/lumen), the game engine, registers its modules under `lumen:`:
 
 ```typescript
 import "lumen:keyboard"
 import { Image } from "lumen:image"
 ```
 
-Named imports, aliases, and `*` all work identically whatever the scheme. A class a module exports binds the class value itself, and `new` works on it exactly as it does on a class declared in Ghost.
+Named imports, aliases, and `*` all work identically whatever the scheme. A class a module exports binds the class value itself, and `new` works on it exactly as on a class declared in Ghost.
 
 ## Combining the two forms
 
@@ -118,7 +118,7 @@ image.something()                 // the whole module, as `import "lumen:image" 
 new Spritesheet("sheet.png")      // the named export
 ```
 
-The braces matter here. `import a, b from "path"` — no brace after the comma — keeps its own, unrelated meaning of two named imports. The combined form works for file imports too, and `import name, { * } from "path"` combines the module with every export.
+The braces matter here. `import a, b from "path"`, with no brace after the comma, means two named imports. The combined form works for file imports too, and `import name, { * } from "path"` combines the module with every export.
 
 ## Shared imports
 
