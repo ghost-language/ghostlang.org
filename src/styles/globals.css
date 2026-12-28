@@ -114,8 +114,8 @@
 /* ---- Motion ---- */
 
 @keyframes hover-sprite { 0%, 100% { transform: none } 50% { transform: translateY(1px) } }
-@keyframes drift-sprite { from { transform: translateX(-14px) } to { transform: translateX(60px) } }
-.sprite-drift { animation: drift-sprite 14s steps(74) -5s infinite; }
+@keyframes drift-sprite { from { transform: translateX(-16px) } to { transform: translateX(60px) } }
+.sprite-drift { animation: drift-sprite 14s steps(76) -5s infinite; }
 .sprite-hover { animation: hover-sprite 1.2s steps(2, jump-none) infinite; }
 
 /* Frames, shown one at a time. */

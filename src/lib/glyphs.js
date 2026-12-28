@@ -3,38 +3,39 @@
 const draw = picture => picture.trim().split('\n').map(row => row.trim())
 
 /**
- * The ghost in dots. This is the only drawing of it: every picture of the
- * mascot comes from here, so that it is the same ghost everywhere. The tail is
- * apart from the body because it moves: up is how it rests, and down is the
- * other half of the flick.
+ * Wisp, the ghost, in dots, with its two small arms. This is the only drawing
+ * of it here: every picture of the mascot comes from it, so that it is the same
+ * ghost everywhere. Ghost's `install.sh` has the same dots, and the two have to
+ * stay the same. The tail is apart from the body because it moves: up is how it
+ * rests, and down is the other half of the flick.
  */
 export const sprite = {
   body: draw(`
-    ......#####..
-    ....########.
-    ...##########
-    ...##########
-    ...####.##.##
-    ...####.##.##
-    ...####.##.##
-    ...##########
-    ...##########
+    ......#####....
+    ....########...
+    ...##########..
+    ...##########..
+    ...####.##.##..
+    ..#####.##.##..
+    .######.##.###.
+    ...############
+    ...##########..
   `),
   up: draw(`
-    ..##########.
-    ##########...
-    .########....
+    ..##########...
+    ##########.....
+    .########......
   `),
   down: draw(`
-    ..##########.
-    .##########..
-    #########....
+    ..##########...
+    .##########....
+    #########......
   `),
   // What fills the eyes, but for a slit, when it blinks.
   lids: draw(`
-    .......#..#..
-    .............
-    .......#..#..
+    .......#..#....
+    ...............
+    .......#..#....
   `),
 }
 

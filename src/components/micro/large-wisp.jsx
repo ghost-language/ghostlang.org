@@ -9,6 +9,7 @@ const NARROW = 22
 
 // How far down the sprite stands, and where its eyes are within it.
 const TOP = 2
+const ACROSS = sprite.body[0].length
 const EYES = [7, 10]
 const EYE_ROW = 5
 
@@ -77,7 +78,7 @@ export function LargeWisp({ className }) {
       }
 
       const cell = width / columns
-      const left = Math.floor((columns - 13) / 2)
+      const left = Math.floor((columns - ACROSS) / 2)
       const target = pointer ?? {
         x: 0.5 + Math.cos(time * 0.35 - 0.7) * 0.42,
         y: 0.14 + Math.sin(time * 0.7 - 0.4) * 0.08,
