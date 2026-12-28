@@ -21,6 +21,13 @@ export const sprite = {
     ...############
     ...##########..
   `),
+  // What the four rows from its eyes down are while it waves.
+  wave: draw(`
+    ...####.##.##.#
+    ..#####.##.####
+    .######.##.###.
+    ...##########..
+  `),
   up: draw(`
     ..##########...
     ##########.....
@@ -38,6 +45,9 @@ export const sprite = {
     .......#..#....
   `),
 }
+
+/** The body with its front arm up. */
+export const waving = [...sprite.body.slice(0, 4), ...sprite.wave, ...sprite.body.slice(8)]
 
 // Pictures nine dots to a side, and the ghost, which is larger.
 export const glyphs = {

@@ -126,8 +126,14 @@
 .sprite-down { animation: frame-second 1.2s step-end infinite; }
 .sprite-lids { animation: frame-blink 3.8s step-end infinite; }
 
+/* An arm that goes up three times, and stays there. Without motion it is only up. */
+@keyframes arm-up { 0%, 40%, 80% { opacity: 0 } 20%, 60%, 100% { opacity: 1 } }
+@keyframes arm-down { 0%, 40%, 80% { opacity: 1 } 20%, 60%, 100% { opacity: 0 } }
+.arm-up { animation: arm-up 2.1s step-end 0.3s both; }
+.arm-down { animation: arm-down 2.1s step-end 0.3s both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .sprite-drift, .sprite-hover, .sprite-up, .sprite-down, .sprite-lids { animation: none; }
+  .sprite-drift, .sprite-hover, .sprite-up, .sprite-down, .sprite-lids, .arm-up, .arm-down { animation: none; }
   .sprite-drift { transform: translateX(22px); }
-  .sprite-down, .sprite-lids { opacity: 0; }
+  .sprite-down, .sprite-lids, .arm-down { opacity: 0; }
 }

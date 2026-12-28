@@ -1,5 +1,5 @@
 import { DotPath } from '@/components/micro/dots'
-import { sprite } from '@/lib/glyphs'
+import { glyphs, sprite, waving } from '@/lib/glyphs'
 
 const area = (points, values, scale) =>
   points.map(([x, y], i) => <circle key={`${x},${y}`} cx={x} cy={y} r={Math.sqrt(values[i]) * scale} />)
@@ -87,6 +87,24 @@ export function Rings({ className }) {
           </text>
         </g>
       ))}
+    </svg>
+  )
+}
+
+/** Wisp in dots, waving: its arm goes up and down a few times, and stays up. */
+export function WavingWisp({ className }) {
+  const down = glyphs.ghost
+  const up = [...waving, ...sprite.up]
+  const cells = test => up.flatMap((row, y) => Array.from(row).flatMap((_, x) => (
+    test(up[y][x] === '#', down[y][x] === '#') ? [[x + 0.5, y + 0.5]] : []
+  )))
+
+  return (
+    <svg viewBox={`0 0 ${up[0].length} ${up.length}`} className={className} role="img" aria-label="A ghost, waving">
+      <DotPath points={cells((a, b) => !(a && b))} size={0.36} className="stroke-faint" />
+      <DotPath points={cells((a, b) => a && b)} size={0.88} className="stroke-current" />
+      <DotPath points={cells((a, b) => a && !b)} size={0.88} className="arm-up stroke-current" />
+      <DotPath points={cells((a, b) => b && !a)} size={0.88} className="arm-down stroke-current" />
     </svg>
   )
 }

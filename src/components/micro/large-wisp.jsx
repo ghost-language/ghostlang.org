@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { sprite } from '@/lib/glyphs'
+import { sprite, waving } from '@/lib/glyphs'
 
 // The grid is as many cells across as suits the space, and as high as fills it.
 const WIDE = 40
@@ -13,6 +13,10 @@ const ACROSS = sprite.body[0].length
 const EYES = [7, 10]
 const EYE_ROW = 5
 
+// It says hello once, soon after the page opens: seconds until its arm goes up,
+// how long the arm stays up or down, and how often it goes up.
+const HELLO = { after: 0.7, beat: 0.42, times: 3 }
+
 const clamp = (n, low = 0, high = 1) => Math.min(high, Math.max(low, n))
 const smooth = (from, to, n) => {
   const t = clamp((n - from) / (to - from))
@@ -23,9 +27,16 @@ const smooth = (from, to, n) => {
 const isEye = (x, y, gazeX, gazeY, blink) =>
   EYES.includes(x - gazeX) && Math.abs(y - gazeY - EYE_ROW) <= (blink ? 0 : 1)
 
-/** Whether a cell of the sprite is part of the ghost, with its tail up or down. */
-function isBody(x, y, tail) {
-  const row = y < sprite.body.length ? sprite.body[y] : tail[y - sprite.body.length]
+/** Whether its arm is up, this many seconds after it was first seen. */
+function isArmUp(seconds) {
+  const beat = Math.floor((seconds - HELLO.after) / HELLO.beat)
+
+  return beat >= 0 && beat < HELLO.times * 2 && beat % 2 === 0
+}
+
+/** Whether a cell of the sprite is part of the ghost, with its arm and tail as they are. */
+function isBody(x, y, upper, tail) {
+  const row = y < upper.length ? upper[y] : tail[y - upper.length]
 
   // The eyes in the drawing look straight ahead. They are cut out separately
   // here, because these ones move.
@@ -59,6 +70,7 @@ export function LargeWisp({ className }) {
     let frame = 0
     let visible = true
     let last = 0
+    let began = null
 
     function size() {
       const scale = Math.min(2, window.devicePixelRatio || 1)
@@ -93,6 +105,7 @@ export function LargeWisp({ className }) {
       const gazeY = Math.round(clamp((light.y - 0.5) * 3, -1, 1))
       const blink = !still.matches && time % 4.6 > 4.45
       const top = TOP - (time % 3.2 > 1.6 ? 1 : 0)
+      const upper = began !== null && !still.matches && isArmUp(time - began) ? waving : sprite.body
       const tail = time % 1.6 < 0.8 ? sprite.up : sprite.down
 
       context.clearRect(0, 0, width, height)
@@ -106,7 +119,7 @@ export function LargeWisp({ className }) {
           const x = (column + 0.5) * cell
           const y = (row + 0.5) * cell
           const eye = isEye(column - left, row - top, gazeX, gazeY, blink)
-          const body = !eye && isBody(column - left, row - top, tail)
+          const body = !eye && isBody(column - left, row - top, upper, tail)
           const far = Math.hypot(column + 0.5 - light.x * columns, row + 0.5 - light.y * rows)
           const lit = eye ? 0 : 1 - smooth(0.9, 2.7, far)
 
@@ -139,6 +152,7 @@ export function LargeWisp({ className }) {
       // Thirty frames a second is enough for something this slow.
       if (now - last > 30) {
         last = now
+        began ??= now / 1000
         paint(now / 1000)
       }
 
